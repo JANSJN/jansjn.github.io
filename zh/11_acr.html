@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>征服美洲 重制版 | 征服美洲大中华区游戏平台 | American Conquest Greater China Gaming Platform</title>
+ <!-- 引入 Google Fonts: 复古衬线字体 Cinzel 与 思源宋体 Noto Serif SC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="shortcut icon" href="../image/favicon.ico" type="../image/x-icon" />
+  <link rel="Bookmark" href="../image/favicon.ico" />
+
+     <link href="../style.css"  rel="stylesheet"/>
+<style>
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr)!important;}
+</style>
+</head>
+<body>
+  <!-- Fullscreen Historical Background Slideshow -->
+  <div class="bg-slideshow" id="bgSlideshow" aria-hidden="true">
+    <div class="bg-slide active" style="background-image: url('../image/bg/acr.jpg');"></div>
+  </div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <!-- Main Portal Interface -->
+  <div class="portal-wrapper">
+    <!-- Top Centered Emblem Header (Hidden when scrolled down) -->
+    <header class="top-brand-header" id="topBrandHeader">
+      <a href="../index.html" class="logo-link" title="Return to Main Screen">
+        <img
+          class="top-logo-img"
+          alt="American Conquest"
+          src="../image/bg/ac_logo.png"
+        />
+      </a>
+    </header>
+
+    <!-- Spacer to prevent page jump when Action Bar sticks to top -->
+    <div class="action-bar-spacer" id="actionBarSpacer"></div>
+
+    <!-- Full-Width Action Bar Navigation (Sticks to top of browser on scroll) -->
+       <nav class="action-bar-container" id="actionBarContainer" aria-label="Main Portal Navigation">
+      <div class="action-bar">
+        <ul class="nav-list" id="actionNavList">
+		<li class="nav-item">
+            <a href="main.html" data-dossier="overview" class="nav-trigger">
+              <span>主页</span>
+            </a>
+          </li>
+      <!-- 1. AC -->
+          <li class="nav-item">
+            <button class="nav-trigger" type="button">
+              <span>征服美洲 系列</span>
+              <span class="caret">&#9662;</span>
+            </button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="11_acr.html"><span>征服美洲 重制版</span><span class="tag">✔</span></a></li>
+              <li><a class="dropdown-link" href="12_gold.html"><span>征服美洲：黄金版</span></a></li>
+              <li><a class="dropdown-link" href="13_acold.html"><span>原版 征服美洲 系列</span></a></li>
+              <li><a class="dropdown-link" href="guide/index.html"><span>游戏教程</span></a></li>
+            </ul>
+          </li>
+
+          <!-- 2. EW -->
+          <li class="nav-item">
+            <button class="nav-trigger" type="button">
+              <span>欧洲战争 系列</span>
+              <span class="caret">&#9662;</span>
+            </button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="21_ew1.html"><span>欧洲战争： 拿破仑</span></a></li>
+              <li><a class="dropdown-link" href="22_ew2.html"><span>欧洲战争 2： 理性时代</span></a></li>
+              <li><a class="dropdown-link" href="23_ew3.html"><span>欧洲战争 3： 血与铁</span></a></li>
+              <li><a class="dropdown-link" href="24_ewguide.html"><span>战术与策略指南</span></a></li>
+            </ul>
+          </li>
+
+          <!-- 3. About -->
+          <li class="nav-item">
+            <button class="nav-trigger" type="button">
+              <span>关于</span>
+              <span class="caret">&#9662;</span>
+            </button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="31_gsc.html"><span>游戏开发历史</span></a></li>
+              <li><a class="dropdown-link" href="32_web.html"><span>关于本站</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+
+
+
+
+    <!-- Single Game Content Stage with Custom Image-Textured Border -->
+    <main class="content-stage">
+      <div class="textured-frame">
+        <!-- 8-Slice Custom Border Textures -->
+        <div class="frame-edges" aria-hidden="true">
+          <span class="edge-top"></span>
+          <span class="edge-bottom"></span>
+          <span class="edge-left"></span>
+          <span class="edge-right"></span>
+          <span class="corner-tl"></span>
+          <span class="corner-tr"></span>
+          <span class="corner-bl"></span>
+          <span class="corner-br"></span>
+        </div>
+
+        <div class="frame-inner-body">
+
+
+ <!-- single game logo -->
+	<section class="content-section1" id="screenshotsSection">	
+		<div  style="width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2px 0px 16px;
+    position: relative;
+    z-index: 30;
+    transition: opacity 0.28s ease, transform 0.28s ease;">
+      <img class="top-logo-img" alt="American Conquest" src="../image/11_acr/acr_logo.png">
+    </div>
+		 </section>
+		
+          <!-- Hero Overview Section -->
+          <section class="game-hero-banner">
+		 
+            <div>
+			<h2 class="section-heading">征服美洲 重制版</h2>
+              <p class="game-lead">
+                  征服美洲 重制版 是 <a href="13_acold.html#ac">征服美洲</a> 及其资料片 <a href="13_acold.html#fb">征服美洲：反击</a> 的现代化版本。它在保留原作核心玩法与游戏质感的同时，让这款经典即时战略游戏焕然一新。该版本提升了性能，采用了现代渲染技术，支持界面缩放，优化了操控与寻路机制；恢复了在线多人对战功能（并支持中继连接），支持超大型自定义地图；编辑器变得更加稳定，并修复了原版游戏中长期存在的诸多漏洞。
+              </p>
+
+            </div>
+
+        <div class="game-cover-card" data-zoom-src="../image/11_acr/mainimage.jpg" data-zoom-caption="征服美洲 重制版 — 主页图">
+              <img src="../image/11_acr/mainimage_min.jpg" alt="American Conquest Remaster" />
+            </div>
+          </section>
+
+         <!-- In-Frame Game Screenshot Carousel Section (Click image to enlarge in Lightbox) -->
+          <section class="content-section" id="screenshotsSection">
+            <h2 class="section-heading">游戏截图</h2>
+            <div class="screenshot-carousel" id="gameScreenshotCarousel">
+              <!-- Active Main Display Viewport -->
+              <div class="carousel-viewport" id="carouselViewport" title="Click to Enlarge Screenshot">
+                <img
+                  class="carousel-main-img"
+                  id="carouselMainImg"
+                  src="../image/11_acr/screen01.jpg"
+                  alt="American Conquest Remaster Screenshot"
+                />
+
+                <button class="carousel-arrow prev" id="carouselPrevBtn" type="button" aria-label="Previous Screenshot">
+                  &#10094;
+                </button>
+                <button class="carousel-arrow next" id="carouselNextBtn" type="button" aria-label="Next Screenshot">
+                  &#10095;
+                </button>
+
+                <div class="carousel-caption-bar">
+                  <span class="carousel-caption-text" id="carouselCaptionText"></span>
+                  <span class="carousel-counter" id="carouselCounter">1 / 4</span>
+                </div>
+              </div>
+
+              <!-- Thumbnail Strip (Add or replace <button class="thumb-item"> right here in HTML) -->
+              <div class="carousel-thumbs" id="carouselThumbs">
+<button class="thumb-item active" type="button"  data-src="../image/11_acr/screen01.jpg" ><img src="../image/11_acr/screen01.jpg" alt="游戏截图1" /></button>
+<button class="thumb-item"        type="button"  data-src="../image/11_acr/screen02.jpg" ><img src="../image/11_acr/screen02.jpg" alt="游戏截图2" /></button>
+<button class="thumb-item"        type="button"  data-src="../image/11_acr/screen03.jpg" ><img src="../image/11_acr/screen03.jpg" alt="游戏截图3" /></button>
+<button class="thumb-item"        type="button"  data-src="../image/11_acr/screen04.jpg" ><img src="../image/11_acr/screen04.jpg" alt="游戏截图4" /></button>
+<button class="thumb-item"        type="button"  data-src="../image/11_acr/screen05.jpg" ><img src="../image/11_acr/screen05.jpg" alt="游戏截图5" /></button>
+<button class="thumb-item"        type="button"  data-src="../image/11_acr/screen06.jpg" ><img src="../image/11_acr/screen06.jpg" alt="游戏截图6" /></button>
+<button class="thumb-item"        type="button"  data-src="../image/11_acr/screen07.jpg" ><img src="../image/11_acr/screen07.jpg" alt="游戏截图7" /></button>
+<button class="thumb-item"        type="button"  data-src="../image/11_acr/screen08.jpg" ><img src="../image/11_acr/screen08.jpg" alt="游戏截图8" /></button>			  
+              </div>
+            </div>
+          </section>
+
+        <!-- Key Enhancements Section -->
+          <section class="content-section">
+            <h2 class="section-heading">关于</h2>
+<p class="game-lead">
+征服美洲 重制版 实际上是一个补丁，它修复了之前版本的很多BUG，增加了一些单位。它需要基于 <a href="13_acold.html#ac">征服美洲</a> 或 <a href="13_acold.html#fb">征服美洲：反击</a> 安装。安装完成后，安装软件会形成新的游戏文件，游戏的内容基本与 <a href="13_acold.html#ac">征服美洲</a> 或 <a href="13_acold.html#fb">征服美洲：反击</a> 一致。</p>
+			
+            <div class="feature-grid">
+              <article class="feature-card">
+                <h3>主要特点：</h3>
+                <p>   ◇  基于现代 Direct3D 11 和 OpenGL 的后台渲染   </p>
+<p>   ◇ 性能提升                                                                                          </p>
+<p>   ◇ 支持现代分辨率的界面缩放                                                                          </p>
+<p>   ◇ 操作方式现代化，体验更优化                                                                        </p>
+<p>   ◇ 恢复了在线多人游戏服务器                                                                          </p>
+<p>   ◇ 支持自动 P2P 连接，并具备中继回退机制                                                   </p>
+<p>   ◇ 修复并改进了部队寻路功能                                                                          </p>
+<p>   ◇ 大型自定义地图功能现已完全恢复正常                                                                    </p>
+<p>   ◇ 地图编辑器更加稳定且功能得到改进                                                                  </p>
+<p>   ◇ 修复了原版游戏中的大量BUG                                                                        </p>
+<p>   ◇ 同时支持 征服美洲 及 征服美洲：反击  </p>
+<p>   ◇ 在 32,000 个单位同屏时依然保持稳定                                                                </p>
+                      
+              </article>
+
+              <article class="feature-card">
+                <h3>游戏视觉：</h3>
+                <p> ◇ 全新 64 位引擎</p>
+                <p> ◇ 新增国家——瑞典</p>
+				<p> ◇ 征服模式：新世界（1608 年）、安妮女王战争（1702 年）、科尔特斯（1519 年，含教学战役）  </p>
+				<p> ◇ 多人游戏重连与不同步恢复功能  </p>
+				<p> ◇ 改进的人工智能、游戏玩法及单位操控  </p>
+				<p> ◇ 增强的画面与UI  </p>
+				<p> ◇ 无需编程即可创建任务  </p>
+				<p> ◇ 战役修复、平衡性调整及更多内容  </p>
+	
+		      </article>
+
+            </div>
+          </section>
+
+		 
+
+
+          
+
+          <!-- Key Enhancements Section -->
+          <section class="content-section">
+            <h2 class="section-heading">下载</h2>
+<p> 多语言版本</p>
+		<div class="cta-button-bar" style="margin-top: 20px;">
+              <a href="https://www.moddb.com/mods/american-conquest-remaster/downloads"target="_blank"><button class="btn-rts-bronze" type="button" ><span>ModDB</span></button></a>
+              <a href="https://www.ac-server.net/#project-acr"target="_blank"><button class="btn-rts-bronze" type="button" ><span>AC·SERVER</span></button></a>
+           
+                <p> 安装方法： <br>
+1) 确保你已经安装好 <a href="13_acold.html#ac">征服美洲</a> 或 <a href="13_acold.html#fb">征服美洲：反击</a>。
+2) 运行 征服美洲 重制版 安装文件，选择相应选项后完成所有安装工作，且会重新复制游戏文件副本，因此您原本的安装内容不会受到任何影响。
+3) 运行游戏。</p> </div>
+ 
+          </section>
+		  
+		  
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==========================================================================
+       图片展示  FULLSCREEN IMAGE LIGHTBOX VIEWER (Opens when clicking carousel/cover images)
+       ========================================================================== -->
+  <div class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-frame">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="Enlarged Game Screenshot" />
+    </div>
+    <div class="lightbox-controls">
+      <button class="btn-rts-bronze" id="lightboxPrevBtn" type="button">&#10094; 前一张</button>
+      <div class="lightbox-caption" id="lightboxCaption">截图说明</div>
+      <button class="btn-rts-bronze" id="lightboxNextBtn" type="button">下一张 &#10095;</button>
+      <button class="btn-rts-bronze primary" id="lightboxCloseBtn" type="button">关闭 [ESC]</button>
+    </div>
+  </div>
+  
+
+
+  <!-- 模态框==========================================================================
+       HTML-DEFINED MODALS (Edit links & content directly here — no JS changes needed!)
+       To trigger any modal from a button or link, add: data-modal-target="modal-id"
+       ========================================================================== -->
+
+
+
+
+
+
+  <!-- Modal 1: Download & External Mirrors -->
+  
+  
+  
+
+
+  
+  
+  
+    <div id="site-footer"></div><script src="footer.js"></script>
+
+
+  <script>
+    (function () {
+      /* 1. Background Slideshow Loop */
+      const bgSlides = Array.from(document.querySelectorAll('#bgSlideshow .bg-slide'));
+      let currentBg = 0;
+
+      if (bgSlides.length > 1) {
+        setInterval(() => {
+          bgSlides[currentBg].classList.remove('active');
+          currentBg = (currentBg + 1) % bgSlides.length;
+          void bgSlides[currentBg].offsetWidth;
+          bgSlides[currentBg].classList.add('active');
+        }, 7000);
+      }
+
+      /* 2. Scroll Behavior: Hide top-brand-header and pin action-bar to top */
+      const topHeader = document.getElementById('topBrandHeader');
+      const actionBar = document.getElementById('actionBarContainer');
+      const spacer = document.getElementById('actionBarSpacer');
+
+      function updateStickyHeader() {
+        const triggerOffset = topHeader ? topHeader.offsetHeight : 100;
+        if (window.scrollY >= triggerOffset) {
+          if (!document.body.classList.contains('is-scrolled')) {
+            spacer.style.height = actionBar.offsetHeight + 'px';
+            document.body.classList.add('is-scrolled');
+          }
+        } else {
+          if (document.body.classList.contains('is-scrolled')) {
+            document.body.classList.remove('is-scrolled');
+            spacer.style.height = '0px';
+          }
+        }
+      }
+
+      window.addEventListener('scroll', updateStickyHeader, { passive: true });
+      window.addEventListener('resize', () => {
+        if (document.body.classList.contains('is-scrolled')) {
+          spacer.style.height = actionBar.offsetHeight + 'px';
+        }
+      });
+      updateStickyHeader();
+
+      /* 3. Action Bar Dropdown Interaction */
+      const navItems = Array.from(document.querySelectorAll('#actionNavList .nav-item'));
+
+      navItems.forEach((item) => {
+        const trigger = item.querySelector('.nav-trigger');
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = item.classList.contains('open');
+          navItems.forEach((n) => n.classList.remove('open'));
+          if (!isOpen) item.classList.add('open');
+        });
+      });
+
+      document.addEventListener('click', () => {
+        navItems.forEach((n) => n.classList.remove('open'));
+      });
+
+      /* 4. In-Frame Game Screenshot Carousel + Lightbox Enlarge Viewer */
+      const carouselEl = document.getElementById('gameScreenshotCarousel');
+      const viewportEl = document.getElementById('carouselViewport');
+      const mainImgEl = document.getElementById('carouselMainImg');
+      const captionEl = document.getElementById('carouselCaptionText');
+      const counterEl = document.getElementById('carouselCounter');
+      const prevBtn = document.getElementById('carouselPrevBtn');
+      const nextBtn = document.getElementById('carouselNextBtn');
+      const thumbButtons = Array.from(document.querySelectorAll('#carouselThumbs .thumb-item'));
+
+      const lightbox = document.getElementById('imageLightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxPrevBtn = document.getElementById('lightboxPrevBtn');
+      const lightboxNextBtn = document.getElementById('lightboxNextBtn');
+      const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
+
+      let activeSlideIdx = 0;
+      let carouselPaused = false;
+      let lightboxMode = 'carousel'; // 'carousel' or 'single'
+
+      function showCarouselSlide(index) {
+        if (!thumbButtons.length) return;
+        activeSlideIdx = (index + thumbButtons.length) % thumbButtons.length;
+        const activeThumb = thumbButtons[activeSlideIdx];
+        const src = activeThumb.getAttribute('data-src');
+        const caption = activeThumb.getAttribute('data-caption') || '';
+
+        mainImgEl.src = src;
+        captionEl.textContent = caption;
+        counterEl.textContent = (activeSlideIdx + 1) + ' / ' + thumbButtons.length;
+
+        thumbButtons.forEach((btn, idx) => {
+          btn.classList.toggle('active', idx === activeSlideIdx);
+        });
+
+        if (lightbox.classList.contains('open') && lightboxMode === 'carousel') {
+          lightboxImg.src = src;
+          lightboxCaption.textContent = caption + ' (' + (activeSlideIdx + 1) + ' / ' + thumbButtons.length + ')';
+        }
+      }
+
+      thumbButtons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => showCarouselSlide(idx));
+      });
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          showCarouselSlide(activeSlideIdx - 1);
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          showCarouselSlide(activeSlideIdx + 1);
+        });
+      }
+
+      if (carouselEl) {
+        carouselEl.addEventListener('mouseenter', () => { carouselPaused = true; });
+        carouselEl.addEventListener('mouseleave', () => { carouselPaused = false; });
+
+        setInterval(() => {
+          if (!carouselPaused && !lightbox.classList.contains('open') && thumbButtons.length > 1) {
+            showCarouselSlide(activeSlideIdx + 1);
+          }
+        }, 5000);
+      }
+
+      function openLightbox(src, caption, mode) {
+        lightboxMode = mode || 'single';
+        lightboxImg.src = src;
+        lightboxCaption.textContent = caption || '';
+        const showNav = lightboxMode === 'carousel' && thumbButtons.length > 1;
+        lightboxPrevBtn.style.display = showNav ? 'inline-flex' : 'none';
+        lightboxNextBtn.style.display = showNav ? 'inline-flex' : 'none';
+        lightbox.classList.add('open');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+      }
+
+      if (viewportEl) {
+        viewportEl.addEventListener('click', () => {
+          const activeThumb = thumbButtons[activeSlideIdx];
+          const src = activeThumb ? activeThumb.getAttribute('data-src') : mainImgEl.src;
+          const cap = activeThumb ? activeThumb.getAttribute('data-caption') : '';
+          openLightbox(src, cap + ' (' + (activeSlideIdx + 1) + ' / ' + thumbButtons.length + ')', 'carousel');
+        });
+      }
+
+      document.querySelectorAll('[data-zoom-src]').forEach((el) => {
+        el.addEventListener('click', () => {
+          openLightbox(el.getAttribute('data-zoom-src'), el.getAttribute('data-zoom-caption'), 'single');
+        });
+      });
+
+      lightboxPrevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showCarouselSlide(activeSlideIdx - 1);
+      });
+
+      lightboxNextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showCarouselSlide(activeSlideIdx + 1);
+      });
+
+      lightboxCloseBtn.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      /* 5. Declarative HTML Modal System (Reads target ID directly from data-modal-target) */
+      function closeAllModals() {
+        document.querySelectorAll('.dossier-modal.open').forEach((modal) => {
+          modal.classList.remove('open');
+        });
+      }
+
+      document.querySelectorAll('[data-modal-target]').forEach((trigger) => {
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const targetId = trigger.getAttribute('data-modal-target');
+          const targetModal = document.getElementById(targetId);
+          if (targetModal) {
+            closeAllModals();
+            navItems.forEach((n) => n.classList.remove('open'));
+            targetModal.classList.add('open');
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-modal-close]').forEach((btn) => {
+        btn.addEventListener('click', closeAllModals);
+      });
+
+      document.querySelectorAll('.dossier-modal').forEach((modal) => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeAllModals();
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeLightbox();
+          closeAllModals();
+        } else if (lightbox.classList.contains('open') && lightboxMode === 'carousel') {
+          if (e.key === 'ArrowLeft') showCarouselSlide(activeSlideIdx - 1);
+          if (e.key === 'ArrowRight') showCarouselSlide(activeSlideIdx + 1);
+        }
+      });
+    })();
+  </script>
+  
+  
+  
+
+  
+  
+  
+  
+</body>
+</html>

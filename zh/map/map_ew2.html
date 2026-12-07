@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>欧洲战争 2 国家地图</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body, #map {
+      width: 100%;
+      height: 100%;
+      background-color: #160e09;
+      overflow: hidden;
+    }
+
+    .leaflet-control-attribution {
+      display: none !important;
+    }
+
+    .capital-marker {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff3c4 0%, #e0a638 58%, #6e410d 100%);
+      border: 2px solid #1c1109;
+      box-shadow: 0 0 0 2px rgba(244, 214, 140, 0.65), 0 3px 10px rgba(0, 0, 0, 0.9);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .capital-marker:hover {
+      transform: scale(1.3);
+      box-shadow: 0 0 0 3px #f4d68c, 0 0 16px rgba(244, 214, 140, 0.95);
+    }
+
+    .leaflet-tooltip.capital-tooltip {
+      background: rgba(28, 17, 10, 0.95);
+      color: #f4d68c;
+      border: 1px solid #c59b43;
+      border-radius: 3px;
+      padding: 6px 11px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.85);
+      font-family: "Noto Serif SC", serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .leaflet-tooltip-top.capital-tooltip::before {
+      border-top-color: #c59b43;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+
+  <script>
+    const capitalsData = [
+      { country: '奥地利', lat: 48.2082, lng: 16.3738 },
+      { country: '普鲁士', lat: 52.5200, lng: 13.4050 },
+      { country: '英国', lat: 51.5072, lng: -0.1276 },
+      { country: '法国', lat: 48.8566, lng: 2.3522 },
+      { country: '瑞典', lat: 59.3293, lng: 18.0686 },
+      { country: '俄罗斯', lat: 59.9343, lng: 30.3351 },
+      { country: '萨克森', lat: 51.0504, lng: 13.7373 },
+      { country: '葡萄牙', lat: 38.7223, lng: -9.1393 },
+      { country: '西班牙', lat: 40.4168, lng: -3.7038 },
+      { country: '土耳其', lat: 41.0082, lng: 28.9784 },
+      { country: '荷兰', lat: 52.3676, lng: 4.9041 },
+      { country: '十三殖民地', lat: 39.9526, lng: -75.1652 },
+      { country: '易洛魁联盟', lat: 43.0481, lng: -76.1474 },
+      { country: '瓦巴纳基联盟', lat: 43.6591, lng: -70.2568 },
+      { country: '怀恩多特（休伦）', lat: 41.4546, lng: -82.7127 },
+      { country: '海达', lat: 52.5000, lng: -131.5000 },
+      { country: '印度斯坦', lat: 28.6139, lng: 77.2090 },
+      { country: '波斯', lat: 35.6892, lng: 51.3890 }
+    ];
+
+    const map = L.map('map', {
+      center: [42.0, -10.0],
+      zoom: 2.6,
+      zoomControl: false,
+      attributionControl: false
+    });
+
+    // 纯向量深棕色世界底图（不走瓦片伺服器，避免 403）
+    fetch('https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson')
+      .then((res) => res.json())
+      .then((geoJson) => {
+        L.geoJSON(geoJson, {
+          style: {
+            fillColor: '#2e1d12',
+            fillOpacity: 1,
+            color: '#6b4928',
+            weight: 1
+          }
+        }).addTo(map);
+      });
+
+    capitalsData.forEach((item) => {
+      const icon = L.divIcon({
+        className: 'capital-marker',
+        iconSize: [16, 16],
+        iconAnchor: [8, 8]
+      });
+
+      const marker = L.marker([item.lat, item.lng], { icon }).addTo(map);
+
+      marker.bindTooltip(item.country, {
+        direction: 'top',
+        offset: [0, -10],
+        className: 'capital-tooltip',
+        sticky: true
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>American Conquest | 征服美洲</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: 复古衬线字体 Cinzel 与 思源宋体 Noto Serif SC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- 引入 FontAwesome 图标库 -->
+    <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" href="image/favicon.ico"  type="../image/x-icon" />
+<link rel="Bookmark" href="image/favicon.ico" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0a0806',
+                        navydeep: '#0f1724',
+                        gold: {
+                            light: '#f3e5c0',
+                            bright: '#f3d27a',
+                            DEFAULT: '#d4af37',
+                            dark: '#997a1d',
+                        },
+                        parchment: '#e8dcc5'
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        serifsc: ['"Noto Serif SC"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 自定义全局基础样式：锁定 100vh 全屏沉浸体验，禁止滚动 */
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background-color: #0a0806;
+            color: #e8dcc5;
+            font-family: 'Noto Serif SC', serif;
+            overflow: hidden;
+        }
+
+        /* =========================================================
+           1. 背景轮播与 Ken Burns 电影感缓慢放大动画
+           ========================================================= */
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 2s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .hero-slide-bg {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transform: scale(1);
+            transition: transform 7.5s ease-out;
+        }
+
+        .hero-slide.active .hero-slide-bg {
+            transform: scale(1.08);
+        }
+
+        /* =========================================================
+           2. 开场核心浮现序列动画 (标题图片 -> 双按钮)
+           ========================================================= */
+        .title-reveal {
+            opacity: 0;
+            transform: translateY(20px) scale(0.96);
+            filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.9));
+            transition: opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 1.8s ease;
+        }
+
+        .title-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: drop-shadow(0 14px 32px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 24px rgba(212, 175, 55, 0.28));
+        }
+
+        .hero-buttons {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 1.2s ease-out,
+                        transform 1.2s ease-out;
+        }
+
+        .hero-buttons.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================================
+           3. 统一古典暗金玻璃按钮样式（采用原右侧按钮风格）
+           ========================================================= */
+        .btn-gold-glass {
+            position: relative;
+            background: rgba(15, 11, 7, 0.65);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #f3e5c0;
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55), inset 0 0 12px rgba(212, 175, 55, 0.1);
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* 细腻的四角鎏金内框装饰点缀 */
+        .btn-gold-glass::before {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            border: 1px solid rgba(212, 175, 55, 0.18);
+            border-radius: 4px;
+            pointer-events: none;
+            transition: border-color 0.35s ease;
+        }
+
+        /* 悬停金属扫光效果 */
+        .btn-gold-glass::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(243, 210, 122, 0.22), transparent);
+            transform: skewX(-25deg);
+            transition: left 0.65s ease;
+            pointer-events: none;
+        }
+
+        .btn-gold-glass:hover {
+            border-color: #f3d27a;
+            background: rgba(35, 25, 14, 0.85);
+            color: #ffffff;
+            box-shadow: 0 0 24px rgba(212, 175, 55, 0.32), inset 0 0 16px rgba(212, 175, 55, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-gold-glass:hover::before {
+            border-color: rgba(243, 210, 122, 0.45);
+        }
+
+        .btn-gold-glass:hover::after {
+            left: 150%;
+        }
+
+        .btn-gold-glass:active {
+            transform: translateY(0);
+        }
+
+        /* 模态框动画 */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content {
+            transform: scale(0.94) translateY(15px);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .modal-backdrop.open .modal-content {
+            transform: scale(1) translateY(0);
+        }
+		.py-4 {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+	.max-w-4xl {
+    max-width: 70rem!important;
+}	
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian">
+
+    <!-- =========================================================
+         纯净全屏 HERO SECTION: 100vw x 100vh 仅包含背景轮播、中央标题图片与下方2个同款按钮
+         ========================================================= -->
+    <section id="hero" class="relative w-screen h-screen flex flex-col items-center justify-center overflow-hidden select-none">
+
+        <!-- 【可替换区域 1】5张轮播背景图 -->
+        <!-- 提示：如需替换为本地高清图片，只需将下方 style 中的 background-image URL 替换为 './images/bg1.jpg' 等本地路径即可 -->
+        <div id="heroSlideshow" class="absolute inset-0 z-0">
+		     <!-- 第 1 张： -->
+<div class="hero-slide active"><div class="hero-slide-bg" style="background-image: linear-gradient(to bottom, rgba(10,8,6,0.35), rgba(10,8,6,0.65)), url('image/bg/ac.jpg');"></div></div>
+<div class="hero-slide"><div class="hero-slide-bg" style="background-image: linear-gradient(to bottom, rgba(10,8,6,0.35), rgba(10,8,6,0.65)), url('image/bg/acr.jpg');"></div></div>
+<div class="hero-slide"><div class="hero-slide-bg" style="background-image: linear-gradient(to bottom, rgba(10,8,6,0.35), rgba(10,8,6,0.65)), url('image/bg/ew1.jpg');"></div></div>
+<div class="hero-slide"><div class="hero-slide-bg" style="background-image: linear-gradient(to bottom, rgba(10,8,6,0.35), rgba(10,8,6,0.65)), url('image/bg/acfb.jpg');"></div></div>
+<div class="hero-slide"><div class="hero-slide-bg" style="background-image: linear-gradient(to bottom, rgba(10,8,6,0.35), rgba(10,8,6,0.65)), url('image/bg/gold.jpg');"></div></div>
+<div class="hero-slide"><div class="hero-slide-bg" style="background-image: linear-gradient(to bottom, rgba(10,8,6,0.35), rgba(10,8,6,0.65)), url('image/bg/ew2.jpg');"></div></div>
+<div class="hero-slide"><div class="hero-slide-bg" style="background-image: linear-gradient(to bottom, rgba(10,8,6,0.35), rgba(10,8,6,0.65)), url('image/bg/acdn.jpg');"></div></div>
+<div class="hero-slide"><div class="hero-slide-bg" style="background-image: linear-gradient(to bottom, rgba(10,8,6,0.35), rgba(10,8,6,0.65)), url('image/bg/ew3.jpg');"></div></div>
+       
+			
+			
+			
+        </div>
+
+        <!-- 电影感暗角遮罩与浮动暖金微粒画布 -->
+        <div class="absolute inset-0 z-[2] pointer-events-none bg-[radial-gradient(circle_at_center,transparent_22%,rgba(10,8,6,0.82)_100%)]"></div>
+
+        <!-- =========================================================
+             屏幕正中央核心内容：1. 标题图片浮现 -> 2. 下方浮现2个同风格按钮
+             ========================================================= -->
+        <div class="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 flex flex-col items-center justify-center text-center">
+
+            <!-- 【可替换区域 2】游戏标题图片 -->
+            <!-- 说明：默认内嵌高清复古鎏金航海罗盘艺术标题 SVG，您可直接将 src 替换为自己的透明背景 PNG/SVG 路径（如 './assets/title-logo.png'） -->
+            <div id="heroTitleWrapper" class="title-reveal w-full flex justify-center mb-9 sm:mb-11">
+                <img
+                    id="gameTitleImage"
+                    alt="征服美洲 Conquest of the Americas 游戏标题"
+                    class="w-[92%] sm:w-[580px] md:w-[1600px] lg:w-[1580px] max-w-full h-auto object-contain select-none"
+                    src="image/bg/ac_logo.png"
+                />
+            </div>
+
+            <!-- 标题正下方依次浮现的 2 个按钮（统一采用暗金半透明玻璃质感样式） -->
+            <div id="heroButtonsWrapper" class="hero-buttons flex flex-wrap items-center justify-center gap-4 sm:gap-6 w-full sm:w-auto px-4">
+                <!-- 按钮 1 -->
+                <a href="en/main.html"><button onclick="openModal('reserveModal')" class="btn-gold-glass w-full sm:w-auto min-w-[215px] px-8 py-4 rounded-md font-serifsc font-semibold text-base sm:text-lg tracking-[0.2em] flex items-center justify-center gap-3 cursor-pointer">
+                    <span>English</span>
+                </button></a>
+
+                <!-- 按钮 2 -->
+                <a href="zh/main.html"><button onclick="openModal('trailerModal')" class="btn-gold-glass w-full sm:w-auto min-w-[215px] px-8 py-4 rounded-md font-serifsc font-semibold text-base sm:text-lg tracking-[0.2em] flex items-center justify-center gap-3 cursor-pointer">
+                    <span>中文</span>
+                </button></a>
+            </div>
+
+        </div>
+    </section>
+
+
+    
+
+    <!-- =========================================================
+         核心交互脚本：
+         1. 页面加载顺序浮现：标题图片 (0.3s) -> 2个按钮 (1.6s)
+         2. 5张全屏背景自动淡入淡出轮播 (每6.5秒切换)
+         3. Canvas 暖金微粒飘浮光效与模态框控制
+         ========================================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* ---------------------------------------------------------
+               A. 开场核心视觉浮现序列 (Title Image -> 2 Action Buttons)
+               --------------------------------------------------------- */
+            const titleWrapper = document.getElementById('heroTitleWrapper');
+            const buttonsWrapper = document.getElementById('heroButtonsWrapper');
+
+            // 1. 页面打开后 0.3s，屏幕正中央慢慢浮现标题图片
+            setTimeout(() => {
+                if (titleWrapper) {
+                    titleWrapper.classList.add('is-visible');
+                }
+            }, 300);
+
+            // 2. 标题浮现后（1.6s），正下方缓慢浮现 2 个同风格按钮
+            setTimeout(() => {
+                if (buttonsWrapper) {
+                    buttonsWrapper.classList.add('is-visible');
+                }
+            }, 1600);
+
+            /* ---------------------------------------------------------
+               B. 5张全屏背景图自动平滑轮播
+               --------------------------------------------------------- */
+            const slides = document.querySelectorAll('.hero-slide');
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+            const slideIntervalTime = 6500;
+
+            if (totalSlides > 1) {
+                setInterval(() => {
+                    slides[currentSlide].classList.remove('active');
+                    currentSlide = (currentSlide + 1) % totalSlides;
+                    slides[currentSlide].classList.add('active');
+                }, slideIntervalTime);
+            }
+
+            /* ---------------------------------------------------------
+               C. Canvas 暖金余烬微粒氛围光效
+               --------------------------------------------------------- */
+            const canvas = document.getElementById('embersCanvas');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                let width = 0;
+                let height = 0;
+                const particles = [];
+                const particleCount = 36;
+
+                function resizeCanvas() {
+                    width = canvas.width = canvas.offsetWidth || window.innerWidth;
+                    height = canvas.height = canvas.offsetHeight || window.innerHeight;
+                }
+
+                window.addEventListener('resize', resizeCanvas);
+                resizeCanvas();
+
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        radius: Math.random() * 1.8 + 0.6,
+                        speedY: -(Math.random() * 0.35 + 0.12),
+                        speedX: (Math.random() - 0.5) * 0.25,
+                        alpha: Math.random() * 0.55 + 0.15,
+                        pulseSpeed: Math.random() * 0.015 + 0.005,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+
+                function animateEmbers() {
+                    ctx.clearRect(0, 0, width, height);
+                    for (let i = 0; i < particles.length; i++) {
+                        const p = particles[i];
+                        p.x += p.speedX + Math.sin(p.phase) * 0.12;
+                        p.y += p.speedY;
+                        p.phase += p.pulseSpeed;
+
+                        if (p.y < -10) {
+                            p.y = height + 10;
+                            p.x = Math.random() * width;
+                        }
+                        if (p.x < -10) p.x = width + 10;
+                        if (p.x > width + 10) p.x = -10;
+
+                        const currentAlpha = p.alpha * (0.6 + 0.4 * Math.sin(p.phase));
+                        const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius * 3);
+                        gradient.addColorStop(0, `rgba(243, 210, 122, ${currentAlpha})`);
+                        gradient.addColorStop(1, 'rgba(212, 175, 55, 0)');
+
+                        ctx.beginPath();
+                        ctx.fillStyle = gradient;
+                        ctx.arc(p.x, p.y, p.radius * 3, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    requestAnimationFrame(animateEmbers);
+                }
+
+                animateEmbers();
+            }
+
+            /* ---------------------------------------------------------
+               D. 预约表单提交处理
+               --------------------------------------------------------- */
+            const reserveForm = document.getElementById('reserveForm');
+            const reserveSuccessMsg = document.getElementById('reserveSuccessMsg');
+
+            if (reserveForm) {
+                reserveForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    reserveForm.classList.add('hidden');
+                    reserveSuccessMsg.classList.remove('hidden');
+                });
+            }
+
+            /* ---------------------------------------------------------
+               E. 支持按 ESC 键关闭当前打开的弹窗
+               --------------------------------------------------------- */
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    document.querySelectorAll('.modal-backdrop.open').forEach(modal => {
+                        modal.classList.remove('open');
+                    });
+                }
+            });
+        });
+
+        /* ---------------------------------------------------------
+           模态框打开与关闭控制
+           --------------------------------------------------------- */
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                if (modalId === 'reserveModal') {
+                    const form = document.getElementById('reserveForm');
+                    const msg = document.getElementById('reserveSuccessMsg');
+                    if (form && msg) {
+                        form.classList.remove('hidden');
+                        msg.classList.add('hidden');
+                    }
+                }
+                modal.classList.add('open');
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('open');
+            }
+        }
+
+        document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+            backdrop.addEventListener('click', (e) => {
+                if (e.target === backdrop) {
+                    backdrop.classList.remove('open');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

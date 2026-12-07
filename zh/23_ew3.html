@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>欧洲战争 3：血与铁 | 征服美洲大中华区游戏平台 | American Conquest Greater China Gaming Platform</title>
+  <!-- 引入 Google Fonts: 复古衬线字体 Cinzel 与 思源宋体 Noto Serif SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="shortcut icon" href="../image/favicon.ico" type="../image/x-icon" />
+  <link rel="Bookmark" href="../image/favicon.ico" />
+
+  <link href="../style.css" rel="stylesheet"/>
+  <style>
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr)!important;
+    }
+  </style>
+</head>
+<body>
+  <!-- 全屏历史背景轮播 -->
+  <div class="bg-slideshow" id="bgSlideshow" aria-hidden="true">
+    <div class="bg-slide active" style="background-image: url('../image/bg/ew3.jpg');"></div>
+  </div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <!-- 主站界面 -->
+  <div class="portal-wrapper">
+    <!-- 顶部居中徽标（向下滚动时隐藏） -->
+    <header class="top-brand-header" id="topBrandHeader">
+      <a href="../index.html" class="logo-link" title="返回主界面">
+        <img
+          class="top-logo-img"
+          alt="American Conquest"
+          src="../image/bg/ac_logo.png"
+        />
+      </a>
+    </header>
+
+    <!-- 占位块：导航栏吸顶时防止页面跳动 -->
+    <div class="action-bar-spacer" id="actionBarSpacer"></div>
+
+    <!-- 全宽导航栏（滚动时吸顶） -->
+    <nav class="action-bar-container" id="actionBarContainer" aria-label="主站导航">
+      <div class="action-bar">
+        <ul class="nav-list" id="actionNavList">
+          <li class="nav-item">
+            <a href="main.html" data-dossier="overview" class="nav-trigger">
+              <span>主页</span>
+            </a>
+          </li>
+
+          <!-- 1. AC -->
+          <li class="nav-item">
+            <button class="nav-trigger" type="button">
+              <span>征服美洲 系列</span>
+              <span class="caret">&#9662;</span>
+            </button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="11_acr.html"><span>征服美洲 重制版</span></a></li>
+              <li><a class="dropdown-link" href="12_gold.html"><span>征服美洲：黄金版</span></a></li>
+              <li><a class="dropdown-link" href="13_acold.html"><span>原版 征服美洲 系列</span></a></li>
+              <li><a class="dropdown-link" href="guide/index.html"><span>游戏教程</span></a></li>
+            </ul>
+          </li>
+
+          <!-- 2. EW -->
+          <li class="nav-item">
+            <button class="nav-trigger" type="button">
+              <span>欧洲战争 系列</span>
+              <span class="caret">&#9662;</span>
+            </button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="21_ew1.html"><span>欧洲战争： 拿破仑</span></a></li>
+              <li><a class="dropdown-link" href="22_ew2.html"><span>欧洲战争 2： 理性时代</span></a></li>
+              <li><a class="dropdown-link" href="23_ew3.html"><span>欧洲战争 3： 血与铁</span><span class="tag">✔</span></a></li>
+              <li><a class="dropdown-link" href="24_ewguide.html"><span>战术与策略指南</span></a></li>
+            </ul>
+          </li>
+
+          <!-- 3. About -->
+          <li class="nav-item">
+            <button class="nav-trigger" type="button">
+              <span>关于</span>
+              <span class="caret">&#9662;</span>
+            </button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="31_gsc.html"><span>游戏开发历史</span></a></li>
+              <li><a class="dropdown-link" href="32_web.html"><span>关于本站</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- 单游戏内容区：自定义贴图边框 -->
+    <main class="content-stage">
+      <div class="textured-frame">
+        <!-- 八切片边框贴图 -->
+        <div class="frame-edges" aria-hidden="true">
+          <span class="edge-top"></span>
+          <span class="edge-bottom"></span>
+          <span class="edge-left"></span>
+          <span class="edge-right"></span>
+          <span class="corner-tl"></span>
+          <span class="corner-tr"></span>
+          <span class="corner-bl"></span>
+          <span class="corner-br"></span>
+        </div>
+
+        <div class="frame-inner-body">
+
+          <!-- 游戏 Logo -->
+          <section class="content-section1">
+            <div style="width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2px 0px 16px;
+    position: relative;
+    z-index: 30;
+    transition: opacity 0.28s ease, transform 0.28s ease;">
+              <img class="top-logo-img" alt="欧洲战争 3：血与铁" src="../image/23_ew3/ew3_logo.png">
+            </div>
+          </section>
+
+          <!-- 概览 -->
+          <section class="game-hero-banner">
+            <div>
+              <h2 class="section-heading">欧洲战争 3：血与铁</h2>
+              <p class="game-lead">欧洲战争 3：血与铁 将 欧洲战争 系列带入 19 世纪中叶——一个工业化、技术革新与全球军事冲突交织的时代。从美国内战到克里米亚战争，再到更广阔的战场，本作力求呈现世界各地战争形态的转型。首个测试版预计于 2026 年 12 月中旬推出。</p>
+            </div>
+
+            <div class="game-cover-card" data-zoom-src="../image/23_ew3/mainimage.jpg" data-zoom-caption="欧洲战争 3：血与铁 — 主视觉图">
+              <img src="../image/23_ew3/mainimage_min.jpg" alt="欧洲战争 3：血与铁" />
+            </div>
+          </section>
+
+          <!-- 游戏截图轮播（点击图片可在灯箱中放大） -->
+          <section class="content-section" id="screenshotsSection">
+            <h2 class="section-heading">游戏截图</h2>
+            <div class="screenshot-carousel" id="gameScreenshotCarousel">
+              <!-- 主展示区 -->
+              <div class="carousel-viewport" id="carouselViewport" title="点击放大截图">
+                <img
+                  class="carousel-main-img"
+                  id="carouselMainImg"
+                  src="../image/23_ew3/screen01.jpg"
+                  alt="欧洲战争 3 游戏截图"
+                />
+
+                <button class="carousel-arrow prev" id="carouselPrevBtn" type="button" aria-label="上一张截图">
+                  &#10094;
+                </button>
+                <button class="carousel-arrow next" id="carouselNextBtn" type="button" aria-label="下一张截图">
+                  &#10095;
+                </button>
+
+                <div class="carousel-caption-bar">
+                  <span class="carousel-caption-text" id="carouselCaptionText"></span>
+                  <span class="carousel-counter" id="carouselCounter">1 / 8</span>
+                </div>
+              </div>
+
+              <!-- 缩略图条 -->
+              <div class="carousel-thumbs" id="carouselThumbs">
+                <button class="thumb-item active" type="button"  data-src="../image/23_ew3/screen01.jpg" ><img src="../image/23_ew3/screen01.jpg" alt="截图 1" /></button>
+                <button class="thumb-item"        type="button"  data-src="../image/23_ew3/screen02.jpg" ><img src="../image/23_ew3/screen02.jpg" alt="截图 2" /></button>
+                <button class="thumb-item"        type="button"  data-src="../image/23_ew3/screen03.jpg" ><img src="../image/23_ew3/screen03.jpg" alt="截图 3" /></button>
+                <button class="thumb-item"        type="button"  data-src="../image/23_ew3/screen04.jpg" ><img src="../image/23_ew3/screen04.jpg" alt="截图 4" /></button>
+                <button class="thumb-item"        type="button"  data-src="../image/23_ew3/screen05.jpg" ><img src="../image/23_ew3/screen05.jpg" alt="截图 5" /></button>
+                <button class="thumb-item"        type="button"  data-src="../image/23_ew3/screen06.jpg" ><img src="../image/23_ew3/screen06.jpg" alt="截图 6" /></button>
+                <button class="thumb-item"        type="button"  data-src="../image/23_ew3/screen07.jpg" ><img src="../image/23_ew3/screen07.jpg" alt="截图 7" /></button>
+                <button class="thumb-item"        type="button"  data-src="../image/23_ew3/screen08.jpg" ><img src="../image/23_ew3/screen08.jpg" alt="截图 8" /></button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 主要特色 -->
+          <section class="content-section">
+            <h2 class="section-heading">关于</h2>
+            <p class="game-lead">
+              在系列既有基础上， 欧洲战争 3：血与铁 将探索一个全新的战争时代：既保留传统大规模会战，也提供单人及多人战斗，并延续前作引入的战略征服模式。
+            </p>
+
+            <div class="feature-grid">
+              <article class="feature-card">
+                <h3>主要特色：</h3>
+                <p> ◇ 19 世纪中叶背景：工业化、技术革新与全球军事冲突</p>
+                <p> ◇ 从美国内战到克里米亚战争，进而拓展至更广阔的世界</p>
+                <p> ◇ 沿袭系列传统的大规模会战</p>
+                <p> ◇ 单人战斗与多人战斗</p>
+                <p> ◇ 延续前作的战略征服模式</p>
+              </article>
+
+              <article class="feature-card">
+                <h3>工业时代的新机制</h3>
+                <p> ◇ 战场上的铁路</p>
+                <p> ◇ 军用列车运输部队与补给</p>
+                <p> ◇ 蒸汽动力军舰</p>
+                <p> ◇ 其他工业时代特有的创新元素</p>
+                <p> ◇ 首个测试版开放 8 个可游玩国家，后续持续扩充</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- 国家 -->
+          <section class="content-section">
+            <h2 class="section-heading">国家</h2>
+            <table class="spec-table">
+              <tbody>
+                <tr>
+                  <th>首个测试版（2026 年 12 月中旬）</th>
+                  <td>美国、美利坚联盟国、英国、法国、普鲁士、俄罗斯、苏族、普韦布洛</td>
+                </tr>
+                <tr>
+                  <th>后续更新</th>
+                  <td>更多欧洲与亚洲国家，包括中国与日本，并可能加入南美洲国家</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="cta-button-bar" style="margin-top: 20px;">
+              <button class="btn-rts-bronze" type="button" data-modal-target="modal-map">在地图上查看</button>
+            </div>
+          </section>
+
+   
+
+          <!-- 下载 -->
+          <section class="content-section">
+            <h2 class="section-heading">下载</h2>
+            <p>
+              抢先体验将于 12 月开放。安装程序发布后可在项目页面获取。
+            </p>
+            <div class="cta-button-bar" style="margin-top: 20px;">
+              <a href="https://www.ac-server.net/#project-ew3" target="_blank"><button class="btn-rts-bronze" type="button"><span>AC·SERVER</span></button></a>
+
+             </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 全屏图片灯箱 -->
+  <div class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-frame">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="放大的游戏截图" />
+    </div>
+    <div class="lightbox-controls">
+      <button class="btn-rts-bronze" id="lightboxPrevBtn" type="button">&#10094; 上一张</button>
+      <div class="lightbox-caption" id="lightboxCaption">截图说明</div>
+      <button class="btn-rts-bronze" id="lightboxNextBtn" type="button">下一张 &#10095;</button>
+      <button class="btn-rts-bronze primary" id="lightboxCloseBtn" type="button">关闭 [ESC]</button>
+    </div>
+  </div>
+
+  <!-- 版本日志弹窗 -->
+  <div class="dossier-modal" id="modal-vlog" role="dialog" aria-modal="true">
+    <div class="dossier-box">
+      <h3 class="dossier-title">开发计划</h3>
+      <div class="dossier-body">
+        <span class="tag">抢先体验 · 2026 年 12 月中旬</span><br>
+        <div class="in">
+          <h4 class="logh">首个测试版</h4>
+          <ul class="logl">
+            <li>8 个可游玩国家：美国、美利坚联盟国、英国、法国、普鲁士、俄罗斯、苏族与普韦布洛。</li>
+            <li>传统大规模会战，以及单人战斗与多人战斗。</li>
+            <li>延续前作引入的战略征服模式。</li>
+          </ul>
+          <h4 class="logh">工业时代机制</h4>
+          <ul class="logl">
+            <li>战场上出现铁路。</li>
+            <li>军用列车可运输部队与补给。</li>
+            <li>蒸汽动力军舰加入战斗。</li>
+            <li>其他工业时代特有的创新元素。</li>
+          </ul>
+          <h4 class="logh">后续更新</h4>
+          <ul class="logl">
+            <li>加入更多欧洲与亚洲国家，包括中国与日本。</li>
+            <li>可能加入南美洲国家，为战场带来真正全球化的维度。</li>
+            <li>继续扩展 19 世纪中叶的战争内容，从美国内战到克里米亚战争，再到更广阔的战场。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="dossier-actions">
+        <button class="btn-rts-bronze" type="button" data-modal-close>关闭窗口</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 国家地图弹窗 -->
+  <div class="dossier-modal" id="modal-map" role="dialog" aria-modal="true">
+    <div class="dossier-box1">
+      <h3 class="dossier-title">国家地图</h3>
+      <div class="dossier-body1">
+        <iframe style="border-width:0px;"
+          id="inlineFrameExample"
+          title="国家地图"
+          width="100%"
+          height="95%"
+          src="map/map_ew3.html">
+        </iframe>
+      </div>
+      <div class="dossier-actions">
+        <button class="btn-rts-bronze" type="button" data-modal-close>关闭窗口</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div><script src="footer.js"></script>
+
+  <script>
+    (function () {
+      /* 1. 背景轮播 */
+      const bgSlides = Array.from(document.querySelectorAll('#bgSlideshow .bg-slide'));
+      let currentBg = 0;
+
+      if (bgSlides.length > 1) {
+        setInterval(() => {
+          bgSlides[currentBg].classList.remove('active');
+          currentBg = (currentBg + 1) % bgSlides.length;
+          void bgSlides[currentBg].offsetWidth;
+          bgSlides[currentBg].classList.add('active');
+        }, 7000);
+      }
+
+      /* 2. 滚动时隐藏顶部徽标、导航栏吸顶 */
+      const topHeader = document.getElementById('topBrandHeader');
+      const actionBar = document.getElementById('actionBarContainer');
+      const spacer = document.getElementById('actionBarSpacer');
+
+      function updateStickyHeader() {
+        const triggerOffset = topHeader ? topHeader.offsetHeight : 100;
+        if (window.scrollY >= triggerOffset) {
+          if (!document.body.classList.contains('is-scrolled')) {
+            spacer.style.height = actionBar.offsetHeight + 'px';
+            document.body.classList.add('is-scrolled');
+          }
+        } else {
+          if (document.body.classList.contains('is-scrolled')) {
+            document.body.classList.remove('is-scrolled');
+            spacer.style.height = '0px';
+          }
+        }
+      }
+
+      window.addEventListener('scroll', updateStickyHeader, { passive: true });
+      window.addEventListener('resize', () => {
+        if (document.body.classList.contains('is-scrolled')) {
+          spacer.style.height = actionBar.offsetHeight + 'px';
+        }
+      });
+      updateStickyHeader();
+
+      /* 3. 导航栏下拉交互 */
+      const navItems = Array.from(document.querySelectorAll('#actionNavList .nav-item'));
+
+      navItems.forEach((item) => {
+        const trigger = item.querySelector('.nav-trigger');
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = item.classList.contains('open');
+          navItems.forEach((n) => n.classList.remove('open'));
+          if (!isOpen) item.classList.add('open');
+        });
+      });
+
+      document.addEventListener('click', () => {
+        navItems.forEach((n) => n.classList.remove('open'));
+      });
+
+      /* 4. 截图轮播 + 灯箱放大 */
+      const carouselEl = document.getElementById('gameScreenshotCarousel');
+      const viewportEl = document.getElementById('carouselViewport');
+      const mainImgEl = document.getElementById('carouselMainImg');
+      const captionEl = document.getElementById('carouselCaptionText');
+      const counterEl = document.getElementById('carouselCounter');
+      const prevBtn = document.getElementById('carouselPrevBtn');
+      const nextBtn = document.getElementById('carouselNextBtn');
+      const thumbButtons = Array.from(document.querySelectorAll('#carouselThumbs .thumb-item'));
+
+      const lightbox = document.getElementById('imageLightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxPrevBtn = document.getElementById('lightboxPrevBtn');
+      const lightboxNextBtn = document.getElementById('lightboxNextBtn');
+      const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
+
+      let activeSlideIdx = 0;
+      let carouselPaused = false;
+      let lightboxMode = 'carousel';
+
+      function showCarouselSlide(index) {
+        if (!thumbButtons.length) return;
+        activeSlideIdx = (index + thumbButtons.length) % thumbButtons.length;
+        const activeThumb = thumbButtons[activeSlideIdx];
+        const src = activeThumb.getAttribute('data-src');
+        const caption = activeThumb.getAttribute('data-caption') || '';
+
+        mainImgEl.src = src;
+        captionEl.textContent = caption;
+        counterEl.textContent = (activeSlideIdx + 1) + ' / ' + thumbButtons.length;
+
+        thumbButtons.forEach((btn, idx) => {
+          btn.classList.toggle('active', idx === activeSlideIdx);
+        });
+
+        if (lightbox.classList.contains('open') && lightboxMode === 'carousel') {
+          lightboxImg.src = src;
+          lightboxCaption.textContent = caption + ' (' + (activeSlideIdx + 1) + ' / ' + thumbButtons.length + ')';
+        }
+      }
+
+      thumbButtons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => showCarouselSlide(idx));
+      });
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          showCarouselSlide(activeSlideIdx - 1);
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          showCarouselSlide(activeSlideIdx + 1);
+        });
+      }
+
+      if (carouselEl) {
+        carouselEl.addEventListener('mouseenter', () => { carouselPaused = true; });
+        carouselEl.addEventListener('mouseleave', () => { carouselPaused = false; });
+
+        setInterval(() => {
+          if (!carouselPaused && !lightbox.classList.contains('open') && thumbButtons.length > 1) {
+            showCarouselSlide(activeSlideIdx + 1);
+          }
+        }, 5000);
+      }
+
+      function openLightbox(src, caption, mode) {
+        lightboxMode = mode || 'single';
+        lightboxImg.src = src;
+        lightboxCaption.textContent = caption || '';
+        const showNav = lightboxMode === 'carousel' && thumbButtons.length > 1;
+        lightboxPrevBtn.style.display = showNav ? 'inline-flex' : 'none';
+        lightboxNextBtn.style.display = showNav ? 'inline-flex' : 'none';
+        lightbox.classList.add('open');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+      }
+
+      if (viewportEl) {
+        viewportEl.addEventListener('click', () => {
+          const activeThumb = thumbButtons[activeSlideIdx];
+          const src = activeThumb ? activeThumb.getAttribute('data-src') : mainImgEl.src;
+          const cap = activeThumb ? activeThumb.getAttribute('data-caption') : '';
+          openLightbox(src, cap + ' (' + (activeSlideIdx + 1) + ' / ' + thumbButtons.length + ')', 'carousel');
+        });
+      }
+
+      document.querySelectorAll('[data-zoom-src]').forEach((el) => {
+        el.addEventListener('click', () => {
+          openLightbox(el.getAttribute('data-zoom-src'), el.getAttribute('data-zoom-caption'), 'single');
+        });
+      });
+
+      lightboxPrevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showCarouselSlide(activeSlideIdx - 1);
+      });
+
+      lightboxNextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showCarouselSlide(activeSlideIdx + 1);
+      });
+
+      lightboxCloseBtn.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      /* 5. 声明式模态框系统 */
+      function closeAllModals() {
+        document.querySelectorAll('.dossier-modal.open').forEach((modal) => {
+          modal.classList.remove('open');
+        });
+      }
+
+      document.querySelectorAll('[data-modal-target]').forEach((trigger) => {
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const targetId = trigger.getAttribute('data-modal-target');
+          const targetModal = document.getElementById(targetId);
+          if (targetModal) {
+            closeAllModals();
+            navItems.forEach((n) => n.classList.remove('open'));
+            targetModal.classList.add('open');
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-modal-close]').forEach((btn) => {
+        btn.addEventListener('click', closeAllModals);
+      });
+
+      document.querySelectorAll('.dossier-modal').forEach((modal) => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeAllModals();
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeLightbox();
+          closeAllModals();
+        } else if (lightbox.classList.contains('open') && lightboxMode === 'carousel') {
+          if (e.key === 'ArrowLeft') showCarouselSlide(activeSlideIdx - 1);
+          if (e.key === 'ArrowRight') showCarouselSlide(activeSlideIdx + 1);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

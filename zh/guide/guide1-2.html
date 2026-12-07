@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.2 单人游戏 | 游戏教程详解 | 征服美洲大中华区游戏平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="guide/favicon.ico" type="image/x-icon" />
+  <link rel="Bookmark" href="guide/favicon.ico" />
+  <link href="../../style.css" rel="stylesheet"/>
+  <style>
+    /* ---------- 现代教程排版 ---------- */
+    .textured-frame .frame-inner-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 26px;
+    }
+
+    .guide-toc-sidebar {
+      flex: 0 0 234px;
+      width: 234px;
+      position: sticky;
+      top: 62px;
+      z-index: 15;
+      background: linear-gradient(180deg, rgba(42, 23, 12, 0.95), rgba(16, 9, 5, 0.97));
+      border: 1px solid rgba(197, 155, 67, 0.42);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,224,150,0.16);
+      padding: 14px 12px 16px;
+      max-height: calc(100vh - 84px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .guide-toc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(197,155,67,0.34);
+    }
+
+    .guide-toc-brand {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #f4d68c;
+      text-decoration: none !important;
+    }
+    .guide-toc-brand:hover { color: #fff2cf; }
+
+    .guide-toc-toggle {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(180deg, #54321a, #2b160b);
+      border: 1px solid #c59b43;
+      color: #f4d68c;
+      font: 600 0.74rem 'Noto Serif SC', serif;
+      padding: 4px 9px;
+      cursor: pointer;
+    }
+
+    .guide-toc-groups { overflow-y: auto; padding-right: 3px; }
+    .guide-toc-groups::-webkit-scrollbar { width: 5px; }
+    .guide-toc-groups::-webkit-scrollbar-thumb { background: rgba(197,155,67,0.45); }
+
+    .guide-toc-chapter { border-bottom: 1px dotted rgba(197,155,67,0.22); }
+    .guide-toc-chapter:last-child { border-bottom: none; }
+    .guide-toc-chapter > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 6px;
+      color: #d9c39b;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: color .18s ease, background .18s ease;
+    }
+    .guide-toc-chapter > summary::-webkit-details-marker { display: none; }
+    .guide-toc-chapter > summary:hover { color: #f4d68c; background: rgba(197,155,67,0.1); }
+    .guide-toc-chapter[open] > summary { color: #f4d68c; }
+    .toc-chapter-index {
+      flex: 0 0 auto;
+      width: 24px; height: 24px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(197,155,67,0.5);
+      border-radius: 50%;
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+    }
+    .toc-chapter-label { flex: 1 1 auto; line-height: 1.3; }
+    .toc-chapter-caret { font-size: 0.6rem; color: var(--gold-mid); transition: transform .18s ease; }
+    .guide-toc-chapter[open] .toc-chapter-caret { transform: rotate(180deg); }
+
+    .guide-toc-list {
+      list-style: none;
+      margin: 0 0 8px;
+      padding: 0 0 0 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .guide-toc-link {
+      display: block;
+      padding: 5px 9px;
+      color: #e4d4b3;
+      text-decoration: none !important;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.86rem;
+      line-height: 1.35;
+      border-left: 2px solid transparent;
+      border-radius: 0 3px 3px 0;
+      transition: background .18s ease, color .18s ease, border-color .18s ease, padding-left .18s ease;
+    }
+    .guide-toc-link:hover { background: rgba(197,155,67,0.12); color: #f4d68c; padding-left: 12px; }
+    .guide-toc-link.current {
+      background: linear-gradient(90deg, rgba(197,155,67,0.24), rgba(197,155,67,0.04));
+      border-left-color: #f4d68c;
+      color: #fff2cf;
+      font-weight: 700;
+    }
+    .guide-toc-sublist { list-style: none; margin: 2px 0 6px; padding: 0 0 0 15px; }
+    .guide-toc-sublink {
+      display: block;
+      padding: 3px 8px;
+      color: #bda982;
+      text-decoration: none !important;
+      font-size: 0.79rem;
+      line-height: 1.3;
+      border-left: 1px solid rgba(197,155,67,0.22);
+      transition: color .18s ease, background .18s ease;
+    }
+    .guide-toc-sublink:hover, .guide-toc-sublink.active { color: #f4d68c; background: rgba(197,155,67,0.12); }
+
+    .guide-main-content { flex: 1 1 0; min-width: 0; }
+    .guide-page-head {
+      position: relative;
+      padding: 4px 0 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(197,155,67,0.3);
+    }
+    .guide-page-head::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -1px;
+      width: 74px; height: 2px;
+      background: linear-gradient(90deg, var(--gold-bright), transparent);
+    }
+    .guide-eyebrow {
+      display: inline-block;
+      font-family: 'Cinzel', 'Noto Serif SC', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      color: var(--gold-mid);
+      margin-bottom: 7px;
+      text-transform: uppercase;
+    }
+    .guide-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(1.55rem, 3vw, 2.1rem);
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.25;
+      letter-spacing: 0.05em;
+    }
+    .guide-chapter { color: var(--parchment-muted); font-size: 0.9rem; margin-top: 8px; line-height: 1.7; }
+
+    .guide-body {
+      font-family: 'Noto Serif SC', serif;
+      color: var(--parchment-text) !important;
+      font-size: 0.98rem;
+      line-height: 1.9;
+    }
+    .guide-body div, .guide-body p, .guide-body td, .guide-body th, .guide-body span { color: var(--parchment-text) !important; }
+    .guide-body font { color: inherit !important; }
+    .guide-body a, .guide-body a:link, .guide-body a:visited,
+    .guide-body a:hover, .guide-body a:active {
+      color: var(--gold-bright) !important;
+      text-decoration: none !important;
+      border-bottom: none !important;
+      background-image: none !important;
+    }
+    .guide-body a:hover { color: #fff2cf !important; }
+    .guide-body img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid rgba(197,155,67,0.38);
+      border-radius: 4px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+      background: #0d0704;
+      vertical-align: middle;
+    }
+    .guide-body img.guide-figure {
+      display: block;
+      margin: 18px auto 22px;
+      padding: 7px;
+      border: 1px solid rgba(197,155,67,0.45);
+      background: linear-gradient(180deg, rgba(45,25,14,0.65), rgba(20,11,6,0.8));
+    }
+    .guide-body h3.guide-anchor-title, .guide-body h3.guide-section-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #f4d68c !important;
+      margin: 30px 0 12px;
+      padding: 7px 0 8px 14px;
+      border-left: 3px solid var(--gold-mid);
+      border-bottom: 1px dotted rgba(197,155,67,0.3);
+      scroll-margin-top: 78px;
+      line-height: 1.4;
+    }
+    .guide-body h3.guide-section-title { font-size: 1.2rem; text-align: center; border-left: none; padding-left: 0; }
+    .guide-body .mulu1, .guide-body .mulu2, .guide-body .mulu3 {
+      border-bottom: 1px dotted rgba(197,155,67,0.28);
+      padding: 6px 4px;
+    }
+    .guide-body .mulu1 { margin-top: 14px; font-weight: 700; color: var(--gold-bright) !important; }
+    .guide-body .mulu2 { padding-left: 30px; }
+    .guide-body .mulu3 { padding-left: 56px; font-size: 0.94rem; color: var(--parchment-muted) !important; }
+    .guide-body .kuangguide,
+    .guide-body .panel, .guide-body .panel-default {
+      background: linear-gradient(180deg, rgba(45,25,14,0.72), rgba(22,12,7,0.85));
+      border: 1px solid rgba(154,116,48,0.42);
+      border-radius: 4px;
+      padding: 14px 16px;
+      margin: 16px 0;
+      box-shadow: inset 0 1px 0 rgba(255,224,150,0.12);
+    }
+    .guide-body .panel-heading { padding: 0; }
+    .guide-body .panel-title { margin: 0; }
+    .guide-body .panel-body { padding: 8px 0; }
+    .guide-body hr { border: none; border-top: 1px dotted rgba(197,155,67,0.35); margin: 20px 0; }
+
+    .guide-note {
+      margin: 18px 0;
+      padding: 13px 16px 13px 42px;
+      position: relative;
+      border: 1px solid rgba(197,155,67,0.35);
+      border-left: 3px solid var(--gold-mid);
+      border-radius: 0 4px 4px 0;
+      background: linear-gradient(90deg, rgba(197,155,67,0.12), rgba(197,155,67,0.02));
+      color: var(--parchment-text) !important;
+      font-size: 0.94rem;
+      line-height: 1.8;
+    }
+    .guide-note::before {
+      content: 'i';
+      position: absolute;
+      left: 14px; top: 13px;
+      width: 19px; height: 19px;
+      border: 1px solid var(--gold-mid);
+      border-radius: 50%;
+      color: #f4d68c;
+      font: italic 700 0.75rem/17px 'Cinzel', serif;
+      text-align: center;
+    }
+    .guide-nav {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-top: 32px; padding-top: 18px;
+      border-top: 1px solid rgba(197,155,67,0.28);
+      flex-wrap: wrap;
+    }
+    .guide-nav a {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px;
+      color: var(--gold-bright) !important;
+      border: 1px solid rgba(197,155,67,0.45);
+      border-radius: 3px;
+      background: linear-gradient(180deg, rgba(84,50,26,0.55), rgba(43,22,11,0.7));
+      text-decoration: none !important;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.9rem;
+      transition: background .18s ease, color .18s ease, transform .18s ease;
+    }
+    .guide-nav a:hover { color: #fff2cf !important; background: rgba(197,155,67,0.24); transform: translateY(-1px); }
+
+    /* ---------- 教程目录卡片 ---------- */
+    .guide-intro {
+      padding: 16px 18px;
+      border: 1px solid rgba(197,155,67,0.28);
+      border-radius: 4px;
+      background: linear-gradient(180deg, rgba(45,25,14,0.6), rgba(20,11,6,0.7));
+      margin-bottom: 22px;
+    }
+    .guide-intro p { margin: 0 0 8px; line-height: 1.9; }
+    .guide-intro p:last-child { margin-bottom: 0; }
+    .chapter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .chapter-card {
+      border: 1px solid rgba(197,155,67,0.34);
+      border-radius: 5px;
+      background: linear-gradient(180deg, rgba(45,25,14,0.62), rgba(18,10,5,0.8));
+      box-shadow: inset 0 1px 0 rgba(255,224,150,0.1);
+      overflow: hidden;
+    }
+    .chapter-card-head {
+      display: flex; align-items: center; gap: 12px;
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(197,155,67,0.28);
+      background: linear-gradient(90deg, rgba(197,155,67,0.16), transparent);
+    }
+    .chapter-card-num {
+      flex: 0 0 auto;
+      width: 34px; height: 34px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(197,155,67,0.55);
+      border-radius: 4px;
+      color: #f4d68c;
+      font: 700 0.9rem 'Cinzel', 'Noto Serif SC', serif;
+    }
+    .chapter-card-title { font: 700 1.02rem 'Noto Serif SC', serif; color: #f4d68c; }
+    .chapter-card-body { padding: 8px 16px 14px; }
+    .chapter-card-body a {
+      display: inline-block;
+      margin: 4px 12px 4px 0;
+      color: #e4d4b3;
+      text-decoration: none !important;
+      font-size: 0.92rem;
+      border-bottom: 1px dotted rgba(197,155,67,0.3);
+      padding: 2px 0;
+      transition: color .18s ease;
+    }
+    .chapter-card-body a:hover { color: #fff2cf; border-bottom-color: #f4d68c; }
+    .chapter-card-body .sub-links { color: var(--parchment-muted); font-size: 0.81rem; margin: -2px 0 8px; }
+    .chapter-card-body .sub-links a { font-size: 0.81rem; color: var(--parchment-muted); margin-right: 9px; border: none; }
+    .chapter-card-body .sub-links a:hover { color: #f4d68c; }
+    .cover-gallery { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(197,155,67,0.25); }
+    .cover-gallery figure { margin: 0; text-align: center; }
+    .cover-gallery img { width: 118px; height: auto; border: 1px solid rgba(197,155,67,0.4); border-radius: 3px; box-shadow: 0 6px 14px rgba(0,0,0,0.7); }
+    .cover-gallery figcaption { margin-top: 6px; color: var(--parchment-muted); font-size: 0.76rem; }
+
+    @media (max-width: 1080px) {
+      .textured-frame .frame-inner-body { flex-direction: column; gap: 16px; }
+      .guide-toc-sidebar {
+        flex: none; width: 100%; max-height: none; position: sticky; top: 44px; padding: 8px 12px;
+      }
+      .guide-toc-toggle { display: inline-flex; }
+      .guide-toc-groups { display: none; max-height: 260px; margin-top: 8px; }
+      .guide-toc-sidebar.is-expanded .guide-toc-groups { display: block; }
+      .guide-body h3.guide-anchor-title, .guide-body h3.guide-section-title { scroll-margin-top: 96px; }
+      .chapter-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="bg-slideshow" id="bgSlideshow" aria-hidden="true">
+    <div class="bg-slide active" style="background-image: url('guide/ac.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('guide/acfb.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('guide/acdn.jpg');"></div>
+  </div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <div class="portal-wrapper">
+    <header class="top-brand-header" id="topBrandHeader">
+      <a href="../../index.html" class="logo-link" title="返回主界面">
+        <img class="top-logo-img" alt=" 征服美洲 " src="guide/ac_logo.png" />
+      </a>
+    </header>
+    <div class="action-bar-spacer" id="actionBarSpacer"></div>
+
+    <nav class="action-bar-container" id="actionBarContainer" aria-label="主站导航">
+      <div class="action-bar">
+        <ul class="nav-list" id="actionNavList">
+          <li class="nav-item"><a href="../main.html" data-dossier="overview" class="nav-trigger"><span>主页</span></a></li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>征服美洲 系列</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="../11_acr.html"><span>征服美洲 重制版</span></a></li>
+              <li><a class="dropdown-link" href="../12_gold.html"><span>征服美洲：黄金版</span></a></li>
+              <li><a class="dropdown-link" href="../13_acold.html"><span>原版 征服美洲 系列</span></a></li>
+              <li><a class="dropdown-link" href="index.html"><span>游戏教程</span><span class="tag">&#10004;</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>欧洲战争 系列</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="../21_ew1.html"><span>欧洲战争： 拿破仑</span></a></li>
+              <li><a class="dropdown-link" href="../22_ew2.html"><span>欧洲战争 2： 理性时代</span></a></li>
+              <li><a class="dropdown-link" href="../23_ew3.html"><span>欧洲战争 3： 血与铁</span></a></li>
+              <li><a class="dropdown-link" href="../24_ewguide.html"><span>战术与策略指南</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>关于</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="../31_gsc.html"><span>游戏开发历史</span></a></li>
+              <li><a class="dropdown-link" href="../32_web.html"><span>关于本站</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="content-stage">
+      <div class="textured-frame">
+        <div class="frame-edges" aria-hidden="true">
+          <span class="edge-top"></span><span class="edge-bottom"></span>
+          <span class="edge-left"></span><span class="edge-right"></span>
+          <span class="corner-tl"></span><span class="corner-tr"></span>
+          <span class="corner-bl"></span><span class="corner-br"></span>
+        </div>
+
+        <div class="frame-inner-body">
+<aside class="guide-toc-sidebar" id="guideTocSidebar" aria-label="教程目录">
+  <div class="guide-toc-header">
+    <a class="guide-toc-brand" href="index.html">游戏教程详解</a>
+    <button class="guide-toc-toggle" id="guideTocToggle" type="button" aria-expanded="false" aria-controls="guideTocGroups">目录 <span id="guideTocCaret">▼</span></button>
+  </div>
+  <div class="guide-toc-groups" id="guideTocGroups">
+    <details class="guide-toc-chapter" open>
+      <summary><span class="toc-chapter-index">1</span><span class="toc-chapter-label">第一章 了解游戏模式</span><span class="toc-chapter-caret">▼</span></summary>
+      <ul class="guide-toc-list">
+        <li><a class="guide-toc-link" href="guide1-1.html">1.1 游戏主菜单</a>
+        </li>
+        <li><a class="guide-toc-link current" href="guide1-2.html">1.2 单人游戏</a>
+          <ul class="guide-toc-sublist">
+            <li><a class="guide-toc-sublink" href="guide1-2.html#1">1.2.1 战役</a></li>
+            <li><a class="guide-toc-sublink" href="guide1-2.html#2">1.2.2 单人任务</a></li>
+            <li><a class="guide-toc-sublink" href="guide1-2.html#3">1.2.3 随机地图</a></li>
+            <li><a class="guide-toc-sublink" href="guide1-2.html#4">1.2.4 竞技战役</a></li>
+          </ul>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-3.html">1.3 多人游戏</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-4.html">1.4 加载游戏</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-5.html">1.5 选项</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-6.html">1.6 编辑器</a>
+        </li>
+      </ul>
+    </details>
+    <details class="guide-toc-chapter">
+      <summary><span class="toc-chapter-index">2</span><span class="toc-chapter-label">第二章 游戏界面介绍</span><span class="toc-chapter-caret">▼</span></summary>
+      <ul class="guide-toc-list">
+        <li><a class="guide-toc-link" href="guide2-1.html">2.1 游戏界面一览</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide2-2.html">2.2 单位与建筑介绍</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide2-3.html">2.3 单位与建筑操作界面</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide2-4.html">2.4 信息界面</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide2-5.html">2.5 得分统计表</a>
+        </li>
+      </ul>
+    </details>
+    <details class="guide-toc-chapter">
+      <summary><span class="toc-chapter-index">3</span><span class="toc-chapter-label">第三章 游戏操作方法</span><span class="toc-chapter-caret">▼</span></summary>
+      <ul class="guide-toc-list">
+        <li><a class="guide-toc-link" href="guide3-1.html">3.1 行动指示</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-2.html">3.2 建造建筑</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-3.html">3.3 创建农民并获取资源</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-4.html">3.4 训练军事单位及操作</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-5.html">3.5 强化与升级</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-6.html">3.6 贸易体系</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-7.html">3.7 游戏快捷键</a>
+        </li>
+      </ul>
+    </details>
+    <details class="guide-toc-chapter">
+      <summary><span class="toc-chapter-index">4</span><span class="toc-chapter-label">第四章 高级战术指导</span><span class="toc-chapter-caret">▼</span></summary>
+      <ul class="guide-toc-list">
+        <li><a class="guide-toc-link" href="guide4-1.html">4.1 士气系统</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-2.html">4.2 编队与阵型</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-3.html">4.3 欧洲国家战术</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-4.html">4.4 美洲原住民战术</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-5.html">4.5 海军战术</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-6.html">4.6 建筑的攻击和防御</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-7.html">4.7 与中立部落结盟</a>
+        </li>
+      </ul>
+    </details>
+  </div>
+</aside>
+          <div class="guide-main-content" id="guideMainContent">
+            <header class="guide-page-head">
+              <span class="guide-eyebrow">GAME GUIDE / 游戏教程详解</span>
+              <h2 class="guide-title">1.2 单人游戏</h2>
+              <p class="guide-chapter">第一章　游戏教程</p>
+            </header>
+            <div class="guide-body">
+<p align="center"><font size="5">1.2 單人遊戲</font></p> <br>
+	        <p align="center"></p>
+             <br>
+
+
+
+
+ <div align="left">　　在主菜单选择单人游戏进入后，这里会有战役、单人任务、随机地图和竞技战役（征服美洲-反击 1.50版独有）几种玩法。点击你想要玩的任意一种模式，或点击返回，可以返回主菜单。</div>
+
+
+			 <br>
+<br>
+
+
+
+
+ <h3 id="1" class="guide-anchor-title">1.2.1 战役</h3> <br>
+
+ <div align="left">　　战役部分是根据真实的历史创建的连续性任务。玩家的目标是根据历史背景故事完成该战役中所有的任务。在原版 1.46 版和反击 1.50 版中各有 8 个战役。建议新玩家可以从第一个战役——哥伦布的航海开始，因为这个系列任务可以算是一个新手的入门教程，在任务过程中，提示框会给出很多指导。</div>
+ <div align="left">　　关于每个战役的内容，详情请参考本站<atarget="_blank"> <font color="#683d15">戰役、任務簡介</font> </a>板块。</div>
+
+
+	  <div class="kuangguide">
+	  <div><strong>战役板块操作</strong></div><p>
+	  <div style="float:left;"><img class="guide-figure" loading="lazy" src="guide/1_2_1.jpg" /></div>
+	  <div style="float:left;padding-left:8px;"><img class="guide-figure" loading="lazy" src="guide/1_2_2.jpg" /></div>
+	  <div style="float:left;padding-left:8px;"><img class="guide-figure" loading="lazy" src="guide/1_2_3.jpg" /></div>
+	  <div style="clear:both;"></div>
+      </p><p>
+
+	  <div><font color="#00638e" size="4">①</font> 选择或输入一个玩家姓名，然后点击“确定”即可；</div>
+	  <div><font color="#00638e" size="4">②</font> 这里显示所有战役的名称，点击选择一个想要玩的战役；</div>
+	  <div><font color="#00638e" size="4">③</font> 点击“开始游戏”图标进入该战役关卡列表；</div>
+	  <div><font color="#00638e" size="4">④</font> 这里列出了这个战役中每个关卡的名称，当你成功完成一个关卡后，下一个关卡才会显示；</div>
+	  <div><font color="#00638e" size="4">⑤</font> 查看关卡的描述以及历史地图；</div>
+	  <div><font color="#00638e" size="4">⑥</font> 选择关卡的难易程度，从“简单”到“不可能”；</div>
+	  <div><font color="#00638e" size="4">⑦</font> 如果要开始一个关卡，选中这个关卡，点击“开始游戏”图标即可。</div>
+	 </div>
+
+	  <br>
+	 <div style="border:1px;border-bottom-style:dotted;"><font size="4px">征服美洲 1.46 原版战役</font></div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 哥伦布的航海 (1492 - 1502)，西班牙</strong></div>
+	 <div  align="left">克里斯托弗·哥伦布到达新世界并建立了第一个定居点。这是一个教程一样的战役，教你如何建造建筑，获取资源和领导军队。</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 皮薩羅的入侵 (1532 - 1544)，西班牙</strong></div>
+	 <div  align="left">皮萨罗征服印加帝国。</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 七年战争 (1756 - 1763)，英国</strong></div>
+	 <div  align="left">重现英法在北美殖民地的战争。</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 七年战争 (1756 - 1763)，法国</strong></div>
+	 <div  align="left">从法国的角度来重现北美新世界的土地征战。</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 特库姆塞的暴動 (1809 - 1813)，美国原住民</strong></div>
+	 <div  align="left">特库姆塞试图将北美原住民的部落联合起来，建立一个反抗美国殖民者的联盟。</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 特库姆塞的暴動 (1809 - 1813)，美国</strong></div>
+	 <div  align="left">美国殖民地镇压特库姆塞的战争。</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 独立战争 (1775 - 1783)，英国</strong></div>
+	 <div  align="left">从欧洲殖民者的角度讲述美国殖民地反抗的故事。</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 独立战争 (1775 - 1783)，美国</strong></div>
+	 <div  align="left">从起义到独立，建立北美第一个独立的国家。</div>
+
+	  <br>
+	 <div style="border:1px;border-bottom-style:dotted;"><font size="4px">征服美洲 反击 1.50版战役</font></div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 黄金国 (1531 - 1541)，德意志</strong></div>
+	 <div  align="left">德意志的探险家在南美洲寻找传说中的黄金国，他们探询未知的土地，与凶猛的原住民战斗，都是为了追求黄金。</div>
+
+ 	 <div  align="left" style="padding-top:8px"><strong> 科尔特兹的远征 (1517 - 1546)，西班牙</strong></div>
+	 <div  align="left">由着名的征服者科尔特兹领导的尤卡坦探险队，远征阿兹台克文明并摧毁了他们的首都特诺奇蒂特兰城。</div>
+
+ 	 <div  align="left" style="padding-top:8px"><strong> 征服尤卡坦 (1517 - 1546)，玛雅</strong></div>
+	 <div  align="left">讲述了部分玛雅文明在尤卡坦半岛抵抗西班牙侵略者的故事。</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 阿兹特克的暴乱 (1517 - 1546)，阿兹特克</strong></div>
+	 <div  align="left">阿兹特克人在特诺奇蒂特兰反抗西班牙侵略者科尔特兹的探险队。</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 庞蒂亚克的暴動 (1760-1767)，美国原住民</strong></div>
+	 <div  align="left">伟大的首领庞蒂亚克企图团结所有原住民部落反抗英国殖民者。</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 英国的反擊 (1760-1767)，英国</strong></div>
+	 <div  align="left">英国殖民者镇压庞蒂亚克的起义。</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 俄罗斯的探险 (1784-1804)，俄罗斯</strong></div>
+	 <div  align="left">俄罗斯殖民者跨过白令海峡，入侵特林吉特人的阿拉斯加土地。</div>
+
+ 	 <div  align="left" style="padding-top:8px"><strong> 冰封之地 (1784-1804)，阿拉斯加原住民</strong></div>
+	 <div  align="left">海达人反抗俄罗斯对他们的土地的侵略。</div>
+
+
+
+			 <br>
+<br>   </p><p align="center"></p>		 <br>   <br>
+
+
+ <h3 id="2" class="guide-anchor-title">1.2.2 单人任务</h3> <br>
+
+<div align="left">　　单人任务不像战役中每个战役有不同的关卡，每一个单人任务都是独立的，玩家可以开始任意一个。每个任务都有不同的游戏模式和胜利目标，包括海军围攻、发展殖民地或攻击原住民的寺庙。建议新手从第一个任务开始，和战役模式一样，第一个单人任务是一个引导新玩家了解熟悉游戏操作的“指南”。</div>
+<div align="left">　　关于每个单人任务的内容，详情请参考本站<atarget="_blank"> <font color="#683d15">戰役、任務簡介</font> </a>板块。</div>
+
+	<div class="kuangguide">
+	<div style="float:left;width:270px"><img class="guide-figure" loading="lazy" src="guide/1_2_4.jpg" /></div>
+
+	<div style="float:left;padding-left:10px;width:400px">
+	<div><strong>单人任务板块操作</strong></div><p>
+	<div><font color="#00638e" size="4">①</font> 这里显示所有单人任务的名称，点击选择一个想要玩的战役；</div>
+	<div><font color="#00638e" size="4">②</font> 查看任务的描述以及历史地图；</div>
+	<div><font color="#00638e" size="4">③</font> 选择关卡的难易程度，从“简单”到“不可能”；</div>
+	<div><font color="#00638e" size="4">④</font> 如果要开始一个关卡，选中这个关卡，点击“开始游戏”图标即可。</div>
+	</div>
+	<div style="clear:both;"></div>
+	</div>
+	 	  <br>
+	 <div style="border:1px;border-bottom-style:dotted;"><font size="4px">征服美洲 1.46 原版单人任务</font></div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 白色神的归来</strong></div>
+	 <div  align="left">扮演西班牙征服史弗朗西斯科·德·蒙特霍，去征服尤卡坦半岛的玛雅城邦。（教程任务）</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 无敌舰队</strong></div>
+	 <div  align="left">指挥西班牙军队，消灭敌人的战略优势。</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 伏击</strong></div>
+	 <div  align="left">领导法国军队，阻止英军的前进。注意使用战术。</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 玛雅的复仇</strong></div>
+	 <div  align="left">西班牙征服者要抢夺玛雅人的土地，带领玛雅人进行抵抗。</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 圣胡安河</strong></div>
+	 <div  align="left">在新的世界刚刚落地，你的任务是为西班牙探索新的土地。你要面对玛雅、印加人和阿兹特克人，寻找到黄金。</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 美国土著的起义</strong></div>
+	 <div  align="left">特库姆塞已经联合了几十个部落反抗白人。指挥美国军队，击败各个部落。</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 法国军队</strong></div>
+	 <div  align="left">英国的城市影响了你的战略，攻击这座城市，给英国人展示一下法国的力量。</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 打猎</strong></div>
+	 <div  align="left">野牛的营养价值很高，你要寻找并猎取他们。南部的部落和英国人随时可能攻击你。</div>
+
+	   <br>
+	<div style="border:1px;border-bottom-style:dotted;"><font size="4px">征服美洲 反击 1.50版单人任务</font></div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 引导</strong></div>
+	 <div  align="left">扮演西班牙征服史弗朗西斯科·德·蒙特霍，去征服尤卡坦半岛的玛雅城邦。（教程任务）</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 新酋长</strong></div>
+	 <div  align="left">作为一个苏族部落有抱负的领导者，你会将一个珍贵的遗迹从殖民者手里抢夺回来。</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 征服阿拉斯加</strong></div>
+	 <div  align="left">俄罗斯人来到阿拉斯加，他们没有盟友，并且需要面对本地的特林吉特人。</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 葡萄牙语还是印加语</strong></div>
+	 <div  align="left">选择加入印加人或葡萄牙人，为伯南布科的控制权而战。消灭敌人的建筑。</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 海上封锁</strong></div>
+	 <div  align="left">我們的英國海軍港口受到法國艦隊的攻擊。 他們的基地和我們的基地都位於半島上。</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 独立战争</strong></div>
+	 <div  align="left">美國需要你。代表美國反抗英國的統治。目標是擊敗英國軍隊並解放你的人民。</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 奴隶贸易</strong></div>
+	 <div  align="left">带领想要寻找财富的西班牙探险者去美洲原住民的地盘搜刮奴隶。</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 法国的进攻</strong></div>
+	 <div  align="left">作为英国将领，你必须抵制法国和印加人的攻击。领导你的部队，摧毁法国建筑。</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 荷兰的权威</strong></div>
+	 <div  align="left">你在荷兰与西班牙争夺霸权的战争前线。帮助印加人，他们是一个强大的盟友。</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 美德沙漠战争</strong></div>
+	 <div  align="left">你领导德意志军队，将于美军在沙漠中展开厮杀。</div>
+
+	 <div  align="left" style="padding-top:8px"><strong> 祖先的土地</strong></div>
+	 <div  align="left">海达人已经准备好对抗俄罗斯侵略者。不要忘记海上的进攻。</div>
+
+
+			 <br>
+<br>   </p><p align="center"></p>		 <br>   <br>
+
+ <h3 id="3" class="guide-anchor-title">1.2.3 随机地图</h3> <br>
+
+ <div align="left">　　如果想要自定义一局游戏，可以通过随机地图模式来达到。你可以设置几乎所有的原始参数（包括国家、地图类型、地图大小、难易程度、初始资源等等），来开始一场你喜欢的游戏。随机地图和战役、单人任务不同，他没有故事情节，你唯一的目标就是打败所有的对手。如果地图选择随机，那么每次进入地图总有不同。有了随机地图模式，理论上可以拥有无限数量的地图。</div>
+
+
+
+	<div class="kuangguide">
+	<div style="float:left;width:270px"><img class="guide-figure" loading="lazy" src="guide/1_2_5.jpg" /></div>
+
+	<div style="float:left;padding-left:10px;width:400px">
+	<div><strong>随机地图模式操作</strong></div><p>
+	<div><font color="#00638e" size="4">①</font> 选择国家参数，你的名字会出现在第一行，第一行右边是你的国家、颜色、组队选项；</div>
+	<div><font color="#00638e" size="4">②</font> 为电脑玩家选择国家、颜色、组队、难度等参数；</div>
+	<div><font color="#00638e" size="4">③</font> 选择游戏开始的参数，包括地图类型、地图大小、难易程度、初始资源等等。滚动右边的滚动条可以查看完整选项；</div>
+	<div><font color="#00638e" size="4">④</font> 这里会显示这个地图可能的形式；</div>
+	<div><font color="#00638e" size="4">⑤</font> 一切都选择好了之后，要开始这个随机游戏，点击“开始游戏”图标即可。</div>
+	</div>
+	<div style="clear:both;"></div>
+	</div>
+	   	 <br>
+
+
+<div align="left" style="height:400px;">
+	 <table width="190" border="0" cellspacing="0" cellpadding="0" align="right">
+<tbody>
+<tr >
+<td>
+
+</td>
+<td>
+<img class="guide-figure" loading="lazy" src="guide/1_2_6.jpg" alt="" border="0"></a>
+</td>
+</tr>
+</tbody>
+</table>
+ 		 </p><p align="left">　　下面将详细介绍随机地图中的每一个初始参数。</p>
+
+<p align="left"><strong>Designed/设计好的</strong></p>
+<div align="left"> 选择这里，可以查看并选择玩家自己设计制作的地图，选择一个设计好的的地图（游戏参数已经通过地图编辑设定好了），在左边的玩家选项里，选择地图上相应的玩家颜色，即可开始。</div>
+
+<p align="left"><strong>Random/随机模式</strong></p>
+<div align="left"> 这是最常用的随机地图模式，选择这里，就可以设定几乎所有参数。</div>
+
+<p align="left"><strong>Saved/保存的地图</strong></p>
+<div align="left"> 这里可以读取游戏中保存的进度，选择一个进度，在左边的玩家选项里，选择地图上相应的玩家颜色，即可开始。</div>
+
+		 </div>
+
+
+		 <br>
+<div  align="left"><strong>Landscape Type/地形类型</strong> 	</div>
+<div align="left"> 该选项可以决定地图地形的陆地和水面比率。这将会影响到后来的战斗模式。</div>
+	<div class="xuanxiang"><strong><i>Land/陆地</i></strong> —— 地图主要以陆地为主，可能会有几个小型水域</div>
+	<div class="xuanxiang"><strong><i>Mediterranean/地中海</i></strong> —— 在中间有一大片水域的陆地地图</div>
+	<div class="xuanxiang"><strong><i>Peninsulas/半岛</i></strong> —— 大片和水域边缘临近的陆地</div>
+    <div class="xuanxiang"><strong><i>Islands/岛屿</i></strong> —— 水域里互相独立的几块岛屿</div>
+    <div class="xuanxiang"><strong><i>Continents/大陆群</i></strong> —— 几块大型的被水域环绕的陆地</div>
+    <div class="xuanxiang"><strong><i>Continent/大陆</i></strong> —— 一整块被水域环绕的陆地</div>
+	<div class="xuanxiang"><strong><i>Random/随机</i></strong> —— 从以上几种地形类型中随机决定</div>
+
+
+				 <br>
+<div align="left"><strong>Ground Type/地貌类型</strong> 		</div>
+<div align="left"> 该选项可以调整地面的自然环境，这将会决定战术策略。例如大片旷野作战的对抗性很强，而高远地区适合阵地战。</div>
+	<div class="xuanxiang"><strong><i>Plain/平原</i></strong> —— 大片平坦的陆地，几乎没有丘陵或山脉</div>
+	<div class="xuanxiang"><strong><i>Low Mountains/低矮山脉</i></strong> —— 大片陆地中有低矮的山</div>
+	<div class="xuanxiang"><strong><i>High Mountains/高达山脉</i></strong> —— 大片陆地中有高大的山</div>
+    <div class="xuanxiang"><strong><i>Highlands/高地</i></strong> —— 比临近的陆地搞的地区，而且有很多丘陵或山</div>
+    <div class="xuanxiang"><strong><i>Plateaus/高原</i></strong> —— 一块高起的陆地，有高低不同的地区</div>
+	<div class="xuanxiang"><strong><i>Random/随机</i></strong> —— 从以上几种地貌类型中随机决定</div>
+
+
+				 <br>
+<div  align="left"><strong>Climatic Zone/气候区域</strong>	</div>
+<div align="left"> 该选项决定了游戏地图中的环境所处的气候带。不同的气候区域反应了美洲陆地不同的环境，可以看到安第斯的沙漠，热带尤卡坦的雨林，美国大平原等不同的气候。不同的气候区域中，地图中的树木数量、中立部落和野生动物也会有一些差异。</div>
+	<div class="xuanxiang"><strong><i>North/北部</i></strong> —— 覆盖大片森林的寒冷区域</div>
+	<div class="xuanxiang"><strong><i>Moderate/温和</i></strong> —— 有混合森林的中等温和区域</div>
+    <div class="xuanxiang"><strong><i>Tropical/热带</i></strong> —— 有雨林和灌木丛的温暖区域</div>
+    <div class="xuanxiang"><strong><i>Desert/沙漠</i></strong> —— 到处都是沙子的炎热旷野</div>
+	<div class="xuanxiang"><strong><i>Random/随机</i></strong> —— 从以上几种气候区域中随机决定</div>
+
+
+
+			 <br>
+<div  align="left"><strong>Initial Resource/初始资源</strong> 	</div>
+<div align="left"> 该选项可以用来设定游戏开始时，每个游戏玩家的初始资源数量。初始资源数量直接决定游戏发展速度。</div>
+	<div class="xuanxiang"><strong><i>Normal/标准</i></strong> —— 发展所必须的少量资源，各项资源均数量为1000</div>
+	<div class="xuanxiang"><strong><i>Rich/富有</i></strong> —— 有较多的资源，各项资源数量均为10000</div>
+    <div class="xuanxiang"><strong><i>Thousands/数千</i></strong> —— 快速发展所需要，各项资源数量均为100000</div>
+    <div class="xuanxiang"><strong><i>Millsions/百万</i></strong> —— 有大量的资源，各项资源数量均为1000000</div>
+	<div class="xuanxiang"><strong><i>Random/随机</i></strong> —— 从以上几种初始资源中随机决定</div>
+
+
+
+			 <br>
+<div  align="left"><strong>Minerals/矿产数量</strong> 	</div>
+<div align="left"> 该选项可以用来设定地图上的矿产数量。若地图上矿产匮乏，就会导致真多矿产的斗争。控制大多数矿产，也就意味着控制了多数资源。</div>
+	<div class="xuanxiang"><strong><i>Lean/贫乏</i></strong> —— 每个玩家区域内黄金、石头、铁和煤矿各有1个</div>
+	<div class="xuanxiang"><strong><i>Medium/中等</i></strong> —— 每个玩家区域内黄金、石头、铁和煤矿各有2个</div>
+    <div class="xuanxiang"><strong><i>Rich/富有</i></strong> —— 每个玩家区域内黄金、石头、铁和煤矿各有3个</div>
+	<div class="xuanxiang"><strong><i>Random/随机</i></strong> —— 从以上几种矿产数量中随机决定</div>
+
+
+
+ 	 <p> <div class="note">
+在随机游戏中，地图中的矿产一般产生在玩家农民出生地周边；其中金矿、石头和铁一般在附近，煤矿一般稍微远一点，需要玩家去侦查才能发现。
+	 </div>
+
+
+
+
+
+		 <br>
+<div align="left"><strong>Map Size/地图尺寸</strong></div>
+<div align="left"> 该选项可以设定地图的大小，大型地图会给玩家更多的活动空间。战役与单人任务中的地图大小都是“一般”模式的。但是玩家在行军过程中也需要花费更多时间。在电脑硬件上，大型地图会占用更多的电脑资源。</div>
+	<div class="xuanxiang"><strong><i>Normal/标准</i></strong> —— 标准尺寸的地图</div>
+	<div class="xuanxiang"><strong><i>Large/大型(2×2)</i></strong> —— 标准尺寸地图的4倍大小</div>
+	<div class="xuanxiang"><strong><i>Huge/巨大(4×4)</i></strong> —— 标准尺寸地图的16倍大小</div>
+
+
+
+
+
+		 <br>
+<div align="left"><strong>Start Options/起始选项</strong></div>
+<div align="left"> 该选项可以设定每个玩家初始时的农民和部队数量。</div>
+	<div class="xuanxiang"><strong><i>Default/默认</i></strong> —— 开始只有一些农民，没有军队</div>
+	<div class="xuanxiang"><strong><i>Army/军队</i></strong> —— 开始有一些部队和一群农民</div>
+	<div class="xuanxiang"><strong><i>Big Army/大部队</i></strong> —— 开始有大量部队和一群农民</div>
+	<div class="xuanxiang"><strong><i>Extensive Army/超大部队</i></strong> —— 开始有很多的部队和一群农民</div>
+	<div class="xuanxiang"><strong><i>Army of Peasants/农民军</i></strong> —— 开始有很多农民</div>
+
+
+
+			 <br>
+<div align="left"><strong>Fog of War/战争迷雾</strong></div>
+<div align="left"> 该选项可以设定这场随机游戏中玩家是否可以看见全部地图，抑或只能看到自己和盟友部队周边的地区。</div>
+	<div class="xuanxiang"><strong><i>Default/默认</i></strong> —— 地图默认开启战争迷雾</div>
+	<div class="xuanxiang"><strong><i>No Fog of War/无战争迷雾</i></strong> —— 地图不开启战争迷雾</div>
+
+
+
+			 <br>
+<div align="left"><strong>Cannons/加农炮</strong></div>
+<div align="left"> 该选项可以决定这场随机游戏中玩家是否可以建造加农炮。</div>
+	<div class="xuanxiang"><strong><i>Default/默认</i></strong> —— 默认运行建造标准的加农炮</div>
+	<div class="xuanxiang"><strong><i>No Cannons/无加农炮</i></strong> —— 所有玩家都不能建造加农炮</div>
+	<div class="xuanxiang"><strong><i>Expensive Cannons/昂贵的加农炮</i></strong> —— 加农炮比一般情况要贵很多</div>
+
+
+			 <br>
+<div align="left"><strong>Peace Time/和平时间</strong></div>
+<div align="left"> 该选项决定了游戏起始内多久时间内无法进行进攻敌人。和平时间内，若跨界进攻别人，则进攻单位会消亡，也不能跨界建造建筑。</div>
+	<div class="xuanxiang"><strong><i>5 mins/5分钟</i></strong> —— 和平时间5分钟</div>
+	<div class="xuanxiang"><strong><i>10 mins/10分钟</i></strong> —— 和平时间10分钟</div>
+	<div class="xuanxiang"><strong><i>20 mins/20分钟</i></strong> —— 和平时间20分钟</div>
+    <div class="xuanxiang"><strong><i>30 mins/30分钟</i></strong> —— 和平时间30分钟</div>
+	<div class="xuanxiang"><strong><i>45 mins/45分钟</i></strong> —— 和平时间45分钟</div>
+	<div class="xuanxiang"><strong><i>60 mins/60分钟</i></strong> —— 和平时间60分钟</div>
+	<div class="xuanxiang"><strong><i>1.5 hrs/1.5小时</i></strong> —— 和平时间1.5小时</div>
+	 <div class="xuanxiang"><strong><i>2 hrs/2小时</i></strong> —— 和平时间2小时</div>
+	 <div class="xuanxiang"><strong><i>3 hrs/3小时</i></strong> —— 和平时间3小时</div>
+	 <div class="xuanxiang"><strong><i>4 hrs/4小时</i></strong> —— 和平时间4小时</div>
+
+
+
+			 <br>
+<div align="left"><strong>Auto Save/自动保存</strong></div>
+<div align="left"> 通过这个选项，可以设定游戏过程中每隔若干分钟自动保存一次，自动保存的游戏以后可以再次读取。</div>
+	<div class="xuanxiang"><strong><i>Every minute/每1分钟</i></strong> —— 每1分钟自动保存一次</div>
+	<div class="xuanxiang"><strong><i>Every 2 minute/每2分钟</i></strong> —— 每2分钟自动保存一次</div>
+	<div class="xuanxiang"><strong><i>Every 4 minute/每4分钟</i></strong> —— 每4分钟自动保存一次</div>
+	<div class="xuanxiang"><strong><i>Every 6 minute/每6分钟</i></strong> —— 每6分钟自动保存一次</div>
+	<div class="xuanxiang"><strong><i>Every 8 minute/每8分钟</i></strong> —— 每8分钟自动保存一次</div>
+	<div class="xuanxiang"><strong><i>Every 10 minute/每10分钟</i></strong> —— 每10分钟自动保存一次</div>
+	<div class="xuanxiang"><strong><i>Never/从不保存</i></strong> —— 不开启自动保存</div>
+
+
+
+			 <br>
+<div align="left"><strong>Victory/胜利条件</strong></div>
+<div align="left"> 这个选项可以设置如何判定玩家是否胜利。有两种胜利条件，全部摧毁（摧毁或占领敌军所有的单位和建筑物）和得分（在指定时间内得分最高的玩家胜利）。</div>
+	<div class="xuanxiang"><strong><i>Annihilation/全部摧毁</i></strong> —— 摧毁或占领敌军所有的单位和建筑物</div>
+	 <div class="xuanxiang"><strong><i>Score/得分</i></strong> —— 可以设定在30分钟、45分钟、1小时、1.5小时、2小时、4小时和8小时时间内得分最</div>
+	  <div class="xuanxiang" style="padding-left:146px;!important">高的玩家胜利</div>
+
+
+
+			 <br>
+<br>  </p><p align="center"></p>		 <br>   <br>
+
+ <h3 id="4" class="guide-anchor-title">1.2.4 竞技战役</h3> <br>
+
+ <div align="left">　　竞技战役是 征服美洲-反击 1.50 独有的单人战斗模式。可以提升玩家的军事战略水平。竞技战役一共有10个关卡，每完成一个关卡，才会解锁后一个。</div>
+ <div align="left">　　有两种方法可以开始竞技战役游戏，如果你想直接开始最新的关卡，可以点击“快速开始”按钮，如果你想了解每一个竞技战役，可以点击“竞技战役菜单”按钮。</div>
+
+	  <div class="kuangguide">
+	  <div><strong>竞技战役战役板块</strong></div><p>
+	  <div style="float:left;"><img class="guide-figure" loading="lazy" src="guide/1_2_7.jpg" /></div>
+	  <div style="float:left;padding-left:8px;"><img class="guide-figure" loading="lazy" src="guide/1_2_8.jpg" /></div>
+	  <div style="float:left;padding-left:8px;"><img class="guide-figure" loading="lazy" src="guide/1_2_9.jpg" /></div>
+	  <div style="clear:both;"></div>
+      </p><p>
+
+	  <div><font color="#00638e" size="4">①</font> 全球玩家在竞技战役板块的得分前7位排行榜以及玩家的得分情况；</div>
+	  <div><font color="#00638e" size="4">②</font> “快速开始”按钮，点击直接开始最新的关卡；</div>
+	  <div><font color="#00638e" size="4">③</font> 点击“竞技战役菜单”按钮可以进入所有的竞技战役清单页面；</div>
+	  <div><font color="#00638e" size="4">④</font> 这里列出了竞技战役关卡的名称，当你成功完成一个关卡后，下一个关卡才会显示；</div>
+	  <div><font color="#00638e" size="4">⑤</font> 选择竞技战役的难易程度，从“简单”到“不可能”；</div>
+	  <div><font color="#00638e" size="4">⑥</font> 查看竞技战役的描述以及地图；</div>
+	  <div><font color="#00638e" size="4">⑦</font> 如果要开始一个竞技战役，选中这个战役，点击“开始游戏”图标即可；</div>
+	  <div><font color="#00638e" size="4">⑧</font> 三个褐色框分别显示玩家在该战役中的得分情况与最高分，这3个得分点分别是难度、策略和总计；</div>
+	  <div><font color="#00638e" size="4">⑨</font> “重试”按钮可以重新进行这场竞技战役。</div>
+	 </div>
+
+
+
+	  <br>
+
+<div align="left" style="height:340px;">
+<table width="190" border="0" cellspacing="0" cellpadding="0" align="right">
+<tbody>
+<tr >
+<td>
+
+</td>
+<td>
+<img class="guide-figure" loading="lazy" src="guide/1_2_10.jpg" alt="" border="0"></a>
+</td>
+</tr>
+</tbody>
+</table>
+ 		 </p><p align="left">　　当竞技战役开始的时候，你有30秒的时间查看双方的兵力、升级军事单位的属性和进行预先指派操作，这些信息和操作界面会在右上角显示出来，如右图所示。</p>
+		 <p align="left">　　玩家可以点击操作框内的图标进行查看和操作，如果操作完成，可以点击“READY”按钮开始这场战役。</p>
+		 <p align="left">　　在战役结束后，会显示一个带有分数的窗口，玩家可以选择重新开始游戏或回到竞技战役菜单页面。</p>
+
+	 <div style="width:400px;!important"  class="kuangguide"><div><strong>小提示：</strong></div>
+
+	 <div>单人游戏和多人游戏中都含有竞技战役模式，关于多人游戏中的竞技战役模式，请参考 <a href="guide1-3.html#3"><font color="#683d15">1.3.3 竞技战役</font></a> 章节。</div> </div>
+
+		 </div><br><br><div  style="padding-left:8px;">
+
+<div  style="text-align:left;width:110px;  float:left;">
+<a href="guide1-1.html" style="font-size:16px;color:#f9f0e8;text-align:left;">
+</a>
+ </div>
+<div  style="text-align:left;width:467px;  float:left;"> 　
+</div>
+<div  style="text-align:right;width:111px;float:left;">
+<a href="guide1-3.html" style="font-size:16px;color:#f9f0e8;">
+<div onmouseover="this.style.backgroundColor='rgba(96, 67, 28,0.3)';this.style.color='#4f2806'" onmouseout="this.style.backgroundColor='rgba(96, 67, 28,0.7)';this.style.color='#f9f0e8'" style="padding:4px 12px 4px 6px; border-color:#855c34; border-style:solid;border-width:1px; background:rgba(96, 67, 28,0.7); width:110px; ">
+下一节 >>>
+</div></a>
+ </div>
+ <div style="clear:both;"></div>
+
+  </div>
+
+
+
+
+
+
+
+
+    <br>
+            </div>
+<div class="guide-nav"> <a href="guide1-1.html">&#9664; 上一节</a> <a href="index.html">返回目录</a> <a href="guide1-3.html">下一节 &#9654;</a> </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="site-footer"></div><script src="../footer.js"></script>
+  <script>
+    (function () {
+      const bgSlides = Array.from(document.querySelectorAll('#bgSlideshow .bg-slide'));
+      let currentBg = 0;
+      if (bgSlides.length > 1) {
+        setInterval(() => {
+          bgSlides[currentBg].classList.remove('active');
+          currentBg = (currentBg + 1) % bgSlides.length;
+          void bgSlides[currentBg].offsetWidth;
+          bgSlides[currentBg].classList.add('active');
+        }, 7000);
+      }
+
+      const topHeader = document.getElementById('topBrandHeader');
+      const actionBar = document.getElementById('actionBarContainer');
+      const spacer = document.getElementById('actionBarSpacer');
+      function updateStickyHeader() {
+        const triggerOffset = topHeader ? topHeader.offsetHeight : 100;
+        if (window.scrollY >= triggerOffset) {
+          if (!document.body.classList.contains('is-scrolled')) {
+            if (spacer && actionBar) spacer.style.height = actionBar.offsetHeight + 'px';
+            document.body.classList.add('is-scrolled');
+          }
+        } else if (document.body.classList.contains('is-scrolled')) {
+          document.body.classList.remove('is-scrolled');
+          if (spacer) spacer.style.height = '0px';
+        }
+      }
+      window.addEventListener('scroll', updateStickyHeader, { passive: true });
+      window.addEventListener('resize', () => {
+        if (document.body.classList.contains('is-scrolled') && spacer && actionBar) {
+          spacer.style.height = actionBar.offsetHeight + 'px';
+        }
+      });
+      updateStickyHeader();
+
+      const navItems = Array.from(document.querySelectorAll('#actionNavList .nav-item'));
+      navItems.forEach((item) => {
+        const trigger = item.querySelector('.nav-trigger');
+        if (!trigger) return;
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = item.classList.contains('open');
+          navItems.forEach((n) => n.classList.remove('open'));
+          if (!isOpen) item.classList.add('open');
+        });
+      });
+      document.addEventListener('click', () => navItems.forEach((n) => n.classList.remove('open')));
+
+      const tocSidebar = document.getElementById('guideTocSidebar');
+      const tocToggle = document.getElementById('guideTocToggle');
+      const tocCaret = document.getElementById('guideTocCaret');
+      if (tocToggle && tocSidebar) {
+        tocToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const expanded = tocSidebar.classList.toggle('is-expanded');
+          tocToggle.setAttribute('aria-expanded', String(expanded));
+          if (tocCaret) tocCaret.textContent = expanded ? '\u25B2' : '\u25BC';
+        });
+      }
+
+      const subLinks = Array.from(document.querySelectorAll('.guide-toc-sublink[href*="#"]'));
+      const targets = subLinks.map((a) => {
+        const id = a.getAttribute('href').split('#')[1];
+        return { link: a, el: document.getElementById(id) || document.querySelector('a[name="' + id + '"]') };
+      }).filter((x) => x.el);
+
+      function highlightAnchor() {
+        const offset = window.innerWidth <= 1080 ? 120 : 100;
+        let active = null;
+        targets.forEach((item) => {
+          if (item.el.getBoundingClientRect().top <= offset) active = item.link;
+        });
+        subLinks.forEach((a) => a.classList.toggle('active', a === active));
+      }
+      if (targets.length) {
+        window.addEventListener('scroll', highlightAnchor, { passive: true });
+        highlightAnchor();
+      }
+    })();
+  </script></body>
+</html>

@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.3 多人游戏 | 游戏教程详解 | 征服美洲大中华区游戏平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="guide/favicon.ico" type="image/x-icon" />
+  <link rel="Bookmark" href="guide/favicon.ico" />
+  <link href="../../style.css" rel="stylesheet"/>
+  <style>
+    /* ---------- 现代教程排版 ---------- */
+    .textured-frame .frame-inner-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 26px;
+    }
+
+    .guide-toc-sidebar {
+      flex: 0 0 234px;
+      width: 234px;
+      position: sticky;
+      top: 62px;
+      z-index: 15;
+      background: linear-gradient(180deg, rgba(42, 23, 12, 0.95), rgba(16, 9, 5, 0.97));
+      border: 1px solid rgba(197, 155, 67, 0.42);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,224,150,0.16);
+      padding: 14px 12px 16px;
+      max-height: calc(100vh - 84px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .guide-toc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(197,155,67,0.34);
+    }
+
+    .guide-toc-brand {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #f4d68c;
+      text-decoration: none !important;
+    }
+    .guide-toc-brand:hover { color: #fff2cf; }
+
+    .guide-toc-toggle {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(180deg, #54321a, #2b160b);
+      border: 1px solid #c59b43;
+      color: #f4d68c;
+      font: 600 0.74rem 'Noto Serif SC', serif;
+      padding: 4px 9px;
+      cursor: pointer;
+    }
+
+    .guide-toc-groups { overflow-y: auto; padding-right: 3px; }
+    .guide-toc-groups::-webkit-scrollbar { width: 5px; }
+    .guide-toc-groups::-webkit-scrollbar-thumb { background: rgba(197,155,67,0.45); }
+
+    .guide-toc-chapter { border-bottom: 1px dotted rgba(197,155,67,0.22); }
+    .guide-toc-chapter:last-child { border-bottom: none; }
+    .guide-toc-chapter > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 6px;
+      color: #d9c39b;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: color .18s ease, background .18s ease;
+    }
+    .guide-toc-chapter > summary::-webkit-details-marker { display: none; }
+    .guide-toc-chapter > summary:hover { color: #f4d68c; background: rgba(197,155,67,0.1); }
+    .guide-toc-chapter[open] > summary { color: #f4d68c; }
+    .toc-chapter-index {
+      flex: 0 0 auto;
+      width: 24px; height: 24px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(197,155,67,0.5);
+      border-radius: 50%;
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+    }
+    .toc-chapter-label { flex: 1 1 auto; line-height: 1.3; }
+    .toc-chapter-caret { font-size: 0.6rem; color: var(--gold-mid); transition: transform .18s ease; }
+    .guide-toc-chapter[open] .toc-chapter-caret { transform: rotate(180deg); }
+
+    .guide-toc-list {
+      list-style: none;
+      margin: 0 0 8px;
+      padding: 0 0 0 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .guide-toc-link {
+      display: block;
+      padding: 5px 9px;
+      color: #e4d4b3;
+      text-decoration: none !important;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.86rem;
+      line-height: 1.35;
+      border-left: 2px solid transparent;
+      border-radius: 0 3px 3px 0;
+      transition: background .18s ease, color .18s ease, border-color .18s ease, padding-left .18s ease;
+    }
+    .guide-toc-link:hover { background: rgba(197,155,67,0.12); color: #f4d68c; padding-left: 12px; }
+    .guide-toc-link.current {
+      background: linear-gradient(90deg, rgba(197,155,67,0.24), rgba(197,155,67,0.04));
+      border-left-color: #f4d68c;
+      color: #fff2cf;
+      font-weight: 700;
+    }
+    .guide-toc-sublist { list-style: none; margin: 2px 0 6px; padding: 0 0 0 15px; }
+    .guide-toc-sublink {
+      display: block;
+      padding: 3px 8px;
+      color: #bda982;
+      text-decoration: none !important;
+      font-size: 0.79rem;
+      line-height: 1.3;
+      border-left: 1px solid rgba(197,155,67,0.22);
+      transition: color .18s ease, background .18s ease;
+    }
+    .guide-toc-sublink:hover, .guide-toc-sublink.active { color: #f4d68c; background: rgba(197,155,67,0.12); }
+
+    .guide-main-content { flex: 1 1 0; min-width: 0; }
+    .guide-page-head {
+      position: relative;
+      padding: 4px 0 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(197,155,67,0.3);
+    }
+    .guide-page-head::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -1px;
+      width: 74px; height: 2px;
+      background: linear-gradient(90deg, var(--gold-bright), transparent);
+    }
+    .guide-eyebrow {
+      display: inline-block;
+      font-family: 'Cinzel', 'Noto Serif SC', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      color: var(--gold-mid);
+      margin-bottom: 7px;
+      text-transform: uppercase;
+    }
+    .guide-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(1.55rem, 3vw, 2.1rem);
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.25;
+      letter-spacing: 0.05em;
+    }
+    .guide-chapter { color: var(--parchment-muted); font-size: 0.9rem; margin-top: 8px; line-height: 1.7; }
+
+    .guide-body {
+      font-family: 'Noto Serif SC', serif;
+      color: var(--parchment-text) !important;
+      font-size: 0.98rem;
+      line-height: 1.9;
+    }
+    .guide-body div, .guide-body p, .guide-body td, .guide-body th, .guide-body span { color: var(--parchment-text) !important; }
+    .guide-body font { color: inherit !important; }
+    .guide-body a, .guide-body a:link, .guide-body a:visited,
+    .guide-body a:hover, .guide-body a:active {
+      color: var(--gold-bright) !important;
+      text-decoration: none !important;
+      border-bottom: none !important;
+      background-image: none !important;
+    }
+    .guide-body a:hover { color: #fff2cf !important; }
+    .guide-body img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid rgba(197,155,67,0.38);
+      border-radius: 4px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+      background: #0d0704;
+      vertical-align: middle;
+    }
+    .guide-body img.guide-figure {
+      display: block;
+      margin: 18px auto 22px;
+      padding: 7px;
+      border: 1px solid rgba(197,155,67,0.45);
+      background: linear-gradient(180deg, rgba(45,25,14,0.65), rgba(20,11,6,0.8));
+    }
+    .guide-body h3.guide-anchor-title, .guide-body h3.guide-section-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #f4d68c !important;
+      margin: 30px 0 12px;
+      padding: 7px 0 8px 14px;
+      border-left: 3px solid var(--gold-mid);
+      border-bottom: 1px dotted rgba(197,155,67,0.3);
+      scroll-margin-top: 78px;
+      line-height: 1.4;
+    }
+    .guide-body h3.guide-section-title { font-size: 1.2rem; text-align: center; border-left: none; padding-left: 0; }
+    .guide-body .mulu1, .guide-body .mulu2, .guide-body .mulu3 {
+      border-bottom: 1px dotted rgba(197,155,67,0.28);
+      padding: 6px 4px;
+    }
+    .guide-body .mulu1 { margin-top: 14px; font-weight: 700; color: var(--gold-bright) !important; }
+    .guide-body .mulu2 { padding-left: 30px; }
+    .guide-body .mulu3 { padding-left: 56px; font-size: 0.94rem; color: var(--parchment-muted) !important; }
+    .guide-body .kuangguide,
+    .guide-body .panel, .guide-body .panel-default {
+      background: linear-gradient(180deg, rgba(45,25,14,0.72), rgba(22,12,7,0.85));
+      border: 1px solid rgba(154,116,48,0.42);
+      border-radius: 4px;
+      padding: 14px 16px;
+      margin: 16px 0;
+      box-shadow: inset 0 1px 0 rgba(255,224,150,0.12);
+    }
+    .guide-body .panel-heading { padding: 0; }
+    .guide-body .panel-title { margin: 0; }
+    .guide-body .panel-body { padding: 8px 0; }
+    .guide-body hr { border: none; border-top: 1px dotted rgba(197,155,67,0.35); margin: 20px 0; }
+
+    .guide-note {
+      margin: 18px 0;
+      padding: 13px 16px 13px 42px;
+      position: relative;
+      border: 1px solid rgba(197,155,67,0.35);
+      border-left: 3px solid var(--gold-mid);
+      border-radius: 0 4px 4px 0;
+      background: linear-gradient(90deg, rgba(197,155,67,0.12), rgba(197,155,67,0.02));
+      color: var(--parchment-text) !important;
+      font-size: 0.94rem;
+      line-height: 1.8;
+    }
+    .guide-note::before {
+      content: 'i';
+      position: absolute;
+      left: 14px; top: 13px;
+      width: 19px; height: 19px;
+      border: 1px solid var(--gold-mid);
+      border-radius: 50%;
+      color: #f4d68c;
+      font: italic 700 0.75rem/17px 'Cinzel', serif;
+      text-align: center;
+    }
+    .guide-nav {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-top: 32px; padding-top: 18px;
+      border-top: 1px solid rgba(197,155,67,0.28);
+      flex-wrap: wrap;
+    }
+    .guide-nav a {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px;
+      color: var(--gold-bright) !important;
+      border: 1px solid rgba(197,155,67,0.45);
+      border-radius: 3px;
+      background: linear-gradient(180deg, rgba(84,50,26,0.55), rgba(43,22,11,0.7));
+      text-decoration: none !important;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.9rem;
+      transition: background .18s ease, color .18s ease, transform .18s ease;
+    }
+    .guide-nav a:hover { color: #fff2cf !important; background: rgba(197,155,67,0.24); transform: translateY(-1px); }
+
+    /* ---------- 教程目录卡片 ---------- */
+    .guide-intro {
+      padding: 16px 18px;
+      border: 1px solid rgba(197,155,67,0.28);
+      border-radius: 4px;
+      background: linear-gradient(180deg, rgba(45,25,14,0.6), rgba(20,11,6,0.7));
+      margin-bottom: 22px;
+    }
+    .guide-intro p { margin: 0 0 8px; line-height: 1.9; }
+    .guide-intro p:last-child { margin-bottom: 0; }
+    .chapter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .chapter-card {
+      border: 1px solid rgba(197,155,67,0.34);
+      border-radius: 5px;
+      background: linear-gradient(180deg, rgba(45,25,14,0.62), rgba(18,10,5,0.8));
+      box-shadow: inset 0 1px 0 rgba(255,224,150,0.1);
+      overflow: hidden;
+    }
+    .chapter-card-head {
+      display: flex; align-items: center; gap: 12px;
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(197,155,67,0.28);
+      background: linear-gradient(90deg, rgba(197,155,67,0.16), transparent);
+    }
+    .chapter-card-num {
+      flex: 0 0 auto;
+      width: 34px; height: 34px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(197,155,67,0.55);
+      border-radius: 4px;
+      color: #f4d68c;
+      font: 700 0.9rem 'Cinzel', 'Noto Serif SC', serif;
+    }
+    .chapter-card-title { font: 700 1.02rem 'Noto Serif SC', serif; color: #f4d68c; }
+    .chapter-card-body { padding: 8px 16px 14px; }
+    .chapter-card-body a {
+      display: inline-block;
+      margin: 4px 12px 4px 0;
+      color: #e4d4b3;
+      text-decoration: none !important;
+      font-size: 0.92rem;
+      border-bottom: 1px dotted rgba(197,155,67,0.3);
+      padding: 2px 0;
+      transition: color .18s ease;
+    }
+    .chapter-card-body a:hover { color: #fff2cf; border-bottom-color: #f4d68c; }
+    .chapter-card-body .sub-links { color: var(--parchment-muted); font-size: 0.81rem; margin: -2px 0 8px; }
+    .chapter-card-body .sub-links a { font-size: 0.81rem; color: var(--parchment-muted); margin-right: 9px; border: none; }
+    .chapter-card-body .sub-links a:hover { color: #f4d68c; }
+    .cover-gallery { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(197,155,67,0.25); }
+    .cover-gallery figure { margin: 0; text-align: center; }
+    .cover-gallery img { width: 118px; height: auto; border: 1px solid rgba(197,155,67,0.4); border-radius: 3px; box-shadow: 0 6px 14px rgba(0,0,0,0.7); }
+    .cover-gallery figcaption { margin-top: 6px; color: var(--parchment-muted); font-size: 0.76rem; }
+
+    @media (max-width: 1080px) {
+      .textured-frame .frame-inner-body { flex-direction: column; gap: 16px; }
+      .guide-toc-sidebar {
+        flex: none; width: 100%; max-height: none; position: sticky; top: 44px; padding: 8px 12px;
+      }
+      .guide-toc-toggle { display: inline-flex; }
+      .guide-toc-groups { display: none; max-height: 260px; margin-top: 8px; }
+      .guide-toc-sidebar.is-expanded .guide-toc-groups { display: block; }
+      .guide-body h3.guide-anchor-title, .guide-body h3.guide-section-title { scroll-margin-top: 96px; }
+      .chapter-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="bg-slideshow" id="bgSlideshow" aria-hidden="true">
+    <div class="bg-slide active" style="background-image: url('guide/ac.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('guide/acfb.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('guide/acdn.jpg');"></div>
+  </div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <div class="portal-wrapper">
+    <header class="top-brand-header" id="topBrandHeader">
+      <a href="../../index.html" class="logo-link" title="返回主界面">
+        <img class="top-logo-img" alt=" 征服美洲 " src="guide/ac_logo.png" />
+      </a>
+    </header>
+    <div class="action-bar-spacer" id="actionBarSpacer"></div>
+
+    <nav class="action-bar-container" id="actionBarContainer" aria-label="主站导航">
+      <div class="action-bar">
+        <ul class="nav-list" id="actionNavList">
+          <li class="nav-item"><a href="../main.html" data-dossier="overview" class="nav-trigger"><span>主页</span></a></li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>征服美洲 系列</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="../11_acr.html"><span>征服美洲 重制版</span></a></li>
+              <li><a class="dropdown-link" href="../12_gold.html"><span>征服美洲：黄金版</span></a></li>
+              <li><a class="dropdown-link" href="../13_acold.html"><span>原版 征服美洲 系列</span></a></li>
+              <li><a class="dropdown-link" href="index.html"><span>游戏教程</span><span class="tag">&#10004;</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>欧洲战争 系列</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="../21_ew1.html"><span>欧洲战争： 拿破仑</span></a></li>
+              <li><a class="dropdown-link" href="../22_ew2.html"><span>欧洲战争 2： 理性时代</span></a></li>
+              <li><a class="dropdown-link" href="../23_ew3.html"><span>欧洲战争 3： 血与铁</span></a></li>
+              <li><a class="dropdown-link" href="../24_ewguide.html"><span>战术与策略指南</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>关于</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="../31_gsc.html"><span>游戏开发历史</span></a></li>
+              <li><a class="dropdown-link" href="../32_web.html"><span>关于本站</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="content-stage">
+      <div class="textured-frame">
+        <div class="frame-edges" aria-hidden="true">
+          <span class="edge-top"></span><span class="edge-bottom"></span>
+          <span class="edge-left"></span><span class="edge-right"></span>
+          <span class="corner-tl"></span><span class="corner-tr"></span>
+          <span class="corner-bl"></span><span class="corner-br"></span>
+        </div>
+
+        <div class="frame-inner-body">
+<aside class="guide-toc-sidebar" id="guideTocSidebar" aria-label="教程目录">
+  <div class="guide-toc-header">
+    <a class="guide-toc-brand" href="index.html">游戏教程详解</a>
+    <button class="guide-toc-toggle" id="guideTocToggle" type="button" aria-expanded="false" aria-controls="guideTocGroups">目录 <span id="guideTocCaret">▼</span></button>
+  </div>
+  <div class="guide-toc-groups" id="guideTocGroups">
+    <details class="guide-toc-chapter" open>
+      <summary><span class="toc-chapter-index">1</span><span class="toc-chapter-label">第一章 了解游戏模式</span><span class="toc-chapter-caret">▼</span></summary>
+      <ul class="guide-toc-list">
+        <li><a class="guide-toc-link" href="guide1-1.html">1.1 游戏主菜单</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-2.html">1.2 单人游戏</a>
+        </li>
+        <li><a class="guide-toc-link current" href="guide1-3.html">1.3 多人游戏</a>
+          <ul class="guide-toc-sublist">
+            <li><a class="guide-toc-sublink" href="guide1-3.html#1">1.3.1 互联网游戏</a></li>
+            <li><a class="guide-toc-sublink" href="guide1-3.html#2">1.3.2 死亡竞赛</a></li>
+            <li><a class="guide-toc-sublink" href="guide1-3.html#3">1.3.3 联网竞技战役</a></li>
+            <li><a class="guide-toc-sublink" href="guide1-3.html#4">1.3.4 历史战役</a></li>
+          </ul>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-4.html">1.4 加载游戏</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-5.html">1.5 选项</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-6.html">1.6 编辑器</a>
+        </li>
+      </ul>
+    </details>
+    <details class="guide-toc-chapter">
+      <summary><span class="toc-chapter-index">2</span><span class="toc-chapter-label">第二章 游戏界面介绍</span><span class="toc-chapter-caret">▼</span></summary>
+      <ul class="guide-toc-list">
+        <li><a class="guide-toc-link" href="guide2-1.html">2.1 游戏界面一览</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide2-2.html">2.2 单位与建筑介绍</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide2-3.html">2.3 单位与建筑操作界面</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide2-4.html">2.4 信息界面</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide2-5.html">2.5 得分统计表</a>
+        </li>
+      </ul>
+    </details>
+    <details class="guide-toc-chapter">
+      <summary><span class="toc-chapter-index">3</span><span class="toc-chapter-label">第三章 游戏操作方法</span><span class="toc-chapter-caret">▼</span></summary>
+      <ul class="guide-toc-list">
+        <li><a class="guide-toc-link" href="guide3-1.html">3.1 行动指示</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-2.html">3.2 建造建筑</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-3.html">3.3 创建农民并获取资源</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-4.html">3.4 训练军事单位及操作</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-5.html">3.5 强化与升级</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-6.html">3.6 贸易体系</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-7.html">3.7 游戏快捷键</a>
+        </li>
+      </ul>
+    </details>
+    <details class="guide-toc-chapter">
+      <summary><span class="toc-chapter-index">4</span><span class="toc-chapter-label">第四章 高级战术指导</span><span class="toc-chapter-caret">▼</span></summary>
+      <ul class="guide-toc-list">
+        <li><a class="guide-toc-link" href="guide4-1.html">4.1 士气系统</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-2.html">4.2 编队与阵型</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-3.html">4.3 欧洲国家战术</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-4.html">4.4 美洲原住民战术</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-5.html">4.5 海军战术</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-6.html">4.6 建筑的攻击和防御</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-7.html">4.7 与中立部落结盟</a>
+        </li>
+      </ul>
+    </details>
+  </div>
+</aside>
+          <div class="guide-main-content" id="guideMainContent">
+            <header class="guide-page-head">
+              <span class="guide-eyebrow">GAME GUIDE / 游戏教程详解</span>
+              <h2 class="guide-title">1.3 多人游戏</h2>
+              <p class="guide-chapter">第一章　游戏教程</p>
+            </header>
+            <div class="guide-body">
+<p align="center"><font size="5">1.3 多人遊戲</font></p> <br>
+	        <p align="center"></p>
+             <br>
+
+
+
+ <div align="left">　　在主菜单选择多人进入后，这里会有1.3.1 互联网游戏、死亡竞赛、竞技战役（征服美洲-反击 1.50 版独有）和历史战役（征服美洲 1.46 版独有）几种玩法。点击你想要玩的任意一种模式，或点击返回，可以返回主菜单。</div>
+
+  <br>
+
+ <br>
+
+ <h3 id="1" class="guide-anchor-title">1.3.1 互联网游戏</h3> <br>
+
+ <div align="left">　　互联网模式游戏是由官方提供的服务器进行联机的模式，只有购买正版的玩家才可以进行。在互联网游戏里，玩家可以与世界各地其他玩家对战、进行官方比赛、进行比分排名、与其他玩家组成团队、查看官方新闻等等。</div>	 <p>
+ <div class="note">目前，GSC公司已不再维护该服务器，购买正版的玩家只能登入互联网游戏界面，而无法进行联网游戏，因此本站不再详细介绍该版块。</div>
+
+
+
+
+
+ <br>   <br>  </p><p align="center"></p>		 <br>   <br>
+
+ <h3 id="2" class="guide-anchor-title">1.3.2 死亡竞赛</h3> <br>
+
+ <div align="left">　　如果想要和朋友自定义一局游戏，可以通过死亡竞赛模式来达到。玩家可以通过局域网、人造网际网路（对战平台）或直接通过 IP 联网，可以在游戏里创建房间或加入别人的房间。和单人游戏里的随机地图一样，可以设置几乎所有的原始参数（地图类型、地图大小、难易程度、初始资源等等），来开始一场你喜欢的游戏。地图也是随机形成的。</div>
+ <div align="left">　　最多可以支持7名玩家通过IPX或ICP/IP协议加入同一场游戏。要开始一场自定义死亡竞赛，多名玩家应通过IPX或ICP/IP协议加入到同一网络。此时需要一名玩家创建一个游戏房间（主机），而其他玩家加入这个房间。最好是电脑性能与网络状态较好的玩家作为主机。</div>
+
+
+
+
+	  <div class="kuangguide">
+	  <div><strong>进入死亡竞赛</strong></div><p>
+	  <div style="float:left;"><img class="guide-figure" loading="lazy" src="guide/1_3_1.jpg" /></div>
+	  <div style="float:left;padding-left:14px;"><img class="guide-figure" loading="lazy" src="guide/1_3_2.jpg" /></div>
+	  <div style="clear:both;"></div>
+      </p><p>
+
+	  <div><font color="#a33616" size="4">①</font> 从 IPX Network、TCP/IP LAN Connection 和 Direct TCP/IP 中选择一个联网模式；</div>
+	  <div><font color="#a33616" size="4">②</font> 如果选择了 Direct TCP/IP 模式并且想要加入别人的游戏房间，需要在此输入他人的IP地址；</div>
+	  <div><font color="#a33616" size="4">③</font> 点击“Join”按钮可以进入游戏房间列表界面；</div>
+	  <div><font color="#a33616" size="4">④</font> 点击“Creat”可以在当前网络情况下建立一个游戏房间；</div>
+	  <div><font color="#a33616" size="4">⑤</font> 点击“Cancel”返回上个界面；</div>
+	  <div><font color="#a33616" size="4">⑥</font> 这里会显示当前网络下别人建立的游戏房间列表（包括房间人数），玩家可以选择任何一个加入；</div>
+	  <div><font color="#a33616" size="4">⑦</font> 玩家选择的游戏房间名称会显示在这里；</div>
+	  <div><font color="#a33616" size="4">⑧</font> 选择一个游戏房间，点击“Join”即可加入进去；</div>
+	  <div><font color="#a33616" size="4">⑨</font> 点击“Refresh”可以刷新最新的游戏房间列表。</div>
+	 </div>
+
+	 <br>
+ <div align="left">　　IPX Network、ICP/IP LAN Connection 和 Direct TCP/IP 是三种不同的网络协议：</div>	</p><p>
+
+ <div  align="left"><strong>IPX Network  互联网分组交换协议</strong> </div>
+<div align="left"> 互联网分组交换协议（Internetwork Packet Exchange，IPX）是由Novell公司提出的运行于OSI模型第三层的协议，标准为RFC 1132。具有可路由的特性。IPX的地址分为网络地址和主机地址，网络地址由管理员分配，主机地址为MAC地址。由于IP协议的广泛使用，IPX的应用逐渐减少。</div>	</p><p>
+
+ <div  align="left"><strong>TCP/IP LAN Connection  TCP/IP协议局域网连接</strong>	</div>
+<div align="left"> 通过TCP/IP协议进行局域网（自建）内的连接。通过实现用来将虚拟以太网连接至外部 LAN 的 TCP/IP 技术，可使 IP 信息包能够继续到达外部接口并向它们的目标前进。标准 TCP/IP 路由用来通过与您定义路由至任何其他 LAN 的相同方法来将通信数据路由至虚拟以太网网络。这将需要通过网络更新路由信息。</div>		</p><p>
+
+ <div  align="left"><strong>Direct TCP/IP  直接 TCP/IP 连接</strong>  	</div>
+<div align="left"> 網際網路協定套組（Internet Protocol Suite，縮寫IPS）一個網路通訊模型，以及一整個網路傳輸協定家族，為網際網路的基礎通訊架構。它常被通稱為TCP/IP協定族（TCP/IP Protocol Suite，或TCP/IP Protocols），簡稱TCP/IP。</div>		</p><p>
+
+
+
+
+
+
+
+
+
+
+	<div class="kuangguide">
+	<div style="float:left;width:270px"><img class="guide-figure" loading="lazy" src="guide/1_3_3.jpg" /></div>
+
+	<div style="float:left;padding-left:10px;width:400px">
+	<div><strong>死亡竞赛模式操作</strong></div></p><p>
+	<div><font color="#a33616" size="4">①</font> 第一行通常显示的是你的国家参数，你可以在此选择国家、颜色、和队伍。如果你是房间建立者，请注意“Status”一项，你要等到所有玩家都准备好了之后，“Status”进度到100%才可以开始这场游戏；</div>
+	<div><font color="#a33616" size="4">②</font> 其他玩家选择的国家、颜色、组队等参数，房主也可以操作加入电脑玩家。当玩家准备好时，他们的“Status”一项会显示一个钩。“CD”选项表示玩家的游戏版本，版本不同，无法联机；</div>
+
+	</div>
+	<div style="clear:both;"></div>
+
+	<div><font color="#a33616" size="4">③</font> 这里可以允许玩家们在房间内聊天；</div>
+	<div><font color="#a33616" size="4">④</font> 房主可以选择游戏开始的参数，包括地图类型、地图大小、难易程度、初始资源等等。滚动右边的滚动条可以查看完整选项；</div>
+	<div><font color="#a33616" size="4">⑤</font> 这里会显示这个游戏的地图可能的形式；</div>
+	<div><font color="#a33616" size="4">⑥</font> 如果这是你加入的房间，当你准备好了，请点击“开始/准备”按钮。如果你是房主，当所有玩家准备好之后，“开始/准备”就会又灰色变成彩色，你可以点击来开始这场游戏。</div>
+	</div>
+	   	 <br>
+
+<div align="left"> 　　在选择国家、阵营列表中，若多名玩家选择同一种颜色，那么这多名玩家会同时操作游戏里的同一方，与一个单个玩家操作的一方一样，只能操作一个国家。</div>
+
+
+<div align="left" >
+<table width="190" border="0" cellspacing="0" cellpadding="0" align="right">
+<tbody>
+<tr >
+<td>
+
+</td>
+<td>
+<img class="guide-figure" loading="lazy" src="guide/1_3_8.jpg" alt="" border="0"></a>
+</td>
+</tr>
+</tbody>
+</table>
+ 	 	 <div align="left"> 　　当多人选择同一队伍的时候，可以通过 M 菜单打开设定栏，或也可以通过 Ctrl+O 快捷按键打开，玩家可以在设定栏切换想控制的颜色。 </div>	 </p><p>
+<div align="left">　　死亡竞赛中可以选择的游戏参数，与单人模式中的随机游戏相同，请参考 <a href="guide1-2.html#3"><font color="#683d15">1.2.3 随机地图</font></a> 章节。</div>	</div>
+
+
+	<br>
+
+ </p><p  align="left"><strong>多人游戏链接的稳定性</strong>  	</p>
+<div align="left">　　通过局域网或互联网进行多人游戏，有时候可能会出现连接速度突然变慢、卡顿或连接中断的情况。当网络出现问题或故障的时候，都有可能会出现。为防止游戏中断，可以开启自动保存模式。或者玩家也可以在中途自己手动保存游戏进程，在游戏中按F12按钮，即可弹出菜单，点击“保存”并自定义一个名称，即可保存该进度。</div>
+<div align="left">　　要读取一个保存的游戏，需要有与被保存的游戏相同数量的参与者加入。玩家的颜色必须要与游戏中的颜色一样，即可继续游戏。</div>
+
+
+
+		 <p>
+
+
+		 	  <div class="kuangguide">
+	  <strong><div style="float:left;width:270px;">网络延迟或游戏奔溃</div>
+	  <div style="float:left;padding-left:8px;width:270px;">人为停止行为</div>
+	  <div style="float:left;padding-left:14px;width:120px;">暂停行为</div>
+	  <div style="clear:both;"></div></strong>
+
+	  <div style="float:left;"><img class="guide-figure" loading="lazy" src="guide/1_3_6.jpg" /></div>
+	  <div style="float:left;padding-left:8px;"><img class="guide-figure" loading="lazy" src="guide/1_3_7.jpg" /></div>
+	  <div style="float:left;padding-left:8px;"><img loading="lazy" src="guide/1_3_8.jpg" width="120" /></div>
+	  <div style="clear:both;"></div>
+      </p><p>
+
+	  <div style="float:left;width:270px;">有玩家发生网络延迟或加载缓慢的情况，会在弹出框显示该玩家 Loading；若有玩家游戏程序奔溃，或其他电脑故障导致无法联机，则会显示该玩家 Not Rsoponding</div>
+	  <div style="float:left;padding-left:8px;width:270px;">有玩家通过ALT+TAB快捷键切换到游戏以外的界面，则会弹出框内显示该玩家 ALT TAB；若玩家在查询菜单，则弹出框显示该玩家 Look The Menu</div>
+	  <div style="float:left;padding-left:14px;width:120px;">若有玩家暂停游戏，其他玩家也会暂停，游戏中间会显示 PAUSE 暂停框</div>
+	  <div style="clear:both;"></div>
+
+		 </div>
+
+		 	 </p><p>	<div > 　　
+在联网游戏中，游戏的速度一般会根据网络环境来决定。同时玩家电脑的CUP也会影响游戏速度，若一名玩家电脑性能较差，那么他的游戏速度会降低，其他联网玩家的游戏界面就会因为要等待这名玩家而出现卡顿。如果网络延迟严重，则可能会出现无法同步的现象，则游戏画面左下角会闪烁“游戏无法同步”的字样。
+	 </div><br><br></p><p align="center"></p>		 <br>   <br>
+
+ <h3 id="3" class="guide-anchor-title">1.3.3 联网竞技战役</h3> <br>
+
+ <div align="left">　　联网竞技战役是 征服美洲-反击 1.50 独有的多人战斗模式。支持两名玩家联网对战。战役的地图来自竞技战役的10张地图，每一名玩家可以选择一种颜色，使用战役地图中创建好的军队进行战斗。</div>
+ <div align="left">　　与死亡竞赛模式一样，要开始一场自定义联网竞技战役，2名玩家应通过 IPX Network、TCP/IP LAN Connection 或 Direct TCP/IP 协议中加入到同一网络。此时需要一名玩家创建一个游戏房间（主机），而另一名玩家加入这个房间。最好是电脑性能与网络状态较好的玩家作为主机。具体的加入步骤请参考考 <a href="guide1-2.html#2"><font color="#683d15">1.3.2 死亡竞赛</font></a> 章节中的介绍。</div>
+
+		<div class="kuangguide">
+	<div style="float:left;width:270px"><img class="guide-figure" loading="lazy" src="guide/1_3_4.jpg" /></div>
+
+	<div style="float:left;padding-left:10px;width:400px">
+	<div><strong>联网竞技战役模式操作</strong></div><p>
+	<div><font color="#a33616" size="4">①</font> 这里显示两个玩家的名称和选择的颜色（不同阵营）。如果你是房间建立者，请注意“Status”一项，你要等到所有玩家都准备好了之后，“Status”进度到100%才可以开始这场游戏；</div>
+	<div><font color="#a33616" size="4">②</font> 点击任务清单可以从竞技战役中选择一个关卡，关于关卡，可以参看本站 <atarget="_blank"><font color="#683d15">戰役、任務簡介</font></a> 板块；</div>
+	<div><font color="#a33616" size="4">③</font> 关于选择的关卡的介绍；</div>
+	<div><font color="#a33616" size="4">④</font> 这个关卡的地图，与兵力部署情况；</div>
+	</div>
+	<div style="clear:both;"></div>
+
+	<div><font color="#a33616" size="4">⑤</font> 这里可以允许玩家们在房间内聊天；</div>
+	<div><font color="#a33616" size="4">⑥</font> 如果这是你加入的房间，当你准备好了，请点击“开始/准备”按钮。如果你是房主，当所有玩家准备好之后，“开始/准备”就会又灰色变成彩色，你可以点击来开始这场游戏。</div>
+	</div>
+
+
+	  <br>
+
+<div align="left" style="height:340px;">
+<table width="190" border="0" cellspacing="0" cellpadding="0" align="right">
+<tbody>
+<tr >
+<td>
+
+</td>
+<td>
+<img class="guide-figure" loading="lazy" src="guide/1_2_10.jpg" alt="" border="0"></a>
+</td>
+</tr>
+</tbody>
+</table>
+ 		 </p><p align="left">　　当联网竞技战役开始的时候，你有30秒的时间查看双方的兵力、升级军事单位的属性和进行预先指派操作，这些信息和操作界面会在右上角显示出来，如右图所示。</p>
+		 <p align="left">　　玩家可以点击操作框内的图标进行查看和操作，如果操作完成，可以点击“READY”按钮开始这场战役。双方都准备好后，系统会缓冲几秒钟，然后就开始游戏。</p>
+
+
+		 </div><br><br><p align="center"></p>		 <br>   <br>
+
+ <h3 id="4" class="guide-anchor-title">1.3.4 历史战役</h3> <br>
+
+ <div align="left">　　历史战役是 征服美洲 1.46 原版中独有的多人战斗模式。支持两名玩家联网对战。在这里，你可以重现历史上那些经典战役的辉煌。地形、位置、部队和力量对比等等都按照历史进行了重现。在战役开始前，你可以观看这场战役的有关历史。历史战役与联网竞技战役类似，玩家不需要发展经济，只需要朝对手发起攻击，击败敌人。地图中会设置好需要的军队。</div>
+ <div align="left">　　与死亡竞赛模式和联网竞技战役一样，要开始一场自定义历史战役，2名玩家应通过 IPX Network、TCP/IP LAN Connection 或 Direct TCP/IP 协议中加入到同一网络。此时需要一名玩家创建一个游戏房间（主机），而另一名玩家加入这个房间。最好是电脑性能与网络状态较好的玩家作为主机。具体的加入步骤请参考 <a href="guide1-2.html#2"><font color="#683d15">1.3.2 死亡竞赛</font></a> 章节中的介绍。</div>
+
+		<div class="kuangguide">
+	<div style="float:left;width:270px"><img class="guide-figure" loading="lazy" src="guide/1_3_5.jpg" /></div>
+
+	<div style="float:left;padding-left:10px;width:400px">
+	<div><strong>历史战役模式操作</strong></div><p>
+	<div><font color="#a33616" size="4">①</font> 这里显示两个玩家的名称和选择的颜色（不同阵营）。如果你是房间建立者，请注意“Status”一项，你要等到所有玩家都准备好了之后，“Status”进度到100%才可以开始这场游戏；</div>
+	<div><font color="#a33616" size="4">②</font> 点击战役清单，可以从6个历史战役中选择一个；</div>
+	<div><font color="#a33616" size="4">③</font> 这个战役的介绍与历史背景将显示在这里；</div>
+	<div><font color="#a33616" size="4">④</font> 点击这里的“Game”按钮，会提示这个战役的兵力情况与胜利目标；</div>
+	</div>
+	<div style="clear:both;"></div>
+
+	<div><font color="#a33616" size="4">⑤</font> 点击这里的“Historical”按钮，会介绍这场历时战役的历史背景；</div>
+	<div><font color="#a33616" size="4">⑥</font> 这个关卡的地图，与兵力部署情况；</div>
+	<div><font color="#a33616" size="4">⑦</font> 这里可以允许玩家们在房间内聊天；</div>
+	<div><font color="#a33616" size="4">⑧</font> 如果这是你加入的房间，当你准备好了，请点击“开始/准备”按钮。如果你是房主，当所有玩家准备好之后，“开始/准备”就会又灰色变成彩色，你可以点击来开始这场游戏。</div>
+
+
+	</div>
+
+
+	  <br>
+
+<div align="left">　　一共有6个历史战役,点击下面的战役标题可以展开战役详情：</div>
+
+
+
+	    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h4 class="panel-title">
+                <a data-toggle="collapse" data-parent="#accordion1"
+                href="#collapse111" style="font-size:16px;color:#4d3425">
+
+    <div style="margin-top:10px; ">
+ <div style="text-align:center;width:80px;  float:left;">　</div>
+ <div style="text-align:center;width:540px;  float:left;">
+<div onmouseover="this.style.backgroundColor='rgba(150,111,59,0.5)'" onmouseout="this.style.backgroundColor='rgba(150,111,59,0.1)'" style="padding:6px 6px 6px 6px; border-color:#855c34; border-style:solid;border-width:1px;background:rgba(150,111,59,0.1); ">
+ <div style="text-align:left;width:200px;  float:left;"> The Siege of Tenochtitlan</div>
+ <div style="color:#b70000;text-align:left;width:80px;float:left;">西班牙 </div>
+  <div style="color:#005bf9;text-align:right;width:80px;  float:left;">阿兹特克</div>
+ <div style="text-align:right;width:166px; float:left;">特诺奇蒂特兰</div>
+ <div style="clear:both;"></div>
+</div>
+ </div>
+ <div style="text-align:center;width:80px; float:left;">　</div >
+ <div style="clear:both;"></div>  </div>
+
+                </a>
+            </h4>
+        </div>
+        <div id="collapse111" class="panel-collapse collapse">
+            <div class="panel-body">
+
+  <div style="background:rgba(150,111,59,0.3);">
+  <div style="width:370px;float:left;padding:8px;">
+  </p><p align="left">　　西班牙征服者科尔特斯（红色）的部队必须占领地图中五个指定位置中的三个，或完全消灭阿兹特克军队（蓝色）。 “占领”是指该地区没有敌方的军事力量，有自己士兵存在。如果阿兹特克消灭了科尔特兹的部队，那么阿兹特克将胜利。</p>
+  <p align="left">按住CTRL键查看需要占领的位置</p>
+  </div>
+   <div style="padding-left:2px;width:300px;float:left;"> </div>
+  <div style="clear:both;"></div>
+
+ </div>
+	        </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+	 	    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h4 class="panel-title">
+                <a data-toggle="collapse" data-parent="#accordion1"
+                href="#collapse222" style="font-size:16px;color:#4d3425">
+
+    <div style="margin-top:10px; ">
+ <div style="text-align:center;width:80px;  float:left;">　</div>
+ <div style="text-align:center;width:540px;  float:left;">
+<div onmouseover="this.style.backgroundColor='rgba(150,111,59,0.5)'" onmouseout="this.style.backgroundColor='rgba(150,111,59,0.1)'" style="padding:6px 6px 6px 6px; border-color:#855c34; border-style:solid;border-width:1px;background:rgba(150,111,59,0.1); ">
+ <div style="text-align:left;width:200px;  float:left;"> San Juan</div>
+ <div style="color:#b70000;text-align:left;width:80px;float:left;">印加</div>
+  <div style="color:#005bf9;text-align:right;width:80px;  float:left;">西班牙</div>
+ <div style="text-align:right;width:166px; float:left;">圣胡安河</div>
+ <div style="clear:both;"></div>
+</div>
+ </div>
+ <div style="text-align:center;width:80px; float:left;">　</div>
+ <div style="clear:both;"></div>  </div>
+
+                </a>
+            </h4>
+        </div>
+        <div id="collapse222" class="panel-collapse collapse">
+            <div class="panel-body">
+
+   <div style="background:rgba(150,111,59,0.3);">
+  <div style="width:370px;float:left;padding:8px;">
+　<p align="left">　　为了赢得这场战斗，印加军队（红色）必须占领5个指定位置中的3个，或者完全消灭西班牙征服者皮萨罗（蓝色）的军队。 “占领”是指该地区没有敌方的军事力量，有自己士兵存在。如果西班牙消灭了地均的部队，那么西班牙将胜利。</p>
+  <p align="left">按住CTRL键查看需要占领的位置</p>
+  </div>
+   <div style="padding-left:5px;width:300px;float:left;"> </div>
+  <div style="clear:both;"></div>
+ </div>
+	        </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+	 	    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h4 class="panel-title">
+                <a data-toggle="collapse" data-parent="#accordion1"
+                href="#collapse333" style="font-size:16px;color:#4d3425">
+
+    <div style="margin-top:10px; ">
+ <div style="text-align:center;width:80px;  float:left;">　</div>
+ <div style="text-align:center;width:540px;  float:left;">
+<div onmouseover="this.style.backgroundColor='rgba(150,111,59,0.5)'" onmouseout="this.style.backgroundColor='rgba(150,111,59,0.1)'" style="padding:6px 6px 6px 6px; border-color:#855c34; border-style:solid;border-width:1px;background:rgba(150,111,59,0.1); ">
+ <div style="text-align:left;width:200px;  float:left;"> Monongahela</div>
+ <div style="color:#b70000;text-align:left;width:80px;float:left;">英国</div>
+  <div style="color:#005bf9;text-align:right;width:80px;  float:left;">法国</div>
+ <div style="text-align:right;width:166px; float:left;">蒙古加拉河</div>
+ <div style="clear:both;"></div>
+</div>
+ </div>
+ <div style="text-align:center;width:80px; float:left;">　</div>
+ <div style="clear:both;"></div>  </div>
+
+                </a>
+            </h4>
+        </div>
+        <div id="collapse333" class="panel-collapse collapse">
+            <div class="panel-body">
+
+   <div style="background:rgba(150,111,59,0.3);">
+  <div style="width:370px;float:left;padding:8px;">
+<p align="left">　　为了赢得这场战斗，英国布拉多克将军的军队（红色）必须占领5个指定位置中的3个，或者完全消灭法军（蓝色）。 “占领”是指该地区没有敌方的军事力量，有自己士兵存在。如果法军消灭了英军，那么法国将胜利。</p>
+  <p align="left">按住CTRL键查看需要占领的位置</p>
+  </div>
+   <div style="padding-left:5px;width:300px;float:left;"> </div>
+  <div style="clear:both;"></div>
+ </div>
+	        </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+	 	    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h4 class="panel-title">
+                <a data-toggle="collapse" data-parent="#accordion1"
+                href="#collapse444" style="font-size:16px;color:#4d3425">
+
+    <div style="margin-top:10px; ">
+ <div style="text-align:center;width:80px;  float:left;">　</div>
+ <div style="text-align:center;width:540px;  float:left;">
+<div onmouseover="this.style.backgroundColor='rgba(150,111,59,0.5)'" onmouseout="this.style.backgroundColor='rgba(150,111,59,0.1)'" style="padding:6px 6px 6px 6px; border-color:#855c34; border-style:solid;border-width:1px;background:rgba(150,111,59,0.1); ">
+ <div style="text-align:left;width:200px;  float:left;"> Lexington and Concord</div>
+ <div style="color:#b70000;text-align:left;width:80px;float:left;">英国</div>
+  <div style="color:#005bf9;text-align:right;width:80px;  float:left;">美国</div>
+ <div style="text-align:right;width:166px; float:left;">列克星敦和康科德</div>
+ <div style="clear:both;"></div>
+</div>
+ </div>
+ <div style="text-align:center;width:80px; float:left;">　</div>
+ <div style="clear:both;"></div>  </div>
+
+                </a>
+            </h4>
+        </div>
+        <div id="collapse444" class="panel-collapse collapse">
+            <div class="panel-body">
+
+   <div style="background:rgba(150,111,59,0.3);">
+  <div style="width:370px;float:left;padding:8px;">
+　<p align="left">　　为了赢得这场战斗，英国军队（红色）必须占领5个指定位置中的3个，或者完全消灭美军（蓝色）。 “占领”是指该地区没有敌方的军事力量，有自己士兵存在。如果美军消灭了英军，那么美国将胜利。</p>
+  <p align="left">按住CTRL键查看需要占领的位置</p>
+  </div>
+   <div style="padding-left:5px;width:300px;float:left;"> </div>
+  <div style="clear:both;"></div>
+ </div>
+	        </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+	 	    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h4 class="panel-title">
+                <a data-toggle="collapse" data-parent="#accordion1"
+                href="#collapse555" style="font-size:16px;color:#4d3425">
+
+    <div style="margin-top:10px; ">
+ <div style="text-align:center;width:80px;  float:left;">　</div>
+ <div style="text-align:center;width:540px;  float:left;">
+<div onmouseover="this.style.backgroundColor='rgba(150,111,59,0.5)'" onmouseout="this.style.backgroundColor='rgba(150,111,59,0.1)'" style="padding:6px 6px 6px 6px; border-color:#855c34; border-style:solid;border-width:1px;background:rgba(150,111,59,0.1); ">
+ <div style="text-align:left;width:200px;  float:left;"> Saratoga</div>
+ <div style="color:#b70000;text-align:left;width:80px;float:left;">美国</div>
+  <div style="color:#005bf9;text-align:right;width:80px;  float:left;">英国</div>
+ <div style="text-align:right;width:166px; float:left;">萨拉托加</div>
+ <div style="clear:both;"></div>
+</div>
+ </div>
+ <div style="text-align:center;width:80px; float:left;">　</div>
+ <div style="clear:both;"></div>  </div>
+
+                </a>
+            </h4>
+        </div>
+        <div id="collapse555" class="panel-collapse collapse">
+            <div class="panel-body">
+
+   <div style="background:rgba(150,111,59,0.3);">
+  <div style="width:370px;float:left;padding:8px;">
+　　<p align="left">　　为了赢得这场战斗，美国军队（红色）必须占领5个指定位置中的3个，或者完全消灭英军（蓝色）。 “占领”是指该地区没有敌方的军事力量，有自己士兵存在。如果英军消灭了美军，那么英国将胜利。</p>
+  <p align="left">按住CTRL键查看需要占领的位置</p>
+  </div>
+   <div style="padding-left:5px;width:300px;float:left;"> </div>
+  <div style="clear:both;"></div>
+ </div>
+	        </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	 	    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h4 class="panel-title">
+                <a data-toggle="collapse" data-parent="#accordion1"
+                href="#collapse666" style="font-size:16px;color:#4d3425">
+
+    <div style="margin-top:10px; ">
+ <div style="text-align:center;width:80px;  float:left;">　</div>
+ <div style="text-align:center;width:540px;  float:left;">
+<div onmouseover="this.style.backgroundColor='rgba(150,111,59,0.5)'" onmouseout="this.style.backgroundColor='rgba(150,111,59,0.1)'" style="padding:6px 6px 6px 6px; border-color:#855c34; border-style:solid;border-width:1px;background:rgba(150,111,59,0.1); ">
+ <div style="text-align:left;width:200px;  float:left;"> Yorktown</div>
+ <div style="color:#b70000;text-align:left;width:80px;float:left;">美国</div>
+  <div style="color:#005bf9;text-align:right;width:80px;  float:left;">英国</div>
+ <div style="text-align:right;width:166px; float:left;">约克镇</div>
+ <div style="clear:both;"></div>
+</div>
+ </div>
+ <div style="text-align:center;width:80px; float:left;">　</div>
+ <div style="clear:both;"></div>  </div>
+
+                </a>
+            </h4>
+        </div>
+        <div id="collapse666" class="panel-collapse collapse">
+            <div class="panel-body">
+
+   <div style="background:rgba(150,111,59,0.3);">
+  <div style="width:370px;float:left;padding:8px;">
+　<p align="left">　　为了赢得这场战斗，美国军队（红色）必须占领5个指定位置中的3个，或者完全消灭英军（蓝色）。 “占领”是指该地区没有敌方的军事力量，有自己士兵存在。如果英军消灭了美军，那么英国将胜利。</p>
+
+ <p align="left">按住CTRL键查看需要占领的位置</p>
+  </div>
+   <div style="padding-left:5px;width:300px;float:left;"> </div>
+  <div style="clear:both;"></div>
+ </div>
+	        </div>
+        </div>
+    </div><br><br><div  style="padding-left:8px;">
+
+<div  style="text-align:left;width:110px;  float:left;">
+<a href="guide1-2.html" style="font-size:16px;color:#f9f0e8;text-align:left;">
+</a>
+ </div>
+<div  style="text-align:left;width:467px;  float:left;"> 　
+</div>
+<div  style="text-align:right;width:111px;float:left;">
+<a href="guide1-4.html" style="font-size:16px;color:#f9f0e8;">
+<div onmouseover="this.style.backgroundColor='rgba(96, 67, 28,0.3)';this.style.color='#4f2806'" onmouseout="this.style.backgroundColor='rgba(96, 67, 28,0.7)';this.style.color='#f9f0e8'" style="padding:4px 12px 4px 6px; border-color:#855c34; border-style:solid;border-width:1px; background:rgba(96, 67, 28,0.7); width:110px; ">
+下一节 >>>
+</div></a>
+ </div>
+ <div style="clear:both;"></div>
+
+  </div>
+
+
+
+
+
+
+
+
+    <br>
+            </div>
+<div class="guide-nav"> <a href="guide1-2.html">&#9664; 上一节</a> <a href="index.html">返回目录</a> <a href="guide1-4.html">下一节 &#9654;</a> </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="site-footer"></div><script src="../footer.js"></script>
+  <script>
+    (function () {
+      const bgSlides = Array.from(document.querySelectorAll('#bgSlideshow .bg-slide'));
+      let currentBg = 0;
+      if (bgSlides.length > 1) {
+        setInterval(() => {
+          bgSlides[currentBg].classList.remove('active');
+          currentBg = (currentBg + 1) % bgSlides.length;
+          void bgSlides[currentBg].offsetWidth;
+          bgSlides[currentBg].classList.add('active');
+        }, 7000);
+      }
+
+      const topHeader = document.getElementById('topBrandHeader');
+      const actionBar = document.getElementById('actionBarContainer');
+      const spacer = document.getElementById('actionBarSpacer');
+      function updateStickyHeader() {
+        const triggerOffset = topHeader ? topHeader.offsetHeight : 100;
+        if (window.scrollY >= triggerOffset) {
+          if (!document.body.classList.contains('is-scrolled')) {
+            if (spacer && actionBar) spacer.style.height = actionBar.offsetHeight + 'px';
+            document.body.classList.add('is-scrolled');
+          }
+        } else if (document.body.classList.contains('is-scrolled')) {
+          document.body.classList.remove('is-scrolled');
+          if (spacer) spacer.style.height = '0px';
+        }
+      }
+      window.addEventListener('scroll', updateStickyHeader, { passive: true });
+      window.addEventListener('resize', () => {
+        if (document.body.classList.contains('is-scrolled') && spacer && actionBar) {
+          spacer.style.height = actionBar.offsetHeight + 'px';
+        }
+      });
+      updateStickyHeader();
+
+      const navItems = Array.from(document.querySelectorAll('#actionNavList .nav-item'));
+      navItems.forEach((item) => {
+        const trigger = item.querySelector('.nav-trigger');
+        if (!trigger) return;
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = item.classList.contains('open');
+          navItems.forEach((n) => n.classList.remove('open'));
+          if (!isOpen) item.classList.add('open');
+        });
+      });
+      document.addEventListener('click', () => navItems.forEach((n) => n.classList.remove('open')));
+
+      const tocSidebar = document.getElementById('guideTocSidebar');
+      const tocToggle = document.getElementById('guideTocToggle');
+      const tocCaret = document.getElementById('guideTocCaret');
+      if (tocToggle && tocSidebar) {
+        tocToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const expanded = tocSidebar.classList.toggle('is-expanded');
+          tocToggle.setAttribute('aria-expanded', String(expanded));
+          if (tocCaret) tocCaret.textContent = expanded ? '\u25B2' : '\u25BC';
+        });
+      }
+
+      const subLinks = Array.from(document.querySelectorAll('.guide-toc-sublink[href*="#"]'));
+      const targets = subLinks.map((a) => {
+        const id = a.getAttribute('href').split('#')[1];
+        return { link: a, el: document.getElementById(id) || document.querySelector('a[name="' + id + '"]') };
+      }).filter((x) => x.el);
+
+      function highlightAnchor() {
+        const offset = window.innerWidth <= 1080 ? 120 : 100;
+        let active = null;
+        targets.forEach((item) => {
+          if (item.el.getBoundingClientRect().top <= offset) active = item.link;
+        });
+        subLinks.forEach((a) => a.classList.toggle('active', a === active));
+      }
+      if (targets.length) {
+        window.addEventListener('scroll', highlightAnchor, { passive: true });
+        highlightAnchor();
+      }
+    })();
+  </script></body>
+</html>

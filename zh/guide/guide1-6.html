@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.6 编辑器 | 游戏教程详解 | 征服美洲大中华区游戏平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="guide/favicon.ico" type="image/x-icon" />
+  <link rel="Bookmark" href="guide/favicon.ico" />
+  <link href="../../style.css" rel="stylesheet"/>
+  <style>
+    /* ---------- 现代教程排版 ---------- */
+    .textured-frame .frame-inner-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 26px;
+    }
+
+    .guide-toc-sidebar {
+      flex: 0 0 234px;
+      width: 234px;
+      position: sticky;
+      top: 62px;
+      z-index: 15;
+      background: linear-gradient(180deg, rgba(42, 23, 12, 0.95), rgba(16, 9, 5, 0.97));
+      border: 1px solid rgba(197, 155, 67, 0.42);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,224,150,0.16);
+      padding: 14px 12px 16px;
+      max-height: calc(100vh - 84px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .guide-toc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(197,155,67,0.34);
+    }
+
+    .guide-toc-brand {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #f4d68c;
+      text-decoration: none !important;
+    }
+    .guide-toc-brand:hover { color: #fff2cf; }
+
+    .guide-toc-toggle {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(180deg, #54321a, #2b160b);
+      border: 1px solid #c59b43;
+      color: #f4d68c;
+      font: 600 0.74rem 'Noto Serif SC', serif;
+      padding: 4px 9px;
+      cursor: pointer;
+    }
+
+    .guide-toc-groups { overflow-y: auto; padding-right: 3px; }
+    .guide-toc-groups::-webkit-scrollbar { width: 5px; }
+    .guide-toc-groups::-webkit-scrollbar-thumb { background: rgba(197,155,67,0.45); }
+
+    .guide-toc-chapter { border-bottom: 1px dotted rgba(197,155,67,0.22); }
+    .guide-toc-chapter:last-child { border-bottom: none; }
+    .guide-toc-chapter > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 6px;
+      color: #d9c39b;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: color .18s ease, background .18s ease;
+    }
+    .guide-toc-chapter > summary::-webkit-details-marker { display: none; }
+    .guide-toc-chapter > summary:hover { color: #f4d68c; background: rgba(197,155,67,0.1); }
+    .guide-toc-chapter[open] > summary { color: #f4d68c; }
+    .toc-chapter-index {
+      flex: 0 0 auto;
+      width: 24px; height: 24px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(197,155,67,0.5);
+      border-radius: 50%;
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+    }
+    .toc-chapter-label { flex: 1 1 auto; line-height: 1.3; }
+    .toc-chapter-caret { font-size: 0.6rem; color: var(--gold-mid); transition: transform .18s ease; }
+    .guide-toc-chapter[open] .toc-chapter-caret { transform: rotate(180deg); }
+
+    .guide-toc-list {
+      list-style: none;
+      margin: 0 0 8px;
+      padding: 0 0 0 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .guide-toc-link {
+      display: block;
+      padding: 5px 9px;
+      color: #e4d4b3;
+      text-decoration: none !important;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.86rem;
+      line-height: 1.35;
+      border-left: 2px solid transparent;
+      border-radius: 0 3px 3px 0;
+      transition: background .18s ease, color .18s ease, border-color .18s ease, padding-left .18s ease;
+    }
+    .guide-toc-link:hover { background: rgba(197,155,67,0.12); color: #f4d68c; padding-left: 12px; }
+    .guide-toc-link.current {
+      background: linear-gradient(90deg, rgba(197,155,67,0.24), rgba(197,155,67,0.04));
+      border-left-color: #f4d68c;
+      color: #fff2cf;
+      font-weight: 700;
+    }
+    .guide-toc-sublist { list-style: none; margin: 2px 0 6px; padding: 0 0 0 15px; }
+    .guide-toc-sublink {
+      display: block;
+      padding: 3px 8px;
+      color: #bda982;
+      text-decoration: none !important;
+      font-size: 0.79rem;
+      line-height: 1.3;
+      border-left: 1px solid rgba(197,155,67,0.22);
+      transition: color .18s ease, background .18s ease;
+    }
+    .guide-toc-sublink:hover, .guide-toc-sublink.active { color: #f4d68c; background: rgba(197,155,67,0.12); }
+
+    .guide-main-content { flex: 1 1 0; min-width: 0; }
+    .guide-page-head {
+      position: relative;
+      padding: 4px 0 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(197,155,67,0.3);
+    }
+    .guide-page-head::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -1px;
+      width: 74px; height: 2px;
+      background: linear-gradient(90deg, var(--gold-bright), transparent);
+    }
+    .guide-eyebrow {
+      display: inline-block;
+      font-family: 'Cinzel', 'Noto Serif SC', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      color: var(--gold-mid);
+      margin-bottom: 7px;
+      text-transform: uppercase;
+    }
+    .guide-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(1.55rem, 3vw, 2.1rem);
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.25;
+      letter-spacing: 0.05em;
+    }
+    .guide-chapter { color: var(--parchment-muted); font-size: 0.9rem; margin-top: 8px; line-height: 1.7; }
+
+    .guide-body {
+      font-family: 'Noto Serif SC', serif;
+      color: var(--parchment-text) !important;
+      font-size: 0.98rem;
+      line-height: 1.9;
+    }
+    .guide-body div, .guide-body p, .guide-body td, .guide-body th, .guide-body span { color: var(--parchment-text) !important; }
+    .guide-body font { color: inherit !important; }
+    .guide-body a, .guide-body a:link, .guide-body a:visited,
+    .guide-body a:hover, .guide-body a:active {
+      color: var(--gold-bright) !important;
+      text-decoration: none !important;
+      border-bottom: none !important;
+      background-image: none !important;
+    }
+    .guide-body a:hover { color: #fff2cf !important; }
+    .guide-body img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid rgba(197,155,67,0.38);
+      border-radius: 4px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+      background: #0d0704;
+      vertical-align: middle;
+    }
+    .guide-body img.guide-figure {
+      display: block;
+      margin: 18px auto 22px;
+      padding: 7px;
+      border: 1px solid rgba(197,155,67,0.45);
+      background: linear-gradient(180deg, rgba(45,25,14,0.65), rgba(20,11,6,0.8));
+    }
+    .guide-body h3.guide-anchor-title, .guide-body h3.guide-section-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #f4d68c !important;
+      margin: 30px 0 12px;
+      padding: 7px 0 8px 14px;
+      border-left: 3px solid var(--gold-mid);
+      border-bottom: 1px dotted rgba(197,155,67,0.3);
+      scroll-margin-top: 78px;
+      line-height: 1.4;
+    }
+    .guide-body h3.guide-section-title { font-size: 1.2rem; text-align: center; border-left: none; padding-left: 0; }
+    .guide-body .mulu1, .guide-body .mulu2, .guide-body .mulu3 {
+      border-bottom: 1px dotted rgba(197,155,67,0.28);
+      padding: 6px 4px;
+    }
+    .guide-body .mulu1 { margin-top: 14px; font-weight: 700; color: var(--gold-bright) !important; }
+    .guide-body .mulu2 { padding-left: 30px; }
+    .guide-body .mulu3 { padding-left: 56px; font-size: 0.94rem; color: var(--parchment-muted) !important; }
+    .guide-body .kuangguide,
+    .guide-body .panel, .guide-body .panel-default {
+      background: linear-gradient(180deg, rgba(45,25,14,0.72), rgba(22,12,7,0.85));
+      border: 1px solid rgba(154,116,48,0.42);
+      border-radius: 4px;
+      padding: 14px 16px;
+      margin: 16px 0;
+      box-shadow: inset 0 1px 0 rgba(255,224,150,0.12);
+    }
+    .guide-body .panel-heading { padding: 0; }
+    .guide-body .panel-title { margin: 0; }
+    .guide-body .panel-body { padding: 8px 0; }
+    .guide-body hr { border: none; border-top: 1px dotted rgba(197,155,67,0.35); margin: 20px 0; }
+
+    .guide-note {
+      margin: 18px 0;
+      padding: 13px 16px 13px 42px;
+      position: relative;
+      border: 1px solid rgba(197,155,67,0.35);
+      border-left: 3px solid var(--gold-mid);
+      border-radius: 0 4px 4px 0;
+      background: linear-gradient(90deg, rgba(197,155,67,0.12), rgba(197,155,67,0.02));
+      color: var(--parchment-text) !important;
+      font-size: 0.94rem;
+      line-height: 1.8;
+    }
+    .guide-note::before {
+      content: 'i';
+      position: absolute;
+      left: 14px; top: 13px;
+      width: 19px; height: 19px;
+      border: 1px solid var(--gold-mid);
+      border-radius: 50%;
+      color: #f4d68c;
+      font: italic 700 0.75rem/17px 'Cinzel', serif;
+      text-align: center;
+    }
+    .guide-nav {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-top: 32px; padding-top: 18px;
+      border-top: 1px solid rgba(197,155,67,0.28);
+      flex-wrap: wrap;
+    }
+    .guide-nav a {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px;
+      color: var(--gold-bright) !important;
+      border: 1px solid rgba(197,155,67,0.45);
+      border-radius: 3px;
+      background: linear-gradient(180deg, rgba(84,50,26,0.55), rgba(43,22,11,0.7));
+      text-decoration: none !important;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.9rem;
+      transition: background .18s ease, color .18s ease, transform .18s ease;
+    }
+    .guide-nav a:hover { color: #fff2cf !important; background: rgba(197,155,67,0.24); transform: translateY(-1px); }
+
+    /* ---------- 教程目录卡片 ---------- */
+    .guide-intro {
+      padding: 16px 18px;
+      border: 1px solid rgba(197,155,67,0.28);
+      border-radius: 4px;
+      background: linear-gradient(180deg, rgba(45,25,14,0.6), rgba(20,11,6,0.7));
+      margin-bottom: 22px;
+    }
+    .guide-intro p { margin: 0 0 8px; line-height: 1.9; }
+    .guide-intro p:last-child { margin-bottom: 0; }
+    .chapter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .chapter-card {
+      border: 1px solid rgba(197,155,67,0.34);
+      border-radius: 5px;
+      background: linear-gradient(180deg, rgba(45,25,14,0.62), rgba(18,10,5,0.8));
+      box-shadow: inset 0 1px 0 rgba(255,224,150,0.1);
+      overflow: hidden;
+    }
+    .chapter-card-head {
+      display: flex; align-items: center; gap: 12px;
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(197,155,67,0.28);
+      background: linear-gradient(90deg, rgba(197,155,67,0.16), transparent);
+    }
+    .chapter-card-num {
+      flex: 0 0 auto;
+      width: 34px; height: 34px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(197,155,67,0.55);
+      border-radius: 4px;
+      color: #f4d68c;
+      font: 700 0.9rem 'Cinzel', 'Noto Serif SC', serif;
+    }
+    .chapter-card-title { font: 700 1.02rem 'Noto Serif SC', serif; color: #f4d68c; }
+    .chapter-card-body { padding: 8px 16px 14px; }
+    .chapter-card-body a {
+      display: inline-block;
+      margin: 4px 12px 4px 0;
+      color: #e4d4b3;
+      text-decoration: none !important;
+      font-size: 0.92rem;
+      border-bottom: 1px dotted rgba(197,155,67,0.3);
+      padding: 2px 0;
+      transition: color .18s ease;
+    }
+    .chapter-card-body a:hover { color: #fff2cf; border-bottom-color: #f4d68c; }
+    .chapter-card-body .sub-links { color: var(--parchment-muted); font-size: 0.81rem; margin: -2px 0 8px; }
+    .chapter-card-body .sub-links a { font-size: 0.81rem; color: var(--parchment-muted); margin-right: 9px; border: none; }
+    .chapter-card-body .sub-links a:hover { color: #f4d68c; }
+    .cover-gallery { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(197,155,67,0.25); }
+    .cover-gallery figure { margin: 0; text-align: center; }
+    .cover-gallery img { width: 118px; height: auto; border: 1px solid rgba(197,155,67,0.4); border-radius: 3px; box-shadow: 0 6px 14px rgba(0,0,0,0.7); }
+    .cover-gallery figcaption { margin-top: 6px; color: var(--parchment-muted); font-size: 0.76rem; }
+
+    @media (max-width: 1080px) {
+      .textured-frame .frame-inner-body { flex-direction: column; gap: 16px; }
+      .guide-toc-sidebar {
+        flex: none; width: 100%; max-height: none; position: sticky; top: 44px; padding: 8px 12px;
+      }
+      .guide-toc-toggle { display: inline-flex; }
+      .guide-toc-groups { display: none; max-height: 260px; margin-top: 8px; }
+      .guide-toc-sidebar.is-expanded .guide-toc-groups { display: block; }
+      .guide-body h3.guide-anchor-title, .guide-body h3.guide-section-title { scroll-margin-top: 96px; }
+      .chapter-grid { grid-template-columns: 1fr; }
+    }
+
+
+    .guide-body kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      margin: 0 2px;
+      border: 1px solid rgba(197,155,67,0.5);
+      border-bottom-width: 2px;
+      border-radius: 3px;
+      background: rgba(45,25,14,0.85);
+      color: #f4d68c;
+      font: 600 0.82rem/1.4 'Cinzel', 'Noto Serif SC', serif;
+    }
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 22px;
+      font-size: 0.9rem;
+    }
+    .guide-table th, .guide-table td {
+      border: 1px solid rgba(197,155,67,0.3);
+      padding: 7px 11px;
+      text-align: left;
+      vertical-align: top;
+      color: var(--parchment-text) !important;
+    }
+    .guide-table th {
+      background: linear-gradient(180deg, rgba(84,50,26,0.7), rgba(43,22,11,0.8));
+      color: #f4d68c !important;
+      font-weight: 700;
+    }
+    .guide-table tr:nth-child(even) td { background: rgba(197,155,67,0.05); }
+    .guide-figure-caption {
+      margin: -12px 0 20px;
+      text-align: center;
+      color: var(--parchment-muted) !important;
+      font-size: 0.82rem;
+    }
+    @media (max-width: 720px) {
+      .guide-table { font-size: 0.82rem; }
+      .guide-table th, .guide-table td { padding: 5px 7px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-slideshow" id="bgSlideshow" aria-hidden="true">
+    <div class="bg-slide active" style="background-image: url('guide/ac.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('guide/acfb.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('guide/acdn.jpg');"></div>
+  </div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <div class="portal-wrapper">
+    <header class="top-brand-header" id="topBrandHeader">
+      <a href="../../index.html" class="logo-link" title="返回主界面">
+        <img class="top-logo-img" alt=" 征服美洲 " src="guide/ac_logo.png" />
+      </a>
+    </header>
+    <div class="action-bar-spacer" id="actionBarSpacer"></div>
+
+    <nav class="action-bar-container" id="actionBarContainer" aria-label="主站导航">
+      <div class="action-bar">
+        <ul class="nav-list" id="actionNavList">
+          <li class="nav-item"><a href="../main.html" data-dossier="overview" class="nav-trigger"><span>主页</span></a></li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>征服美洲 系列</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="../11_acr.html"><span>征服美洲 重制版</span></a></li>
+              <li><a class="dropdown-link" href="../12_gold.html"><span>征服美洲：黄金版</span></a></li>
+              <li><a class="dropdown-link" href="../13_acold.html"><span>原版 征服美洲 系列</span></a></li>
+              <li><a class="dropdown-link" href="index.html"><span>游戏教程</span><span class="tag">&#10004;</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>欧洲战争 系列</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="../21_ew1.html"><span>欧洲战争： 拿破仑</span></a></li>
+              <li><a class="dropdown-link" href="../22_ew2.html"><span>欧洲战争 2： 理性时代</span></a></li>
+              <li><a class="dropdown-link" href="../23_ew3.html"><span>欧洲战争 3： 血与铁</span></a></li>
+              <li><a class="dropdown-link" href="../24_ewguide.html"><span>战术与策略指南</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>关于</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="../31_gsc.html"><span>游戏开发历史</span></a></li>
+              <li><a class="dropdown-link" href="../32_web.html"><span>关于本站</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="content-stage">
+      <div class="textured-frame">
+        <div class="frame-edges" aria-hidden="true">
+          <span class="edge-top"></span><span class="edge-bottom"></span>
+          <span class="edge-left"></span><span class="edge-right"></span>
+          <span class="corner-tl"></span><span class="corner-tr"></span>
+          <span class="corner-bl"></span><span class="corner-br"></span>
+        </div>
+
+        <div class="frame-inner-body">
+<aside class="guide-toc-sidebar" id="guideTocSidebar" aria-label="教程目录">
+  <div class="guide-toc-header">
+    <a class="guide-toc-brand" href="index.html">游戏教程详解</a>
+    <button class="guide-toc-toggle" id="guideTocToggle" type="button" aria-expanded="false" aria-controls="guideTocGroups">目录 <span id="guideTocCaret">▼</span></button>
+  </div>
+  <div class="guide-toc-groups" id="guideTocGroups">
+    <details class="guide-toc-chapter" open>
+      <summary><span class="toc-chapter-index">1</span><span class="toc-chapter-label">第一章 了解游戏模式</span><span class="toc-chapter-caret">▼</span></summary>
+      <ul class="guide-toc-list">
+        <li><a class="guide-toc-link" href="guide1-1.html">1.1 游戏主菜单</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-2.html">1.2 单人游戏</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-3.html">1.3 多人游戏</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-4.html">1.4 加载游戏</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-5.html">1.5 选项</a>
+        </li>
+        <li><a class="guide-toc-link current" href="guide1-6.html">1.6 编辑器</a>
+          <ul class="guide-toc-sublist">
+            <li><a class="guide-toc-sublink" href="guide1-6.html#1">1.6.1 地图编辑器</a></li>
+            <li><a class="guide-toc-sublink" href="guide1-6.html#2">1.6.2 剧情编辑器</a></li>
+            <li><a class="guide-toc-sublink" href="guide1-6.html#3">1.6.3 为剧情编辑做准备</a></li>
+            <li><a class="guide-toc-sublink" href="guide1-6.html#4">1.6.4 任务 SDK 与 Visual C++ 6.0</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+    <details class="guide-toc-chapter">
+      <summary><span class="toc-chapter-index">2</span><span class="toc-chapter-label">第二章 游戏界面介绍</span><span class="toc-chapter-caret">▼</span></summary>
+      <ul class="guide-toc-list">
+        <li><a class="guide-toc-link" href="guide2-1.html">2.1 游戏界面一览</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide2-2.html">2.2 单位与建筑介绍</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide2-3.html">2.3 单位与建筑操作界面</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide2-4.html">2.4 信息界面</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide2-5.html">2.5 得分统计表</a>
+        </li>
+      </ul>
+    </details>
+    <details class="guide-toc-chapter">
+      <summary><span class="toc-chapter-index">3</span><span class="toc-chapter-label">第三章 游戏操作方法</span><span class="toc-chapter-caret">▼</span></summary>
+      <ul class="guide-toc-list">
+        <li><a class="guide-toc-link" href="guide3-1.html">3.1 行动指示</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-2.html">3.2 建造建筑</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-3.html">3.3 创建农民并获取资源</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-4.html">3.4 训练军事单位及操作</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-5.html">3.5 强化与升级</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-6.html">3.6 贸易体系</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-7.html">3.7 游戏快捷键</a>
+        </li>
+      </ul>
+    </details>
+    <details class="guide-toc-chapter">
+      <summary><span class="toc-chapter-index">4</span><span class="toc-chapter-label">第四章 高级战术指导</span><span class="toc-chapter-caret">▼</span></summary>
+      <ul class="guide-toc-list">
+        <li><a class="guide-toc-link" href="guide4-1.html">4.1 士气系统</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-2.html">4.2 编队与阵型</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-3.html">4.3 欧洲国家战术</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-4.html">4.4 美洲原住民战术</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-5.html">4.5 海军战术</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-6.html">4.6 建筑的攻击和防御</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-7.html">4.7 与中立部落结盟</a>
+        </li>
+      </ul>
+    </details>
+  </div>
+</aside>
+          <div class="guide-main-content" id="guideMainContent">
+            <header class="guide-page-head">
+              <span class="guide-eyebrow">GAME GUIDE / 第一章　了解游戏模式</span>
+              <h2 class="guide-title">1.6 编辑器</h2>
+              <p class="guide-chapter">从地图绘制到剧情编写，掌握编辑器与任务制作流程。</p>
+            </header>
+            <div class="guide-body">
+
+<p>　　从主菜单选择「编辑器」即可进入地图编辑器。在这里可以绘制地形、布置水面与植被、放置单位和建筑，并把完成的地图保存为 <strong>*.m3d</strong> 文件。地图文件保存在游戏根目录下，可以复制给其他玩家分享。地图编辑器既是自制对战地图的起点，也是制作单人剧情任务的第一步——剧情编辑器需要读取地图中已经设定好的任务区域与任务组。</p>
+<div class="guide-note">本章分为四个部分：1.6.1 地图编辑器负责「造图」，1.6.2 剧情编辑器负责「写剧情」，1.6.3 说明如何为剧情编辑准备区域与组，1.6.4 介绍使用任务 SDK 制作任务的进阶方式。</div>
+
+<h3 id="1" class="guide-anchor-title">1.6.1 地图编辑器</h3>
+
+<h3 class="guide-section-title">一、编辑器界面</h3>
+<p>　　屏幕左侧是工具箱栏，上面的按钮用于切换不同的编辑模式（水面、树木、地形等）；点击最上方的按钮可以关闭所有编辑模式，此时操作方式与游戏中相同，可以指挥士兵攻击、建造建筑。工具箱下部按钮用于切换各类菜单与编辑器。屏幕右上方带有不同颜色方块的区域是工具选项栏，会随当前编辑模式显示相应参数。</p>
+<p>　　主要区域说明：左工具箱栏；被高亮的按钮表示当前模式；右上工具选项栏；上滚动条（水面模式中定义水面半径）；下滚动条（定义海岸、河岸宽度）；国家选择按钮；笔刷半径指示；海岸宽度指示；小地图。</p>
+<img class="guide-figure" loading="lazy" src="guide/editor/map_ui.png" alt="地图编辑器界面" /><p class="guide-figure-caption">编辑器界面：左侧工具箱、右上选项栏与笔刷参数</p>
+<p>　　按 <kbd>F12</kbd> 打开游戏菜单，可保存或加载地图、更改游戏设定、返回主菜单；按 <kbd>F11</kbd> 截取游戏画面，截图会以 screenX.bmp 的形式保存在游戏目录中。</p>
+
+<h3 class="guide-section-title">二、创建地形</h3>
+<p>　　制作地图的第一步是勾勒地形：决定山脉、高原、丘陵、海洋、河流与道路的位置。点击工具栏中的地形按钮会打开一个新的视窗，可以在这张「画纸」上添加景观元素。左键增加地形，右键删除；白色代表山，蓝色代表水，红色代表平坦过渡地带，绿色代表森林。上滚动条改变地形尺寸，下滚动条调节森林密度。</p>
+<img class="guide-figure" loading="lazy" src="guide/editor/map_terrain.jpg" alt="地形画纸" /><p class="guide-figure-caption">地形画纸：用颜色标记山脉、水域、坡道与森林</p>
+<p>　　可保存或加载画纸（用于日后继续修改），点击「生成」才会按照画板设定真正生成地图。<strong>注意：生成地图会清除原地图上所有地形地貌、单位建筑</strong>，不希望覆盖时请点击「取消」。</p>
+
+<h3 class="guide-section-title">三、立体地形编辑</h3>
+<p>　　基础地形完成后，可以进一步塑造立体地貌。海拔转变模式下按住左键抬高地形、按住右键降低地形；平坦模式将笔刷范围内的地区统一到同一高度；平滑模式可以消除过于陡峭的棱角。线状地形模式允许用黄色线条圈出范围，再选择 Cublic（斜坡）、Squad（陡坡）、Smooth（平地）或 Road1 / Road2 / Road3（三种道路）。</p>
+<img class="guide-figure" loading="lazy" src="guide/editor/map_height.jpg" alt="立体地形编辑" /><img class="guide-figure" loading="lazy" src="guide/editor/map_height_panel.jpg" alt="地形参数面板" /><p class="guide-figure-caption">地貌面板可设置突起高度、半径、交叉口宽度、缺口梯度等参数</p>
+<p>　　地貌面板还提供常规、凹面、凸面、锥形、不规则等突起类型，以及陡峭、光滑、倾斜光滑、平滑下降等压力类型。设置完成后在画板上点击即可改变地形，点击「生成」应用到地图，点击「取消」放弃修改。</p>
+
+<h3 class="guide-section-title">四、水面编辑</h3>
+<p>　　水面编辑按钮会显示两个滚动条：上方调节笔刷半径，下方调节海岸（河岸）宽度。左键在平坦区域绘制水面，注意不要让水淹没建筑；删除模式可移除水面。手动创建的水面缺乏光线反射，可以用波浪模式与删除波浪模式添加或清理波浪，并在工具选项栏调整亮度与尺寸。水流编辑模式会显示黑色网格，在每个方格中点击指定水流方向，右键删除；该模式同样适用于其他水面。</p>
+<img class="guide-figure" loading="lazy" src="guide/editor/map_water.jpg" alt="水面编辑" /><p class="guide-figure-caption">水面与波浪编辑效果</p>
+
+<h3 class="guide-section-title">五、使用地面纹理</h3>
+<p>　　纹理模式用于让山谷长草、山坡露石、戈壁覆沙。在右侧纹理区选择一种纹理，左键绘制即可覆盖地面，滚动条控制笔刷大小。按住 <kbd>Ctrl</kbd> 点击多种纹理可混合使用，纹理上的数字表示出现概率，多次点击提高概率，右键降低概率。按住 <kbd>Shift</kbd> 左键可以圈选复杂区域并一次性填充；2D 模式可把高山暂时压平，方便修改被遮挡的地区。</p>
+<img class="guide-figure" loading="lazy" src="guide/editor/map_texture.jpg" alt="地面纹理" />
+
+<h3 class="guide-section-title">六、地面结构模式与七、阴影模式</h3>
+<p>　　地面结构模式在右侧选项栏提供多种结构图案，左键绘制、上滚动条调笔刷大小、下滚动条调清晰度；按住左键配合方向键可移动笔刷下的图案。阴影模式用于让地图局部变暗，上滚动条设置阴影笔刷大小，下滚动条调整亮度，左键绘制、右键擦除。</p>
+<img class="guide-figure" loading="lazy" src="guide/editor/map_relief.jpg" alt="地面结构与阴影" />
+
+<h3 class="guide-section-title">八、放置自然物体</h3>
+<p>　　树木、石头与矿井既是资源来源，也是重要的地形装饰。树木模式支持 <kbd>Ctrl</kbd> 多选不同树种、右键取消选择；石头模式操作类似。注意游戏并不适合放置过多石头，数量过大会导致意外结果。清除模式可以移除不需要的树、石头或矿井。</p>
+<p>　　粘贴地形模式可以使用地形库中的丘陵、森林、高山、峡谷等成品地形。自定义可粘贴地形的方法是：框选一片区域后按 <kbd>Ctrl</kbd>+<kbd>C</kbd>，命名保存为 SMP 文件，存放于游戏目录下的 userpieces 文件夹。</p>
+<img class="guide-figure" loading="lazy" src="guide/editor/map_objects.jpg" alt="自然物体" />
+
+<h3 class="guide-section-title">九、设置溪流和瀑布</h3>
+<p>　　按 <kbd>F5</kbd> 开启溪流与瀑布模式。在右侧选项栏中选择五种形式之一，再通过图片周围淡绿色小方块指定方向；放置时转动鼠标滚轮可以调整溪流方向。溪流可用树木、石头模式修饰，也可用清除模式移除。这种方式放置的小溪不能行船，但可让陆地单位通过。</p>
+<img class="guide-figure" loading="lazy" src="guide/editor/map_stream.jpg" alt="溪流与瀑布" />
+
+<h3 class="guide-section-title">十、不可到达模式</h3>
+<p>　　可到达地区直接影响单位的行动。阻碍模式用黑色十字标记不可通行区域，畅通模式用咖啡色十字恢复通行，默认阻碍模式则移除标记、恢复默认状态。编辑时应避免留下过于狭窄的通道，否则士兵容易卡住或原地打转；若必须保留狭窄走道，可以用旗帜标记出士兵容易通过的道路。十字与旗帜仅在编辑时显示，游戏中不会出现。</p>
+<img class="guide-figure" loading="lazy" src="guide/editor/map_access.jpg" alt="可到达地区编辑" />
+
+<h3 class="guide-section-title">十一、放置单位，开始游戏</h3>
+<p>　　放置单位模式先在右侧选择玩家颜色，再选择民族与单位/建筑清单，点击图标后在地图上放置。若单位没有出现，请检查资源是否足够；地形不规则或存在其他物体时建筑无法安置。选中建筑后可用方向键微调位置，即使有障碍物也能移动。需要把不同颜色的单位放得很近时，请开启和平模式，否则它们会互相攻击。</p>
+<p>　　资源设置菜单可以为每位玩家分配初始资源。若要制作与电脑对战的地图，请确保：放置农民作为电脑的起始位置；起始位置周围足够空旷；附近有树木、石矿，以及至少一处铁矿和金矿（每种矿井最好两处）。电脑在狭窄地带发展缓慢，建议给予约 5000 的初始资源。</p>
+<img class="guide-figure" loading="lazy" src="guide/editor/map_units.jpg" alt="放置单位" /><img class="guide-figure" loading="lazy" src="guide/editor/map_ai_setup.jpg" alt="对战初始设置" />
+
+<h3 class="guide-section-title">十二、编辑器里的快捷键</h3>
+<table class="guide-table">
+  <thead><tr><th>按键</th><th>功能</th><th>按键</th><th>功能</th></tr></thead>
+  <tbody>
+    <tr><td>Ctrl+O</td><td>显示/关闭选项栏</td><td>Ctrl+T</td><td>显示/关闭工具栏</td></tr>
+    <tr><td>M</td><td>切换小地图模式</td><td>Ctrl+C</td><td>框选地区后储存地形</td></tr>
+    <tr><td>Ctrl+V</td><td>插入储存或现成地形</td><td>S</td><td>切换阻碍 / 畅通 / 默认阻碍模式</td></tr>
+    <tr><td>V</td><td>地面结构模式</td><td>W</td><td>切换和平模式</td></tr>
+    <tr><td>N</td><td>删除树和石头模式</td><td>H</td><td>整张地图截图</td></tr>
+    <tr><td>C</td><td>水面模式（Ctrl+1~9 设置宽度）</td><td>F2</td><td>纹理模式</td></tr>
+    <tr><td>F4</td><td>石头模式</td><td>F5</td><td>水流模式</td></tr>
+    <tr><td>F6</td><td>地貌编辑模式</td><td>F7</td><td>切换 2D / 3D</td></tr>
+    <tr><td>F8</td><td>树木模式</td><td>1~9</td><td>设置笔刷半径</td></tr>
+    <tr><td>方向键</td><td>移动屏幕 / 移动选中建筑</td><td>F11 / F12</td><td>截图 / 游戏菜单</td></tr>
+  </tbody>
+</table>
+
+<h3 id="2" class="guide-anchor-title">1.6.2 剧情编辑器</h3>
+<p>　　剧情编辑器（ScenarioEditor）用于编辑任务与剧情地图，可以制作适合多人对战的自定义剧情地图、单人任务，甚至为游戏新增战役。双击游戏目录下的 ScenarioEditor.exe 即可打开；界面左侧是添加、修改剧情语句的按钮，右侧是已添加的剧情语句。使用前应先用地图编辑器准备好地图，并设置好需要用到任务组与任务区域。</p>
+<img class="guide-figure" loading="lazy" src="guide/editor/scen_02.jpg" alt="剧情编辑器界面" /><p class="guide-figure-caption">剧情编辑器：左侧操作按钮，右侧剧情语句</p>
+<p>　　在 File 菜单点击 New，选择此前保存的 *.m3d 地图文件即可开始编辑；编辑完成后点击 Save 保存任务，任务会被添加到「单人游戏 — 单人任务」中，保存后的内容可在 UserMissions 文件夹查看；File → Open 可以重新编辑已有剧情文件。</p>
+<div class="guide-note">ScenarioEditor 的功能并不完善：单位判断仅包含 v1.46 中 12 个国家、文明的基本单位，未包含 v1.50 新增的 5 个国家单位，且存在一些 BUG。需要突破这些限制时，可以使用 1.6.4 介绍的任务 SDK 方式。</div>
+
+<h3 class="guide-section-title">触发、条件与行动</h3>
+<p>　　触发（Trigger）是剧情逻辑的基本单元。任务中发生某个事件（例如敌人军官被杀）会激活触发，随后执行响应动作（例如玩家胜利）。导致触发激活的事件称为触发激活条件，触发之后的动作称为响应动作。游戏开始时所有触发都处于激活状态；一旦条件被满足，触发立即启动，执行完毕后即停用。若需重复使用，可在行动中加入「Activate current trigger（激活当前触发器）」。</p>
+<p>　　条件（Condition）判断触发是否运作，可以是一条简单陈述（例如红色玩家的食物超过 1000），也可以是多条简单条件的组合。行动（Action）是条件满足后执行的一条或多条指令，会按排列顺序连续执行。插入条件块（Inserted Condition）用于处理次要参数判定，包含 IF / THEN / ELSE 三部分，常用于在同一任务中设置不同难度。</p>
+<img class="guide-figure" loading="lazy" src="guide/editor/scen_image1.png" alt="触发单元结构" />
+
+<h3 class="guide-section-title">设置触发单元</h3>
+<p>　　触发单元以树状视图显示，类似 Windows 文件夹导航。点击 New Trigger 添加新的触发单元，双击名称可重命名；Duplicate 复制，Delete 删除，Up / Down 调整顺序。每个触发单元包含 Condition 与 Action 两部分，点击名称左侧的 + 号展开。条件部分默认包含 Always（总是），表示任务一开始就生效；点击 Add Condition 选择条件语句，点击白色文字可修改参数，双击已添加的语句可再次编辑。</p>
+<p>　　行动部分若为空，即使条件达成也不会有反应。点击 Add Action 添加指令，方式与条件类似，但要注意排列顺序——例如必须先执行「Select Units（选择单位）」，才能执行「Attack enemy with selected units（用选中单位攻击敌人）」。</p>
+
+<h3 class="guide-section-title">条件与行动的分类</h3>
+<p>　　常用条件分为：Basic（标记 Flag、计时器 Timer、难度、资源数量）；Number of Units（玩家组、组内、区域内的单位数量）；Transport（渡船上的单位数量、靠岸状态、登船判定）。</p>
+<p>　　常用行动分为：Basic（设置计时器、开关标记）；Resources（增减或设定资源）；Objectives（显示/隐藏任务目标、标记完成）；Map（移动镜头、开启区域视野）；Message Windows（显示信息窗口）；Select Units（选择或取消选择单位）；Units（改变关系、颜色、移除或杀死单位、启用/禁用生产、创建编队）；Unit Order（攻击、原地驻守、开关攻击、移动、巡逻）；Upgrades（执行或禁用升级）；Resource Procurement（命令农民采集食物或木材）；Transport（登船、下船）；Game end（胜利或失败）；advanced（插入条件块、激活当前触发器）。</p>
+
+<h3 class="guide-section-title">参数说明</h3>
+<table class="guide-table">
+  <thead><tr><th>参数</th><th>含义</th></tr></thead>
+  <tbody>
+    <tr><td>Flags &amp; Timers</td><td>标记可开可关，计时器以游戏帧为单位；提供 256 个标记与计时器。</td></tr>
+    <tr><td>Time</td><td>慢速模式下 1 帧 = 1 个计时器单位；快速模式下 1 帧 = 2 个单位。</td></tr>
+    <tr><td>Groups &amp; Zones</td><td>组包含单位或建筑，区域是圆形范围；两者都需在地图编辑器中预先创建。</td></tr>
+    <tr><td>Dynamic Groups</td><td>动态组默认空，共 64 个，命名形如 GroupXX（XX 为 0~63），任务过程中可改变内容。</td></tr>
+    <tr><td>Players / Relations</td><td>玩家以颜色区分；关系可为友军或敌军，友军之间不会互相攻击。</td></tr>
+    <tr><td>Objectives / Messages</td><td>按 F1 查看任务目标；消息窗口会暂停游戏直到玩家点击确定。</td></tr>
+    <tr><td>Difficulty</td><td>简单、普通、困难、非常困难，可在任务开始前设定。</td></tr>
+    <tr><td>Resources</td><td>木材、黄金、石头、食物、煤、铁六种资源。</td></tr>
+    <tr><td>Quantity / Radius / Direction / Number</td><td>数量、视野半径、单位朝向、区域数量等数值参数。</td></tr>
+    <tr><td>Changing / Adding</td><td>同时选择多个组时，前者替换当前选择，后者追加到当前选择。</td></tr>
+  </tbody>
+</table>
+<div class="guide-note">已知 BUG：资源代码存在错位——food 实际对应石头，iron 实际对应食物，coal 实际对应铁，缺少煤的代码。另外「Show message」输入文字后直接点 OK 可能导致编辑器崩溃，可先随意输入后点 Cancel，再重新输入文字保存。</div>
+
+<h3 id="3" class="guide-anchor-title">1.6.3 为剧情编辑做准备：任务区域与任务组</h3>
+<p>　　剧情编辑器依赖地图中预设的任务区域（Zone）与任务组（Group）。例如地图上设定了区域 Zone1 和一组士兵组成的 Group1，就可以判断 Group1 是否移动到 Zone1 来触发事件。</p>
+<p>　　创建任务区域：按 <kbd>Scroll Lock</kbd> 开启功能，点击「创建任务区域」图标，在地图上弹出命名窗口后输入名称；随后点击放置中心指示牌，拖动鼠标调整大小，选中边缘可继续缩放，拖动指示牌底部可移动区域。请牢记名称，剧情编辑器中会以名称列出这些区域。</p>
+<img class="guide-figure" loading="lazy" src="guide/editor/map_zone.png" alt="任务区域" /><p class="guide-figure-caption">任务区域在地图中显示为圆形范围</p>
+<p>　　创建任务组：同样按 <kbd>Scroll Lock</kbd>，选中一个或多个单位、建筑，点击「创建任务组」图标并命名，组即与选中对象关联，位置随单位移动，显示为带有名称的矩形框。在 分裂的国家、黄金版、欧洲战争：拿破仑 中使用该功能时，需要按 <kbd>Ctrl</kbd>+<kbd>J</kbd> 才会显示任务区域与任务组。</p>
+<img class="guide-figure" loading="lazy" src="guide/editor/map_group.png" alt="任务组" /><p class="guide-figure-caption">任务组显示为带名称的矩形框</p>
+
+<h3 id="4" class="guide-anchor-title">1.6.4 任务 SDK 与 Visual C++ 6.0</h3>
+<p>　　当剧情编辑器的单位判断或 BUG 无法满足需求时，可以使用任务 SDK 源代码制作任务或战役。工具包中的 MISSIONS_SDK_AC.rar 提供模板源代码。编辑任务 SDK 并不需要完全掌握 C++，其中的语法相对简单，更接近脚本；有 C++ 基础当然更好。由于游戏开发于 2002—2003 年，源代码只能在 Visual C++ 6.0 下编译，推荐使用完整的绿色版。</p>
+<img class="guide-figure" loading="lazy" src="guide/editor/scen_image3.png" alt="任务属性窗口" /><p class="guide-figure-caption">任务属性：名称、描述与任务图片</p>
+<p>　　无论使用哪种方式，一份完整的任务都应注意以下要点：</p>
+<table class="guide-table">
+  <thead><tr><th>项目</th><th>要点</th></tr></thead>
+  <tbody>
+    <tr><td>任务介绍</td><td>在 Scenario → Properties 中设置任务名称、描述文字与图片，这些信息会显示在单人任务界面。</td></tr>
+    <tr><td>玩家名字</td><td>可以用默认颜色名称，也可以改成剧情中的阵营或国家名称。</td></tr>
+    <tr><td>任务完成</td><td>用 Victory / Defeat 触发明确定义胜利与失败条件。</td></tr>
+    <tr><td>目标与信息</td><td>用 Objectives 或 Messages 告诉玩家该做什么，消息还能增加互动。</td></tr>
+    <tr><td>难度等级</td><td>通过初始资源、敌人数量等参数为新手与老手提供不同体验。</td></tr>
+    <tr><td>玩家关系</td><td>友好或敌对关系能显著改变任务的可玩性。</td></tr>
+    <tr><td>单位与升级</td><td>确认各阵营允许发展和升级的单位类型，避免任务卡关。</td></tr>
+  </tbody>
+</table>
+
+            </div>
+          <div class="guide-nav">
+            <a href="guide1-5.html">&#9664; 上一节　1.5 选项</a>
+            <a href="index.html">返回目录</a>
+            <a href="guide2-1.html">下一节　2.1 游戏界面一览 &#9654;</a>
+          </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="site-footer"></div><script src="../footer.js"></script>
+  <script>
+    (function () {
+      const bgSlides = Array.from(document.querySelectorAll('#bgSlideshow .bg-slide'));
+      let currentBg = 0;
+      if (bgSlides.length > 1) {
+        setInterval(() => {
+          bgSlides[currentBg].classList.remove('active');
+          currentBg = (currentBg + 1) % bgSlides.length;
+          void bgSlides[currentBg].offsetWidth;
+          bgSlides[currentBg].classList.add('active');
+        }, 7000);
+      }
+
+      const topHeader = document.getElementById('topBrandHeader');
+      const actionBar = document.getElementById('actionBarContainer');
+      const spacer = document.getElementById('actionBarSpacer');
+      function updateStickyHeader() {
+        const triggerOffset = topHeader ? topHeader.offsetHeight : 100;
+        if (window.scrollY >= triggerOffset) {
+          if (!document.body.classList.contains('is-scrolled')) {
+            if (spacer && actionBar) spacer.style.height = actionBar.offsetHeight + 'px';
+            document.body.classList.add('is-scrolled');
+          }
+        } else if (document.body.classList.contains('is-scrolled')) {
+          document.body.classList.remove('is-scrolled');
+          if (spacer) spacer.style.height = '0px';
+        }
+      }
+      window.addEventListener('scroll', updateStickyHeader, { passive: true });
+      window.addEventListener('resize', () => {
+        if (document.body.classList.contains('is-scrolled') && spacer && actionBar) {
+          spacer.style.height = actionBar.offsetHeight + 'px';
+        }
+      });
+      updateStickyHeader();
+
+      const navItems = Array.from(document.querySelectorAll('#actionNavList .nav-item'));
+      navItems.forEach((item) => {
+        const trigger = item.querySelector('.nav-trigger');
+        if (!trigger) return;
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = item.classList.contains('open');
+          navItems.forEach((n) => n.classList.remove('open'));
+          if (!isOpen) item.classList.add('open');
+        });
+      });
+      document.addEventListener('click', () => navItems.forEach((n) => n.classList.remove('open')));
+
+      const tocSidebar = document.getElementById('guideTocSidebar');
+      const tocToggle = document.getElementById('guideTocToggle');
+      const tocCaret = document.getElementById('guideTocCaret');
+      if (tocToggle && tocSidebar) {
+        tocToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const expanded = tocSidebar.classList.toggle('is-expanded');
+          tocToggle.setAttribute('aria-expanded', String(expanded));
+          if (tocCaret) tocCaret.textContent = expanded ? '\u25B2' : '\u25BC';
+        });
+      }
+
+      const subLinks = Array.from(document.querySelectorAll('.guide-toc-sublink[href*="#"]'));
+      const targets = subLinks.map((a) => {
+        const id = a.getAttribute('href').split('#')[1];
+        return { link: a, el: document.getElementById(id) || document.querySelector('a[name="' + id + '"]') };
+      }).filter((x) => x.el);
+
+      function highlightAnchor() {
+        const offset = window.innerWidth <= 1080 ? 120 : 100;
+        let active = null;
+        targets.forEach((item) => {
+          if (item.el.getBoundingClientRect().top <= offset) active = item.link;
+        });
+        subLinks.forEach((a) => a.classList.toggle('active', a === active));
+      }
+      if (targets.length) {
+        window.addEventListener('scroll', highlightAnchor, { passive: true });
+        highlightAnchor();
+      }
+    })();
+  </script></body>
+</html>

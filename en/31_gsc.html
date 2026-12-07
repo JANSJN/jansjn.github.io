@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game History | American Conquest Greater China Gaming Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="../image/favicon.ico" type="image/x-icon" />
+  <link rel="Bookmark" href="../image/favicon.ico" />
+  <link href="../style.css" rel="stylesheet"/>
+  <style>
+
+
+    /* ---------- Modern inner-page layout ---------- */
+    .textured-frame .frame-inner-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 26px;
+    }
+
+    .page-toc-sidebar {
+      flex: 0 0 232px;
+      width: 232px;
+      position: sticky;
+      top: 62px;
+      z-index: 15;
+      background: linear-gradient(180deg, rgba(42,23,12,0.95), rgba(16,9,5,0.97));
+      border: 1px solid rgba(197,155,67,0.42);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,224,150,0.16);
+      padding: 14px 12px 16px;
+      max-height: calc(100vh - 84px);
+      display: flex;
+      flex-direction: column;
+    }
+    .page-toc-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 10px; margin-bottom: 10px;
+      border-bottom: 1px solid rgba(197,155,67,0.34);
+    }
+    .page-toc-title {
+      font: 700 0.95rem 'Noto Serif SC', serif;
+      letter-spacing: 0.08em; color: #f4d68c;
+    }
+    .page-toc-toggle {
+      display: none; align-items: center; gap: 5px;
+      background: linear-gradient(180deg, #54321a, #2b160b);
+      border: 1px solid #c59b43; color: #f4d68c;
+      font: 600 0.74rem 'Noto Serif SC', serif;
+      padding: 4px 9px; cursor: pointer;
+    }
+    .page-toc-list {
+      list-style: none; margin: 0; padding: 0 2px 0 0;
+      display: flex; flex-direction: column; gap: 3px;
+      overflow-y: auto;
+    }
+    .page-toc-list::-webkit-scrollbar { width: 5px; }
+    .page-toc-list::-webkit-scrollbar-thumb { background: rgba(197,155,67,0.45); }
+    .page-toc-link {
+      display: block; padding: 7px 10px;
+      color: #e4d4b3; text-decoration: none !important;
+      font: 600 0.87rem/1.35 'Noto Serif SC', serif;
+      border-left: 2px solid transparent; border-radius: 0 3px 3px 0;
+      transition: background .18s ease, color .18s ease, border-color .18s ease, padding-left .18s ease;
+    }
+    .page-toc-link:hover { background: rgba(197,155,67,0.12); color: #f4d68c; padding-left: 13px; }
+    .page-toc-link.active { background: linear-gradient(90deg, rgba(197,155,67,0.24), rgba(197,155,67,0.04)); border-left-color: #f4d68c; color: #fff2cf; }
+
+    .page-main { flex: 1 1 0; min-width: 0; }
+    .page-head { position: relative; padding: 4px 0 16px; margin-bottom: 24px; border-bottom: 1px solid rgba(197,155,67,0.3); }
+    .page-head::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 78px; height: 2px; background: linear-gradient(90deg, var(--gold-bright), transparent); }
+    .page-eyebrow { display: inline-block; font: 700 0.7rem 'Cinzel', 'Noto Serif SC', serif; letter-spacing: 0.18em; color: var(--gold-mid); margin-bottom: 8px; }
+    .page-title { font: 700 clamp(1.6rem, 3vw, 2.15rem)/1.25 'Noto Serif SC', serif; color: var(--gold-bright); letter-spacing: 0.05em; }
+    .page-lead { color: var(--parchment-muted); font-size: 0.94rem; margin-top: 10px; line-height: 1.8; }
+
+    .content-section { scroll-margin-top: 82px; margin-bottom: 34px; }
+    .section-heading {
+      font: 700 1.16rem 'Noto Serif SC', serif;
+      color: #f4d68c !important;
+      margin: 0 0 14px;
+      padding: 7px 0 9px 15px;
+      border-left: 3px solid var(--gold-mid);
+      border-bottom: 1px dotted rgba(197,155,67,0.32);
+    }
+    .game-lead { font-family: 'Noto Serif SC', serif; font-size: 0.96rem; line-height: 1.95; color: var(--parchment-text) !important; margin: 0 0 14px; }
+    .game-lead b { color: #f4d68c !important; }
+    .info-note {
+      margin: 18px 0; padding: 13px 16px 13px 42px; position: relative;
+      border: 1px solid rgba(197,155,67,0.35); border-left: 3px solid var(--gold-mid);
+      border-radius: 0 4px 4px 0;
+      background: linear-gradient(90deg, rgba(197,155,67,0.12), rgba(197,155,67,0.02));
+      color: var(--parchment-text) !important; font-size: 0.9rem; line-height: 1.85;
+    }
+    .info-note::before {
+      content: 'i'; position: absolute; left: 14px; top: 13px;
+      width: 19px; height: 19px; border: 1px solid var(--gold-mid); border-radius: 50%;
+      color: #f4d68c; font: italic 700 0.75rem/17px 'Cinzel', serif; text-align: center;
+    }
+
+    .timeline { position: relative; margin: 18px 0 8px; padding-left: 26px; }
+    .timeline::before { content: ''; position: absolute; left: 7px; top: 4px; bottom: 4px; width: 1px; background: linear-gradient(180deg, var(--gold-mid), rgba(197,155,67,0.12)); }
+    .timeline-item { position: relative; margin-bottom: 18px; padding: 14px 16px 14px 18px; border: 1px solid rgba(197,155,67,0.3); border-radius: 4px; background: linear-gradient(180deg, rgba(45,25,14,0.58), rgba(18,10,5,0.72)); }
+    .timeline-item::before { content: ''; position: absolute; left: -24px; top: 20px; width: 11px; height: 11px; border-radius: 50%; background: #f4d68c; box-shadow: 0 0 0 4px rgba(197,155,67,0.16); }
+    .timeline-year { display: inline-block; margin-right: 10px; padding: 2px 9px; border: 1px solid rgba(197,155,67,0.5); border-radius: 3px; color: #f4d68c; font: 700 0.78rem 'Cinzel', 'Noto Serif SC', serif; }
+    .timeline-title { display: inline; font: 700 1rem 'Noto Serif SC', serif; color: #fff2cf; }
+    .timeline-item p { margin: 9px 0 0; font-size: 0.92rem; line-height: 1.85; color: var(--parchment-text) !important; }
+
+    .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin: 16px 0 4px; }
+    .info-card { padding: 15px 17px; border: 1px solid rgba(197,155,67,0.3); border-radius: 4px; background: linear-gradient(180deg, rgba(45,25,14,0.58), rgba(18,10,5,0.72)); }
+    .info-card h3 { margin: 0 0 8px; font: 700 1rem 'Noto Serif SC', serif; color: #f4d68c !important; }
+    .info-card p { margin: 0; font-size: 0.9rem; line-height: 1.85; color: var(--parchment-text) !important; }
+
+    .company-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+    .company-card {
+      border: 1px solid rgba(197,155,67,0.34); border-radius: 5px; overflow: hidden;
+      background: linear-gradient(180deg, rgba(45,25,14,0.72), rgba(18,10,5,0.84));
+      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+    .company-card:hover { border-color: #f4d68c; box-shadow: 0 10px 26px rgba(0,0,0,0.45); transform: translateY(-1px); }
+    .company-trigger {
+      width: 100%; height: 100%; padding: 15px 15px 17px;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 9px;
+      background: none; border: 0; color: inherit; cursor: pointer;
+      font-family: inherit;
+    }
+    .company-trigger:focus-visible { outline: 2px solid #f4d68c; outline-offset: -2px; }
+    .company-more {
+      margin-top: 4px; font: 600 0.72rem 'Noto Serif SC', serif;
+      letter-spacing: 0.08em; color: var(--gold-mid);
+    }
+    .company-trigger:hover .company-more { color: #fff2cf; }
+    .company-logo {
+      width: 100%; height: 94px; display: flex; align-items: center; justify-content: center;
+      padding: 10px; background: #efe7d8; border: 1px solid rgba(197,155,67,0.45); border-radius: 3px;
+    }
+    .company-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .company-name { font: 700 1rem 'Noto Serif SC', serif; color: #f4d68c !important; }
+    .company-role {
+      display: inline-block; padding: 2px 10px; border: 1px solid rgba(197,155,67,0.45);
+      border-radius: 999px; font-size: 0.72rem; color: var(--parchment-muted);
+    }
+    .company-brief { margin: 0; font-size: 0.84rem; line-height: 1.7; color: var(--parchment-text) !important; }
+
+    .company-modal-box { width: min(900px, 95vw); max-height: 90vh; }
+    .company-modal-head {
+      display: flex; align-items: center; gap: 18px; margin-bottom: 18px;
+      padding-bottom: 14px; border-bottom: 1px solid rgba(197,155,67,0.28);
+    }
+    .company-modal-head .company-logo { flex: 0 0 190px; height: 86px; }
+    .company-modal-meta strong { display: block; font: 700 1rem 'Noto Serif SC', serif; color: #f4d68c; }
+    .company-modal-meta span { display: block; margin-top: 5px; font-size: 0.82rem; color: var(--parchment-muted); line-height: 1.7; }
+    .company-modal-body h4 {
+      margin: 18px 0 6px; font: 700 0.98rem 'Noto Serif SC', serif;
+      color: #f4d68c !important; letter-spacing: 0.04em;
+    }
+    .company-modal-body h4:first-of-type { margin-top: 0; }
+    .company-modal-body p {
+      margin: 0 0 9px; font-size: 0.94rem; line-height: 1.9;
+      color: var(--parchment-text) !important; text-align: justify;
+    }
+    .company-modal-note {
+      margin-top: 20px !important; padding: 10px 13px; border-left: 2px solid var(--gold-mid);
+      background: rgba(197,155,67,0.09); font-size: 0.8rem !important; line-height: 1.7 !important;
+    }
+
+    .link-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 16px; }
+    .link-card {
+      display: block; padding: 12px 15px;
+      border: 1px solid rgba(197,155,67,0.32); border-radius: 4px;
+      background: linear-gradient(180deg, rgba(45,25,14,0.6), rgba(18,10,5,0.74));
+      text-decoration: none !important;
+      transition: border-color .18s ease, background .18s ease, transform .18s ease;
+    }
+    .link-card:hover { border-color: #f4d68c; background: rgba(197,155,67,0.14); transform: translateY(-1px); }
+    .link-card strong { display: block; color: #f4d68c; font: 700 0.94rem 'Noto Serif SC', serif; margin-bottom: 4px; }
+    .link-card span { display: block; color: var(--parchment-muted); font-size: 0.78rem; line-height: 1.5; word-break: break-all; }
+    .link-group-title { margin: 22px 0 8px; font: 700 0.98rem 'Noto Serif SC', serif; color: #f4d68c; }
+
+    .section-nav { margin-top: 34px; padding-top: 18px; border-top: 1px solid rgba(197,155,67,0.28); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .section-nav a {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px; color: var(--gold-bright) !important;
+      border: 1px solid rgba(197,155,67,0.45); border-radius: 3px;
+      background: linear-gradient(180deg, rgba(84,50,26,0.55), rgba(43,22,11,0.7));
+      text-decoration: none !important; font: 600 0.9rem 'Noto Serif SC', serif;
+      transition: background .18s ease, color .18s ease, transform .18s ease;
+    }
+    .section-nav a:hover { color: #fff2cf !important; background: rgba(197,155,67,0.24); transform: translateY(-1px); }
+
+    @media (max-width: 1080px) {
+      .textured-frame .frame-inner-body { flex-direction: column; gap: 16px; }
+      .page-toc-sidebar { flex: none; width: 100%; max-height: none; position: sticky; top: 44px; padding: 8px 12px; }
+      .page-toc-toggle { display: inline-flex; }
+      .page-toc-list { display: none; max-height: 240px; margin-top: 8px; }
+      .page-toc-sidebar.is-expanded .page-toc-list { display: flex; }
+      .content-section { scroll-margin-top: 96px; }
+      .info-grid, .link-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .company-grid { grid-template-columns: 1fr; }
+      .company-logo { height: 120px; }
+    }
+
+    </style>
+</head>
+<body>
+  <div class="bg-slideshow" id="bgSlideshow" aria-hidden="true">
+    <div class="bg-slide active" style="background-image: url('../image/bg/ac.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('../image/bg/acr.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('../image/bg/acfb.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('../image/bg/acdn.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('../image/bg/ew1.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('../image/bg/ew2.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('../image/bg/ew3.jpg');"></div>
+  </div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <div class="portal-wrapper">
+    <header class="top-brand-header" id="topBrandHeader">
+      <a href="../index.html" class="logo-link" title="Back to Main Screen">
+        <img class="top-logo-img" src="../image/bg/ac_logo.png" alt="American Conquest" />
+      </a>
+    </header>
+    <div class="action-bar-spacer" id="actionBarSpacer"></div>
+
+    <nav class="action-bar-container" id="actionBarContainer" aria-label="Main Portal Navigation">
+      <div class="action-bar">
+        <ul class="nav-list" id="actionNavList">
+          <li class="nav-item"><a href="main.html" data-dossier="overview" class="nav-trigger"><span>Main Page</span></a></li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>American Conquest</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="11_acr.html"><span>American Conquest Remaster</span></a></li>
+              <li><a class="dropdown-link" href="12_gold.html"><span>American Conquest : Gold Edition</span></a></li>
+              <li><a class="dropdown-link" href="13_acold.html"><span>Original American Conquest Series</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>European Warfare</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="21_ew1.html"><span>European Warfare : Napoleonica</span></a></li>
+              <li><a class="dropdown-link" href="22_ew2.html"><span>European Warfare 2: Age of Reason</span></a></li>
+              <li><a class="dropdown-link" href="23_ew3.html"><span>European Warfare 3: Blood and Iron</span></a></li>
+              <li><a class="dropdown-link" href="24_ewguide.html"><span>Tactics and Strategy Guide</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>About</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="31_gsc.html"><span>Game History</span><span class="tag">&#10004;</span></a></li>
+              <li><a class="dropdown-link" href="32_web.html"><span>About This Site</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="content-stage">
+      <div class="textured-frame">
+        <div class="frame-edges" aria-hidden="true">
+          <span class="edge-top"></span><span class="edge-bottom"></span>
+          <span class="edge-left"></span><span class="edge-right"></span>
+          <span class="corner-tl"></span><span class="corner-tr"></span>
+          <span class="corner-bl"></span><span class="corner-br"></span>
+        </div>
+        <div class="frame-inner-body">
+<aside class="page-toc-sidebar" id="pageTocSidebar" aria-label="Contents">
+  <div class="page-toc-header">
+    <span class="page-toc-title">Contents</span>
+    <button class="page-toc-toggle" id="pageTocToggle" type="button" aria-expanded="false" aria-controls="pageTocList">Sections <span id="pageTocCaret">&#9662;</span></button>
+  </div>
+  <ul class="page-toc-list" id="pageTocList">
+    <li><a class="page-toc-link" href="#overview">Series Overview</a></li>
+    <li><a class="page-toc-link" href="#original">The Original Game and Expansions</a></li>
+    <li><a class="page-toc-link" href="#studio">Developers &amp; Publishers</a></li>
+    <li><a class="page-toc-link" href="#ewseries">Community Mod Development</a></li>
+  </ul>
+</aside>
+          <div class="page-main">
+
+<section class="content-section" id="overview">
+  <h2 class="section-heading">Series Overview</h2>
+  <p class="game-lead">American Conquest is a historical real-time strategy series developed by Ukraine's GSC Game World and published by Germany's CDV Software Entertainment for Windows. Powered by the DoomCraft (DMCR) engine, it is set on the American continent between 1492 and 1813, where Western European colonial powers, ancient American civilizations and Native North American tribes compete for land, gold and dominance.</p>
+  <p class="game-lead">The first game was released on 18 November 2002. English was the official language, followed by German, French, Russian, Italian, Polish, Japanese and other editions from regional distributors. The Simplified Chinese version for mainland China was released on 24 December 2003 by Oriental Entertainment Technology, a subsidiary of Jiaoda Mingtai (Beijing) Software.</p>
+</section>
+
+<section class="content-section" id="original">
+  <h2 class="section-heading">The Original Game and Expansions</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <span class="timeline-year">2002</span><span class="timeline-title">American Conquest (v1.46)</span>
+      <p>The first game in the series, running on DMCR v1.46 and released on 18 November 2002. It features 12 nations and civilizations, including Western European colonial powers such as Spain and Britain, ancient American civilizations such as the Maya and Incas, and Native American tribes.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="timeline-year">2003</span><span class="timeline-title">American Conquest: Fight Back (v1.50)</span>
+      <p>The first expansion, released in June 2003 on DMCR v1.50. It added five nations and civilizations including Russia, the Netherlands and the Haida, plus more than 50 new units, strengthening campaigns and skirmish battles.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="timeline-year">2006</span><span class="timeline-title">American Conquest: Divided Nation (v1.86)</span>
+      <p>The second expansion, led by CDV and co-developed with Germany's Revolution of Strategy, was officially released in early 2006. Running on DMCR v1.86, it moved the setting to North America in 1812–1863, with four major nations — The Union, The Confederacy, the Republic of Texas and Mexico — and more than 120 new units. The Traditional Chinese edition, released by a Taiwanese distributor, was titled American Conquest: Divided Land.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="timeline-year">2007</span><span class="timeline-title">Series Collection</span>
+      <p>CDV packaged the original game and both expansions into a collection, but the contents remained three separate games with no engine or system integration.</p>
+    </div>
+  </div>
+</section>
+
+<section class="content-section" id="studio">
+  <h2 class="section-heading">Developers &amp; Publishers</h2>
+  <p class="game-lead">The American Conquest series was developed by GSC Game World and published by CDV Software Entertainment; the Divided Nation expansion was co-developed by CDV and the German studio Revolution of Strategy. Click a company card to open its full profile in a dialog.</p>
+  <div class="company-grid">
+    <article class="company-card">
+      <button class="company-trigger" type="button" data-modal-target="company-modal-gsc">
+        <span class="company-logo"><img src="../image/31_gsc/gsc.png" alt="GSC Game World logo" /></span>
+        <span class="company-name">GSC Game World</span>
+        <span class="company-role">Developer · Kyiv, Ukraine</span>
+        <span class="company-brief">Founded in 1995; creator of the Cossacks and S.T.A.L.K.E.R. series and the DoomCraft (DMCR) engine.</span>
+        <span class="company-more">View full profile &#10132;</span>
+      </button>
+    </article>
+
+    <article class="company-card">
+      <button class="company-trigger" type="button" data-modal-target="company-modal-cdv">
+        <span class="company-logo"><img src="../image/31_gsc/cdv.png" alt="CDV Software Entertainment logo" /></span>
+        <span class="company-name">CDV Software Entertainment</span>
+        <span class="company-role">Publisher · Karlsruhe, Germany</span>
+        <span class="company-brief">Founded in 1989 and listed in 2000; handled global publishing, localization and sales for the series.</span>
+        <span class="company-more">View full profile &#10132;</span>
+      </button>
+    </article>
+
+    <article class="company-card">
+      <button class="company-trigger" type="button" data-modal-target="company-modal-ros">
+        <span class="company-logo"><img src="../image/31_gsc/revolution_of_strategy.jpg" alt="Revolution of Strategy logo" /></span>
+        <span class="company-name">Revolution of Strategy</span>
+        <span class="company-role">Co-developer · Germany</span>
+        <span class="company-brief">A former Sudden Strike mod team that co-developed American Conquest: Divided Nation with CDV.</span>
+        <span class="company-more">View full profile &#10132;</span>
+      </button>
+    </article>
+  </div>
+</section>
+
+<section class="content-section" id="ewseries">
+  <h2 class="section-heading">Community Mod Development</h2>
+  <p class="game-lead">On 9 December 2011, amid mounting difficulties, GSC Game World disbanded and stopped maintaining the American Conquest series. Players around the world, however, did not give up on it.</p>
+  <div class="timeline">
+    <div class="timeline-item">
+      <span class="timeline-year">2003–2009</span><span class="timeline-title">European Warfare: Napoleonica</span>
+      <p>The earliest version was developed from 2003 by the HAWKS team led by Gexozoid; a first complete version appeared in 2007 and the project was finalized in April 2009. Set during the Napoleonic Wars, the mod added more than 250 units, over 60 buildings and 14 playable nations, reworked artillery, naval warfare, morale and stamina, and included many historical battle maps.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="timeline-year">2020</span><span class="timeline-title">American Conquest: Gold Edition</span>
+      <p>American Conquest: Gold Edition is an integrated build led by shiunghanching of the American Conquest Greater China Gaming Platform. Running on DMCR v1.86, it combines the original game, Fight Back and the East Asian Rise mod. It adds four nations and civilizations — Ming, Japan, Korea and the Natchez — more than 60 new units and over 40 East Asian and Native North American buildings, along with distinctive units such as the Shenji arrow and several fictional campaigns.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="timeline-year">2024–2026</span><span class="timeline-title">European Warfare: Napoleonica Re-release and Ongoing Updates</span>
+      <p>In 2024, players Gexozoid and Michael redeveloped European Warfare: Napoleonica, restoring single-player content and adapting it to modern systems with SDL2, OpenGL / Direct3D 11 rendering, a new multiplayer server, conquest and skirmish modes, and 64-bit engine improvements.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="timeline-year">2026</span><span class="timeline-title">American Conquest Remaster</span>
+      <p>American Conquest Remaster improves performance through engine fixes by Gexozoid, adopts modern rendering, supports UI scaling and refines controls and pathfinding. It restores online multiplayer with relay support, allows huge custom maps, stabilizes the editor and fixes many long-standing bugs, while adding SDL2, OpenGL / Direct3D 11 rendering, conquest and skirmish modes, and 64-bit engine improvements.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="timeline-year">2025–2026</span><span class="timeline-title">European Warfare 2: Age of Reason</span>
+      <p>A sequel to EW1 — and in a sense a prequel — developed by players Gexozoid and Michael, European Warfare 2: Age of Reason opened Early Access on 19 October 2025. The pre-release build contains more than 200 units, 50 buildings, 14 playable nations and seven ship types, plus two-stage fog of war, an objective system, map rules and improved formation pathfinding.</p>
+    </div>
+    <div class="timeline-item">
+      <span class="timeline-year">2026</span><span class="timeline-title">European Warfare 3: Blood and Iron</span>
+      <p>The third entry in the European Warfare series, developed by players Gexozoid and Michael. The initial test build is planned with eight nations and introduces railways, military trains and steam warships, aiming to expand the scale and presentation of 18th–19th century battlefields.</p>
+    </div>
+  </div>
+</section>
+
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Company profile dialogs -->
+  <div class="dossier-modal" id="company-modal-gsc" role="dialog" aria-modal="true" aria-labelledby="company-title-gsc">
+    <div class="dossier-box company-modal-box">
+      <span class="dossier-corner tl"></span><span class="dossier-corner tr"></span>
+      <span class="dossier-corner bl"></span><span class="dossier-corner br"></span>
+      <h3 class="dossier-title" id="company-title-gsc">GSC Game World</h3>
+      <div class="dossier-body company-modal-body">
+        <div class="company-modal-head">
+          <span class="company-logo"><img src="../image/31_gsc/gsc.png" alt="GSC Game World logo" /></span>
+          <span class="company-modal-meta"><strong>Developer · Kyiv, Ukraine</strong><span>Founded 1995 · Creator of the DMCR engine · Cossacks, American Conquest and S.T.A.L.K.E.R.</span></span>
+        </div>
+        <h4>Company Profile</h4>
+        <p>GSC Game World was founded in 1995 in Kyiv, Ukraine, by Sergey Grigorovich Constantinovich (Ukrainian: Сергій Костянтинович Григорович). Sergey had already chosen the company name and logo while still studying in 1990; the initials GSC come from his name. GSC is Ukraine's best-known game development studio and a recognized European developer, with a publishing arm named GSC World Publishing.</p>
+        <h4>Early Years</h4>
+        <p>Sergey assembled a 15-person studio in a two-room apartment. Early employees included his brother Evgeniy Grygorovych; Sergey himself was only 17 at the time. The company later expanded to a peak of around 200 staff.</p>
+        <p>Initially GSC localized other games. In 1997 it began developing the adventure game Quest but abandoned the project quickly due to inexperience. After the 1998 Russian financial crisis shrank the Eastern European market, the company turned to real-time strategy. That same year it completed a non-commercial project, WarCraft 2000: Nuclear Epidemic — a clone of Warcraft II that surpassed the original in some respects. GSC hoped to use it to partner with Blizzard on Warcraft III, but Blizzard showed no interest. The game failed commercially, yet the DoomCraft (DMCR) engine developed for it became crucial: Cossacks, American Conquest, Alexander, Cossacks II and Heroes of Annihilated Empires all used it, and GSC even licensed the engine to other companies.</p>
+        <h4>The Glory Years</h4>
+        <p>Work on the Cossacks series began in 1999. Cossacks: European Wars, released on 24 April 2001, was a major success, developed mainly by Ukrainian staff. Sergey wanted patriotic themes — just as samurai evoke Japan, the word Cossack immediately evokes Ukraine. A first-person shooter, Venom: Codename Outbreak, followed that year. In 2002 came the expansion Cossacks: The Art of War and, later that year, Cossacks: Back to War and American Conquest. The Cossacks series sold more than five million copies worldwide, and work began on S.T.A.L.K.E.R. Between 2002 and 2003 the company also released American Conquest: Fight Back, the arcade racer Hover Ace and the shooter FireStarter. American Conquest earned extensive critical praise, while the other two were soon forgotten.</p>
+        <p>For policy reasons GSC's earlier games were published by other companies; for example, CDV handled Cossacks and American Conquest. In 2004 GSC founded GSC World Publishing and worked with Ubisoft on Alexander, a real-time strategy title using an upgraded 3D version of DMCR, officially licensed from the 2004 film starring Colin Farrell and directed by Oliver Stone. Cossacks II: Napoleonic Wars followed in 2005, then the Cossacks II expansion Battle for Europe and the fantasy RTS Heroes of Annihilated Empires in 2006. Critics generally praised Cossacks II, but players remained divided and sales trailed the original Cossacks. Heroes can be seen as GSC's realization of its early Warcraft III plan, boldly adding RPG elements and a fantasy setting, yet it too fell short due to its own flaws and a crowded market.</p>
+        <h4>Later Work on American Conquest</h4>
+        <p>In 2006, under CDV's leadership, GSC co-developed American Conquest: Divided Nation with Revolution of Strategy. A short development schedule and several economic disputes led to weak market and critical reception. CDV published the game exclusively, so after CDV collapsed GSC had no right to release a digital version. In 2007 CDV packaged the three American Conquest releases together, though the collection still contained three separate games. Over the years GSC worked with publishers including THQ, Ubisoft, Koch Media, CDV and Russia's 1C.</p>
+        <h4>S.T.A.L.K.E.R. and the Peak</h4>
+        <p>On 20 March 2007, the post-apocalyptic shooter S.T.A.L.K.E.R.: Shadow of Chernobyl was released to widespread acclaim and strong sales, becoming GSC's most successful project. GSC World Publishing handled CIS distribution and THQ handled the rest of the world; a Java ME mobile version followed that year. The Clear Sky expansion arrived in 2008 and Call of Pripyat in 2009, when Sergey announced a sequel planned for 2012.</p>
+        <p>The project had begun as early as 2001, with an X-Ray3D engine built on Open Dynamics Engine. Originally titled Oblivion Lost, it followed researchers traveling the world via the internet. Inspired by the novel Roadside Picnic and the science-fiction film Stalker, the team changed the setting to a post-disaster Chernobyl and renamed it, even obtaining government permission to enter the exclusion zone for reference. Intended for autumn 2004, an early build leaked in 2003 and the game finally appeared in 2007 under its current name. It sold one million copies in two weeks, and the series topped ten million worldwide, earning Game of the Year and Best Shooter awards. By 2009 GSC was the largest game company in Eastern Europe; in February 2011 Ernst &amp; Young named Sergey Entrepreneur of the Year. In 2007 the company also published a series of S.T.A.L.K.E.R. novels in Russian and German across the CIS, selling over five million copies.</p>
+        <h4>Stagnation</h4>
+        <p>On 9 December 2011, amid serious difficulties, Sergey announced that GSC had disbanded, citing personal reasons while the true cause remained unclear; rumors mentioned financial trouble or even government involvement. The legal entity continued to exist but ceased operations. Development of S.T.A.L.K.E.R. 2 and Heroes of Annihilated Empires II stopped, salaries were paid until February 2012, and staff discontent over S.T.A.L.K.E.R. 2 was widely reported. Development materials later leaked online. In interviews Sergey said management was working to keep the company alive while dismissing employees who disagreed with it, and that the team was still solving difficulties with S.T.A.L.K.E.R. 2.</p>
+        <h4>Rebirth</h4>
+        <p>On 22 December 2014 GSC resumed work, managed by Sergey and his brother Evgeniy. On 18 May 2015 it announced Cossacks 3, at a time when few developers were making new real-time strategy games. Released on 21 September 2016, the game used a new 3D engine — a major highlight — and added historical battles, though much of its content remade the original Cossacks and retained old issues. Reviews were generally mixed, describing it as nostalgic but unoriginal. GSC promised close cooperation with the community and later released four DLC packs and one expansion, adding Scotland, Portugal, Denmark, the Netherlands and Switzerland as playable nations along with new campaigns. In May 2018 Sergey announced the restart of the S.T.A.L.K.E.R. 2 project.</p>
+      </div>
+      <div class="dossier-actions"><button class="btn-rts-bronze primary" type="button" data-modal-close>Close</button></div>
+    </div>
+  </div>
+
+  <div class="dossier-modal" id="company-modal-cdv" role="dialog" aria-modal="true" aria-labelledby="company-title-cdv">
+    <div class="dossier-box company-modal-box">
+      <span class="dossier-corner tl"></span><span class="dossier-corner tr"></span>
+      <span class="dossier-corner bl"></span><span class="dossier-corner br"></span>
+      <h3 class="dossier-title" id="company-title-cdv">CDV Software Entertainment</h3>
+      <div class="dossier-body company-modal-body">
+        <div class="company-modal-head">
+          <span class="company-logo"><img src="../image/31_gsc/cdv.png" alt="CDV Software Entertainment logo" /></span>
+          <span class="company-modal-meta"><strong>Publisher · Karlsruhe, Germany</strong><span>Founded 1989 · Listed 2000 · Bankrupt 2010</span></span>
+        </div>
+        <h4>Company Profile</h4>
+        <p>CDV Software Entertainment AG was a German video game publisher founded in 1989 in Karlsruhe by Wolfgang Gäbler and Christina Oppermann. It belonged to the CDV Software Entertainment Group.</p>
+        <h4>Listing and Publishing Model</h4>
+        <p>On 7 April 2000 CDV was listed on the Frankfurt Stock Exchange. In the early 2000s it was the largest publisher in the German games market. As a publisher it typically worked with third-party developers and studios such as GSC Game World and Revolution of Strategy: CDV acquired global publishing rights, guided development and handled marketing and sales, as well as project financing and management. Its activities included product design and packaging, online and media advertising, direct consumer promotion, website design and co-developing localized versions with game companies in other countries.</p>
+        <h4>Ups and Downs</h4>
+        <p>Over the years CDV published many popular titles, including the Sudden Strike series. After listing in 2000, it became Germany's largest PC game publisher in 2001 with a 4.6% market share. From 2002, poor management produced losses; in 2003 several games sold below expectations, causing a cash shortage and mass layoffs. Finances recovered in 2004, but weak sales of Cossacks II in 2005 tightened them again — just as American Conquest: Divided Nation entered development.</p>
+        <h4>Decline and Bankruptcy</h4>
+        <p>The founders steadily reduced their holdings, from 54.14% in 2003 to 9.11% in 2007. The share price hit rock bottom and that year's financial report showed losses of more than €8.2 million. Attempts to stabilize the price failed, only a small number of employees remained motivated, and the stock never recovered. On 12 April 2010 CDV Software Entertainment filed for bankruptcy.</p>
+        <h4>Relationship with American Conquest</h4>
+        <p>CDV published American Conquest, Fight Back and Divided Nation, and in 2007 released a collection of all three — still three independent games. It published Divided Nation exclusively, so after CDV went bankrupt GSC had no right to issue a digital version of that expansion.</p>
+      </div>
+      <div class="dossier-actions"><button class="btn-rts-bronze primary" type="button" data-modal-close>Close</button></div>
+    </div>
+  </div>
+
+  <div class="dossier-modal" id="company-modal-ros" role="dialog" aria-modal="true" aria-labelledby="company-title-ros">
+    <div class="dossier-box company-modal-box">
+      <span class="dossier-corner tl"></span><span class="dossier-corner tr"></span>
+      <span class="dossier-corner bl"></span><span class="dossier-corner br"></span>
+      <h3 class="dossier-title" id="company-title-ros">Revolution of Strategy</h3>
+      <div class="dossier-body company-modal-body">
+        <div class="company-modal-head">
+          <span class="company-logo"><img src="../image/31_gsc/revolution_of_strategy.jpg" alt="Revolution of Strategy logo" /></span>
+          <span class="company-modal-meta"><strong>Co-developer · Germany</strong><span>A former Sudden Strike mod team · Co-developer of Divided Nation</span></span>
+        </div>
+        <h4>From Mod Team to Company</h4>
+        <p>Revolution of Strategy began as a German Sudden Strike mod team led by Peter Hoffmann. Its earliest work was the Sudden Strike APRM mod (Allied Power Realism Mod). In 2003 CDV partnered with the team to develop expansions for the Sudden Strike series; the players became developers and the mod group turned into a company.</p>
+        <h4>Main Works</h4>
+        <p>The studio released Hidden Stroke: APRM in 2003 and Hidden Stroke II: APRM in 2005.</p>
+        <h4>Developing Divided Nation</h4>
+        <p>In the first half of 2005, Revolution of Strategy worked with CDV on American Conquest: Divided Nation, led by Peter Hoffmann and Shaun Fletcher. After more than half a year of intense development, the game was released in early 2006. CDV led and exclusively published the project; the tight schedule and numerous economic disputes contributed to its weak market and critical reception.</p>
+        <h4>Later Dispute</h4>
+        <p>At the time CDV was facing a development bottleneck and poor finances. Revolution of Strategy and CDV became embroiled in an economic dispute that escalated into legal action. After CDV went bankrupt, Revolution of Strategy never received its development fees.</p>
+      </div>
+      <div class="dossier-actions"><button class="btn-rts-bronze primary" type="button" data-modal-close>Close</button></div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div><script src="footer.js"></script>
+<script>
+    (function () {
+      const bgSlides = Array.from(document.querySelectorAll('#bgSlideshow .bg-slide'));
+      let currentBg = 0;
+      if (bgSlides.length > 1) {
+        setInterval(() => {
+          bgSlides[currentBg].classList.remove('active');
+          currentBg = (currentBg + 1) % bgSlides.length;
+          void bgSlides[currentBg].offsetWidth;
+          bgSlides[currentBg].classList.add('active');
+        }, 7000);
+      }
+
+      const topHeader = document.getElementById('topBrandHeader');
+      const actionBar = document.getElementById('actionBarContainer');
+      const spacer = document.getElementById('actionBarSpacer');
+      function updateStickyHeader() {
+        const triggerOffset = topHeader ? topHeader.offsetHeight : 100;
+        if (window.scrollY >= triggerOffset) {
+          if (!document.body.classList.contains('is-scrolled')) {
+            if (spacer && actionBar) spacer.style.height = actionBar.offsetHeight + 'px';
+            document.body.classList.add('is-scrolled');
+          }
+        } else if (document.body.classList.contains('is-scrolled')) {
+          document.body.classList.remove('is-scrolled');
+          if (spacer) spacer.style.height = '0px';
+        }
+      }
+      window.addEventListener('scroll', updateStickyHeader, { passive: true });
+      window.addEventListener('resize', () => {
+        if (document.body.classList.contains('is-scrolled') && spacer && actionBar) {
+          spacer.style.height = actionBar.offsetHeight + 'px';
+        }
+      });
+      updateStickyHeader();
+
+      const navItems = Array.from(document.querySelectorAll('#actionNavList .nav-item'));
+      navItems.forEach((item) => {
+        const trigger = item.querySelector('.nav-trigger');
+        if (!trigger) return;
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = item.classList.contains('open');
+          navItems.forEach((n) => n.classList.remove('open'));
+          if (!isOpen) item.classList.add('open');
+        });
+      });
+      document.addEventListener('click', () => navItems.forEach((n) => n.classList.remove('open')));
+
+      const tocSidebar = document.getElementById('pageTocSidebar');
+      const tocToggle = document.getElementById('pageTocToggle');
+      const tocCaret = document.getElementById('pageTocCaret');
+      if (tocToggle && tocSidebar) {
+        tocToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const expanded = tocSidebar.classList.toggle('is-expanded');
+          tocToggle.setAttribute('aria-expanded', String(expanded));
+          if (tocCaret) tocCaret.textContent = expanded ? '\u25B2' : '\u25BC';
+        });
+      }
+
+      function closeAllModals() {
+        document.querySelectorAll('.dossier-modal.open').forEach((modal) => modal.classList.remove('open'));
+      }
+      document.querySelectorAll('[data-modal-target]').forEach((trigger) => {
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const target = document.getElementById(trigger.getAttribute('data-modal-target'));
+          if (!target) return;
+          closeAllModals();
+          navItems.forEach((n) => n.classList.remove('open'));
+          target.classList.add('open');
+        });
+      });
+      document.querySelectorAll('[data-modal-close]').forEach((btn) => {
+        btn.addEventListener('click', closeAllModals);
+      });
+      document.querySelectorAll('.dossier-modal').forEach((modal) => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal || e.target.classList.contains('dossier-box')) closeAllModals();
+        });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAllModals();
+      });
+
+      const links = Array.from(document.querySelectorAll('.page-toc-link'));
+      const targets = links.map((a) => ({ link: a, el: document.getElementById(a.getAttribute('href').slice(1)) })).filter((x) => x.el);
+      function highlightSection() {
+        const offset = window.innerWidth <= 1080 ? 120 : 100;
+        let active = null;
+        targets.forEach((item) => {
+          if (item.el.getBoundingClientRect().top <= offset) active = item.link;
+        });
+        links.forEach((a) => a.classList.toggle('active', a === active));
+      }
+      if (targets.length) {
+        window.addEventListener('scroll', highlightSection, { passive: true });
+        highlightSection();
+      }
+    })();
+  </script></body>
+</html>

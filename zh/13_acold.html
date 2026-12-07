@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>原版 征服美洲 系列 | 征服美洲大中华区游戏平台 | American Conquest Greater China Gaming Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="shortcut icon" href="../image/favicon.ico" type="../image/x-icon" />
+  <link rel="Bookmark" href="../image/favicon.ico" />
+  <link href="../style.css" rel="stylesheet"/>
+
+  <style>
+    /* Tab strip uses the exact same 8-slice frame art as .textured-frame */
+    .game-tabs {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      width: 100%;
+      margin: 0;
+      padding: 0 18px;
+      position: relative;
+    }
+
+    .game-tab {
+      position: relative;
+	  margin-bottom: -5px;
+      z-index: 1;
+      flex: 1 1 0;
+      height: 62px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1px solid rgba(139, 104, 41, 0.55);
+      color: var(--parchment-muted);
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.95);
+      cursor: pointer;
+      background:
+        url('../image/ui/topleft.png') no-repeat left top / 18px 18px,
+        url('../image/ui/topright.png') no-repeat right top / 18px 18px,
+        url('../image/ui/bottomleft.png') no-repeat left bottom / 18px 18px,
+        url('../image/ui/bottomright.png') no-repeat right bottom / 18px 18px,
+        url('../image/ui/topcenter.png') repeat-x center top / auto 18px,
+        url('../image/ui/bottomcenter.png') repeat-x center bottom / auto 18px,
+        url('../image/ui/centerleft.png') repeat-y left center / 18px auto,
+        url('../image/ui/centereight.png') repeat-y right center / 18px auto,
+        linear-gradient(180deg, rgba(34, 19, 11, 0.94) 0%, rgba(18, 10, 6, 0.96) 100%);
+      transition: color 0.2s ease, filter 0.2s ease;
+    }
+
+    .game-tab:hover {
+      color: var(--gold-bright);
+      filter: brightness(1.15);
+    }
+
+    /* Frame sits above unselected tabs and below the active tab */
+    .textured-frame {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Active tab: same height as .game-tab, placed in front of .textured-frame */
+    .game-tab.active {
+      z-index: 25;
+      height: 62px;
+      margin-bottom: -4px;
+      color: #fff2cf;
+      border-bottom-color: transparent;
+      background:
+        url('../image/ui/topleft.png') no-repeat left top / 18px 18px,
+        url('../image/ui/topright.png') no-repeat right top / 18px 18px,
+        url('../image/ui/topcenter.png') repeat-x center top / auto 18px,
+        url('../image/ui/centerleft.png') repeat-y left center / 18px auto,
+        url('../image/ui/centereight.png') repeat-y right center / 18px auto,
+        linear-gradient( rgba(18, 10, 6, 0.98) 100%);
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.5), 0 12px 26px rgba(0, 0, 0, 0.7);
+    }
+
+    .game-panel { display: none; }
+    .game-panel.active { display: block; animation: panelFade 0.28s ease; }
+    @keyframes panelFade {
+      from { opacity: 0; transform: perspective(900px) rotateX(-2.5deg) translateY(-6px); }
+      to   { opacity: 1; transform: perspective(900px) rotateX(0) translateY(0); }
+    }
+
+    .logo-row { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(197, 155, 67, 0.25); }
+    .logo-wrap { display: flex; justify-content: center; align-items: center; min-height: 96px; }
+    .logo-wrap img { max-width: 100%; max-height: 120px; object-fit: contain; }
+
+    .game-panel .content-section { padding-top: 20px; margin-top: 20px; }
+    .game-panel .content-section:first-of-type { padding-top: 0; margin-top: 4px; }
+    .game-panel .section-heading { font-size: 1.2rem; margin-bottom: 10px; }
+    .game-panel .feature-card p { margin-bottom: 5px; line-height: 1.5; }
+    .game-panel .feature-card p:last-child { margin-bottom: 0; }
+
+    @media (max-width: 720px) {
+      .game-tabs { flex-direction: column; align-items: stretch; padding: 0 18px; }
+      .game-tab { flex: none; width: 100%; height: 62px; }
+      .game-tab.active {
+        height: 62px;
+        margin-bottom: 0;
+        border-bottom-color: rgba(139, 104, 41, 0.55);
+        background:
+          url('../image/ui/topleft.png') no-repeat left top / 18px 18px,
+          url('../image/ui/topright.png') no-repeat right top / 18px 18px,
+          url('../image/ui/bottomleft.png') no-repeat left bottom / 18px 18px,
+          url('../image/ui/bottomright.png') no-repeat right bottom / 18px 18px,
+          url('../image/ui/topcenter.png') repeat-x center top / auto 18px,
+          url('../image/ui/bottomcenter.png') repeat-x center bottom / auto 18px,
+          url('../image/ui/centerleft.png') repeat-y left center / 18px auto,
+          url('../image/ui/centereight.png') repeat-y right center / 18px auto,
+          linear-gradient(180deg, rgba(52, 30, 17, 0.97) 0%, rgba(18, 10, 6, 0.97) 100%);
+      }
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-slideshow" id="bgSlideshow" aria-hidden="true">
+    <div class="bg-slide active" style="background-image: url('../image/bg/ac.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('../image/bg/acfb.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('../image/bg/acdn.jpg');"></div>
+  </div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <div class="portal-wrapper">
+    <header class="top-brand-header" id="topBrandHeader">
+      <a href="../index.html" class="logo-link" title="返回主界面">
+        <img class="top-logo-img" alt=" 征服美洲 " src="../image/bg/ac_logo.png" />
+      </a>
+    </header>
+    <div class="action-bar-spacer" id="actionBarSpacer"></div>
+
+    <nav class="action-bar-container" id="actionBarContainer" aria-label="主站导航">
+      <div class="action-bar">
+        <ul class="nav-list" id="actionNavList">
+          <li class="nav-item"><a href="main.html" data-dossier="overview" class="nav-trigger"><span>主页</span></a></li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>征服美洲 系列</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="11_acr.html"><span>征服美洲 重制版</span></a></li>
+              <li><a class="dropdown-link" href="12_gold.html"><span>征服美洲：黄金版</span></a></li>
+              <li><a class="dropdown-link" href="13_acold.html"><span>原版 征服美洲 系列</span><span class="tag">&#10004;</span></a></li>
+              <li><a class="dropdown-link" href="guide/index.html"><span>游戏教程</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>欧洲战争 系列</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="21_ew1.html"><span>欧洲战争： 拿破仑</span></a></li>
+              <li><a class="dropdown-link" href="22_ew2.html"><span>欧洲战争 2： 理性时代</span></a></li>
+              <li><a class="dropdown-link" href="23_ew3.html"><span>欧洲战争 3： 血与铁</span></a></li>
+              <li><a class="dropdown-link" href="24_ewguide.html"><span>战术与策略指南</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>关于</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="31_gsc.html"><span>游戏开发历史</span></a></li>
+              <li><a class="dropdown-link" href="32_web.html"><span>关于本站</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="content-stage">
+      <div class="game-tabs" role="tablist" aria-label="选择征服美洲原版系列游戏">
+        <button class="game-tab active" type="button" role="tab" aria-selected="true" id="tab-ac" data-panel="ac"> 征服美洲 </button>
+        <button class="game-tab" type="button" role="tab" aria-selected="false" id="tab-fb" data-panel="fb"> 征服美洲：反击 </button>
+        <button class="game-tab" type="button" role="tab" aria-selected="false" id="tab-dn" data-panel="dn"> 征服美洲：分裂的国家 </button>
+      </div>
+
+      <div class="textured-frame">
+        <div class="frame-edges" aria-hidden="true">
+          <span class="edge-top"></span><span class="edge-bottom"></span>
+          <span class="edge-left"></span><span class="edge-right"></span>
+          <span class="corner-tl"></span><span class="corner-tr"></span>
+          <span class="corner-bl"></span><span class="corner-br"></span>
+        </div>
+
+        <div class="frame-inner-body">
+
+          <!-- 页签 1：征服美洲 -->
+          <section class="game-panel active" id="panel-ac" role="tabpanel">
+            <section class="content-section1 logo-row">
+              <div class="logo-wrap"><img src="../image/13_acold/ac_logo.png" alt=" 征服美洲 " /></div>
+            </section>
+
+            <section class="game-hero-banner">
+              <div>
+                <h2 class="section-heading">征服美洲</h2>
+                <p class="game-lead">
+                  <em> 征服美洲 </em>——玩家从欧洲扬帆远航，去发现新世界并征服其无尽的财富。游戏始于 1492 年哥伦布登陆加勒比海，由此开启长达三个世纪的战争，12 个不同的部族与国家为生存与征服而战。在横跨 42 个任务的 8 场历史战役中，你将扮演皮萨罗、华盛顿等伟大传奇人物，在 3D 地形上指挥多达 16000 名士兵展开史诗般的即时战斗。运用新技术、独特武器与改进的作战单位，并周旋于微妙复杂的外交世界。
+                </p>
+              </div>
+
+              <div class="game-cover-card" data-zoom-src="../image/13_acold/2_146.jpg" data-zoom-caption=" 征服美洲 —— 主视觉图">
+                <img src="../image/13_acold/2_146.jpg" alt=" 征服美洲 " />
+              </div>
+            </section>
+
+            <section class="content-section">
+              <h2 class="section-heading">国家与战役</h2>
+              <div class="feature-grid">
+                <article class="feature-card">
+                  <h3>国家</h3>
+                  <p>欧洲殖民势力：西班牙、英格兰、法国、美国</p>
+                  <p>美洲原住民：阿兹特克、印加、玛雅、苏族、特拉华、休伦、易洛魁、普韦布洛</p>
+                </article>
+                <article class="feature-card">
+                  <h3>战役</h3>
+                  <p>哥伦布航行 1492–1502（西班牙）</p>
+                  <p>皮萨罗远征 1532–1544（西班牙）</p>
+                  <p>七年战争 1756–1763（英国）</p>
+                  <p>七年战争 1756–1763（法国）</p>
+                  <p>特库姆塞起义（美洲原住民）</p>
+                  <p>特库姆塞起义（美国人）</p>
+                  <p>独立战争 1775–1783（英国）</p>
+                  <p>独立战争 1775–1783（美国人）</p>
+                </article>
+              </div>
+            </section>
+
+            <section class="content-section">
+              <h2 class="section-heading">下载</h2>
+              <div class="feature-grid">
+                <article class="feature-card">
+                  <h3>英文版</h3>
+                  <div class="cta-button-bar" style="margin-top: 10px;">
+                    <a href="https://store.steampowered.com/app/115210/American_Conquest/" target="_blank" rel="noopener noreferrer"><button class="btn-rts-bronze primary" type="button">在 Steam 购买</button></a>
+                    <a href="https://www.gog.com/en/game/american_conquest_fight_back" target="_blank" rel="noopener noreferrer"><button class="btn-rts-bronze primary" type="button">在 GOG.com 购买</button></a>
+                  </div>
+
+                  <h3 style="margin-top: 20px;">dplayx 补丁（适用于 Windows 8 / Windows 10）</h3>
+                  <div class="cta-button-bar" style="margin-top: 10px;">
+                    <a href="https://share.weiyun.com/b0EQ2PH2" target="_blank" rel="noopener noreferrer"><button class="btn-rts-bronze primary" type="button">腾讯微云</button></a>
+                    <a href="https://wwbxf.lanzouc.com/i5Fo04iwplde" target="_blank" rel="noopener noreferrer"><button class="btn-rts-bronze primary" type="button">蓝奏云</button></a>
+                  </div>
+                </article>
+
+                <article class="feature-card">
+                  <h3>中文版</h3>
+                  <div class="cta-button-bar" style="margin-top: 10px;">
+                    <a href="https://1drv.ms/u/c/742a5b102eabffde/IQDe_6suEFsqIIB0YJIBAAAAAbb2v3RPuNnH-5D-1Oc9EEk?e=VpXenO" target="_blank" rel="noopener noreferrer"><button class="btn-rts-bronze primary" type="button">OneDrive</button></a>
+                    <a href="https://share.weiyun.com/P0KswZN0" target="_blank" rel="noopener noreferrer"><button class="btn-rts-bronze primary" type="button">腾讯微云</button></a>
+                  </div>
+
+                  <h3 style="margin-top: 20px;">中文语言补丁</h3>
+                  <div class="cta-button-bar" style="margin-top: 10px;">
+                    <a href="https://share.weiyun.com/44zRwdmb" target="_blank" rel="noopener noreferrer"><button class="btn-rts-bronze primary" type="button">腾讯微云</button></a>
+                    <a href="https://wwbxf.lanzouc.com/iQEeo4iwplpg" target="_blank" rel="noopener noreferrer"><button class="btn-rts-bronze primary" type="button">蓝奏云</button></a>
+                  </div>
+                </article>
+              </div>
+            </section>
+          </section>
+
+          <!-- 页签 2：反击 -->
+          <section class="game-panel" id="panel-fb" role="tabpanel">
+            <section class="content-section1 logo-row">
+              <div class="logo-wrap"><img src="../image/13_acold/acfb_logo.png" alt=" 征服美洲：反击 " /></div>
+            </section>
+
+            <section class="game-hero-banner">
+              <div>
+                <h2 class="section-heading">征服美洲：反击</h2>
+                <p class="game-lead">
+                  <em> 征服美洲：反击 </em>——作为 征服美洲 的独立续作，本作将玩家直接带回 1517 至 1804 年美洲大陆的血腥战场。在原作 12 个势力的基础上新增 5 个国家与部族，带来 50 余种新单位、战术阵型、受补给与胜负影响的士气系统，以及全新的战术「战场模式」——支持单人及最多 7 人联机对战，在 3D 地形上投入多达 16000 名士兵。
+                </p>
+              </div>
+
+              <div class="game-cover-card" data-zoom-src="../image/13_acold/3_150.jpg" data-zoom-caption=" 征服美洲：反击 —— 主视觉图">
+                <img src="../image/13_acold/3_150.jpg" alt=" 征服美洲：反击 " />
+              </div>
+            </section>
+
+            <section class="content-section">
+              <h2 class="section-heading">国家与战役</h2>
+              <div class="feature-grid">
+                <article class="feature-card">
+                  <h3>国家</h3>
+                  <p>新增国家：德国、俄罗斯、海达、荷兰、葡萄牙</p>
+                  <p>回归势力：西班牙、英格兰、法国、美国、阿兹特克、印加、玛雅、苏族、特拉华、休伦、易洛魁、普韦布洛</p>
+                </article>
+                <article class="feature-card">
+                  <h3>战役</h3>
+                  <p>玛雅（玛雅与阿兹特克 对抗 西班牙）</p>
+                  <p>寻找黄金国（日耳曼）</p>
+                  <p>庞蒂亚克起义（美洲原住民与英国）</p>
+                  <p>征服阿拉斯加（俄罗斯）</p>
+                  <p>西北海岸防御战（海达）</p>
+                  <p>战场模式（10 个单人与多人战术任务）</p>
+                </article>
+              </div>
+            </section>
+
+            <section class="content-section">
+              <h2 class="section-heading">下载</h2>
+              <div class="feature-grid">
+                <article class="feature-card">
+                  <h3>英文版</h3>
+                  <div class="cta-button-bar" style="margin-top: 10px;">
+                    <a href="https://store.steampowered.com/app/115220/American_Conquest_Fight_Back/" target="_blank" rel="noopener noreferrer"><button class="btn-rts-bronze primary" type="button">在 Steam 购买</button></a>
+                    <a href="https://www.gog.com/en/game/american_conquest_fight_back" target="_blank" rel="noopener noreferrer"><button class="btn-rts-bronze primary" type="button">在 GOG.com 购买</button></a>
+                  </div>
+
+                  <h3 style="margin-top: 20px;">dplayx 补丁（适用于 Windows 8 / Windows 10）</h3>
+                  <div class="cta-button-bar" style="margin-top: 10px;">
+                    <a href="https://share.weiyun.com/b0EQ2PH2" target="_blank" rel="noopener noreferrer"><button class="btn-rts-bronze primary" type="button">腾讯微云</button></a>
+                    <a href="https://wwbxf.lanzouc.com/i5Fo04iwplde" target="_blank" rel="noopener noreferrer"><button class="btn-rts-bronze primary" type="button">蓝奏云</button></a>
+                  </div>
+                </article>
+
+                <article class="feature-card">
+                  <h3>中文版</h3>
+                  <div class="cta-button-bar" style="margin-top: 10px;">
+                    <a href="https://1drv.ms/u/c/742a5b102eabffde/IQDe_6suEFsqIIB0YZIBAAAAAfONPfjnrY_m47dt22IoxFc?e=7nXrrG" target="_blank" rel="noopener noreferrer"><button class="btn-rts-bronze primary" type="button">OneDrive</button></a>
+                    <a href="https://share.weiyun.com/Sya1VTwI" target="_blank" rel="noopener noreferrer"><button class="btn-rts-bronze primary" type="button">腾讯微云</button></a>
+                  </div>
+
+                  <h3 style="margin-top: 20px;">中文语言补丁</h3>
+                  <div class="cta-button-bar" style="margin-top: 10px;">
+                    <a href="https://share.weiyun.com/5AWmv5oF" target="_blank" rel="noopener noreferrer"><button class="btn-rts-bronze primary" type="button">腾讯微云</button></a>
+                    <a href="https://wwbxf.lanzouc.com/iBvva4iwplyf" target="_blank" rel="noopener noreferrer"><button class="btn-rts-bronze primary" type="button">蓝奏云</button></a>
+                  </div>
+                </article>
+              </div>
+            </section>
+          </section>
+
+          <!-- 页签 3：分裂的国家 -->
+          <section class="game-panel" id="panel-dn" role="tabpanel">
+            <section class="content-section1 logo-row">
+              <div class="logo-wrap"><img src="../image/13_acold/acdn_logo.png" alt=" 征服美洲：分裂的国家 " /></div>
+            </section>
+
+            <section class="game-hero-banner">
+              <div>
+                <h2 class="section-heading">征服美洲：分裂的国家</h2>
+                <p class="game-lead">
+                  <em> 征服美洲：分裂的国家 </em>——本作将系列带入动荡的 19 世纪，作为第二部独立资料片，聚焦于拟真的指挥、队形纪律，以及北美大陆上大规模的黑火药战争。新增约 100 种单位、20 种建筑类型与 50 余张地图，玩家可以指挥正规军、非正规袭扰部队或海上私掠者，亲历美国内战、德克萨斯独立战争与新奥尔良战役。
+                </p>
+              </div>
+
+              <div class="game-cover-card" data-zoom-src="../image/13_acold/4_186.jpg" data-zoom-caption=" 征服美洲：分裂的国家 —— 主视觉图">
+                <img src="../image/13_acold/4_186.jpg" alt=" 征服美洲：分裂的国家 " />
+              </div>
+            </section>
+
+            <section class="content-section">
+              <h2 class="section-heading">国家与战役</h2>
+              <div class="feature-grid">
+                <article class="feature-card">
+                  <h3>国家</h3>
+                  <p>联邦（美国）、邦联、德克萨斯共和国、墨西哥</p>
+                </article>
+                <article class="feature-card">
+                  <h3>战役</h3>
+                  <p>美国内战（联邦）</p>
+                  <p>美国内战（邦联）</p>
+                  <p>德克萨斯独立战争（德克萨斯共和国）</p>
+                  <p>德克萨斯独立战争（墨西哥）</p>
+                  <p>新奥尔良战役（美国与海盗）</p>
+                </article>
+              </div>
+            </section>
+
+            <section class="content-section">
+              <h2 class="section-heading">下载</h2>
+              <div class="feature-grid">
+                <article class="feature-card">
+                  <h3>英文版</h3>
+                  <div class="cta-button-bar" style="margin-top: 10px;">
+                    <a href="https://1drv.ms/u/c/742a5b102eabffde/IQDe_6suEFsqIIB0ZJIBAAAAASJHKjL8TLXxdBgbejYCC-A?e=Mbr4tz" target="_blank" rel="noopener noreferrer"><button class="btn-rts-bronze primary" type="button">OneDrive</button></a>
+                    <a href="https://share.weiyun.com/huIapZ4M" target="_blank" rel="noopener noreferrer"><button class="btn-rts-bronze primary" type="button">腾讯微云</button></a>
+                  </div>
+
+                  <h3 style="margin-top: 20px;">dplayx 补丁（适用于 Windows 8 / Windows 10）</h3>
+                  <div class="cta-button-bar" style="margin-top: 10px;">
+                    <a href="https://share.weiyun.com/b0EQ2PH2" target="_blank" rel="noopener noreferrer"><button class="btn-rts-bronze primary" type="button">腾讯微云</button></a>
+                    <a href="https://wwbxf.lanzouc.com/i5Fo04iwplde" target="_blank" rel="noopener noreferrer"><button class="btn-rts-bronze primary" type="button">蓝奏云</button></a>
+                  </div>
+                </article>
+
+                <article class="feature-card">
+                  <h3>中文版</h3>
+                  <div class="cta-button-bar" style="margin-top: 10px;">
+                    <a href="https://1drv.ms/u/c/742a5b102eabffde/IQDe_6suEFsqIIB0YpIBAAAAAX6hLl92VXx8RWL8DjSKCbM?e=QZnhRY" target="_blank" rel="noopener noreferrer"><button class="btn-rts-bronze primary" type="button">OneDrive</button></a>
+                    <a href="https://share.weiyun.com/8CDCp5a3" target="_blank" rel="noopener noreferrer"><button class="btn-rts-bronze primary" type="button">腾讯微云</button></a>
+                  </div>
+
+                  <h3 style="margin-top: 20px;">中文语言补丁</h3>
+                  <div class="cta-button-bar" style="margin-top: 10px;">
+                    <a href="https://share.weiyun.com/VnwFiyKX" target="_blank" rel="noopener noreferrer"><button class="btn-rts-bronze primary" type="button">腾讯微云</button></a>
+                    <a href="https://wwbxf.lanzouc.com/i7n3Q4iwpmah" target="_blank" rel="noopener noreferrer"><button class="btn-rts-bronze primary" type="button">蓝奏云</button></a>
+                  </div>
+                </article>
+              </div>
+            </section>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="site-footer"></div><script src="footer.js"></script>
+
+  <script>
+    (function () {
+      const bgSlides = Array.from(document.querySelectorAll('#bgSlideshow .bg-slide'));
+      let currentBg = 0;
+      if (bgSlides.length > 1) {
+        setInterval(() => {
+          bgSlides[currentBg].classList.remove('active');
+          currentBg = (currentBg + 1) % bgSlides.length;
+          void bgSlides[currentBg].offsetWidth;
+          bgSlides[currentBg].classList.add('active');
+        }, 7000);
+      }
+
+      const topHeader = document.getElementById('topBrandHeader');
+      const actionBar = document.getElementById('actionBarContainer');
+      const spacer = document.getElementById('actionBarSpacer');
+      function updateStickyHeader() {
+        const triggerOffset = topHeader ? topHeader.offsetHeight : 100;
+        if (window.scrollY >= triggerOffset) {
+          if (!document.body.classList.contains('is-scrolled')) {
+            spacer.style.height = actionBar.offsetHeight + 'px';
+            document.body.classList.add('is-scrolled');
+          }
+        } else if (document.body.classList.contains('is-scrolled')) {
+          document.body.classList.remove('is-scrolled');
+          spacer.style.height = '0px';
+        }
+      }
+      window.addEventListener('scroll', updateStickyHeader, { passive: true });
+      window.addEventListener('resize', () => {
+        if (document.body.classList.contains('is-scrolled')) {
+          spacer.style.height = actionBar.offsetHeight + 'px';
+        }
+      });
+      updateStickyHeader();
+
+      const navItems = Array.from(document.querySelectorAll('#actionNavList .nav-item'));
+      navItems.forEach((item) => {
+        const trigger = item.querySelector('.nav-trigger');
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = item.classList.contains('open');
+          navItems.forEach((n) => n.classList.remove('open'));
+          if (!isOpen) item.classList.add('open');
+        });
+      });
+      document.addEventListener('click', () => navItems.forEach((n) => n.classList.remove('open')));
+
+      const tabs = Array.from(document.querySelectorAll('.game-tab'));
+      const panels = Array.from(document.querySelectorAll('.game-panel'));
+      /* Each game has its own URL hash: #ac / #fb / #dn (friendly aliases also work). */
+      const hashAliases = {
+        ac: ['ac', 'tab-ac', 'panel-ac', 'american-conquest', '征服美洲'],
+        fb: ['fb', 'tab-fb', 'panel-fb', 'fight-back', '反击'],
+        dn: ['dn', 'tab-dn', 'panel-dn', 'divided-nation', '分裂的国家']
+      };
+      function activateTab(idx, writeHash) {
+        tabs.forEach((t, i) => {
+          t.classList.toggle('active', i === idx);
+          t.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+        });
+        panels.forEach((p, i) => p.classList.toggle('active', i === idx));
+        if (writeHash) {
+          const key = tabs[idx].dataset.panel;
+          const target = hashAliases[key][0];
+          if (location.hash !== '#' + target) {
+            try {
+              history.replaceState(null, '', '#' + target);
+            } catch (e) {
+              /* file:// pages may reject replaceState; hash still works */
+              location.hash = target;
+            }
+          }
+        }
+      }
+      function tabIndexFromHash() {
+        let raw;
+        try {
+          raw = decodeURIComponent(location.hash.replace(/^#/, '')).toLowerCase();
+        } catch (e) {
+          raw = location.hash.replace(/^#/, '').toLowerCase();
+        }
+        if (!raw) return -1;
+        for (let i = 0; i < tabs.length; i++) {
+          if (hashAliases[tabs[i].dataset.panel].indexOf(raw) !== -1) return i;
+        }
+        return -1;
+      }
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activateTab(idx, true));
+      });
+      const initialTab = tabIndexFromHash();
+      if (initialTab >= 0) activateTab(initialTab, false);
+      window.addEventListener('hashchange', () => {
+        const idx = tabIndexFromHash();
+        if (idx >= 0) activateTab(idx, false);
+      });
+    })();
+  </script>
+</body>
+</html>

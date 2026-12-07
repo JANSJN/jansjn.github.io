@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Original American Conquest Series | American Conquest Greater China Gaming Platform | 征服美洲大中华区游戏平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="shortcut icon" href="../image/favicon.ico" type="../image/x-icon" />
+  <link rel="Bookmark" href="../image/favicon.ico" />
+  <link href="../style.css" rel="stylesheet"/>
+
+  <style>
+    /* Tab strip uses the exact same 8-slice frame art as .textured-frame */
+    .game-tabs {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      width: 100%;
+      margin: 0;
+      padding: 0 18px;
+      position: relative;
+    }
+
+    .game-tab {
+      position: relative;
+	  margin-bottom: -5px;
+      z-index: 1;
+      flex: 1 1 0;
+      height: 62px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1px solid rgba(139, 104, 41, 0.55);
+      color: var(--parchment-muted);
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.95);
+      cursor: pointer;
+      background:
+        url('../image/ui/topleft.png') no-repeat left top / 18px 18px,
+        url('../image/ui/topright.png') no-repeat right top / 18px 18px,
+        url('../image/ui/bottomleft.png') no-repeat left bottom / 18px 18px,
+        url('../image/ui/bottomright.png') no-repeat right bottom / 18px 18px,
+        url('../image/ui/topcenter.png') repeat-x center top / auto 18px,
+        url('../image/ui/bottomcenter.png') repeat-x center bottom / auto 18px,
+        url('../image/ui/centerleft.png') repeat-y left center / 18px auto,
+        url('../image/ui/centereight.png') repeat-y right center / 18px auto,
+        linear-gradient(180deg, rgba(34, 19, 11, 0.94) 0%, rgba(18, 10, 6, 0.96) 100%);
+      transition: color 0.2s ease, filter 0.2s ease;
+    }
+
+    .game-tab:hover {
+      color: var(--gold-bright);
+      filter: brightness(1.15);
+    }
+
+    /* Frame sits above unselected tabs and below the active tab */
+    .textured-frame {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Active tab: same height as .game-tab, placed in front of .textured-frame */
+    .game-tab.active {
+      z-index: 25;
+      height: 62px;
+      margin-bottom: -4px;
+      color: #fff2cf;
+      border-bottom-color: transparent;
+      background:
+        url('../image/ui/topleft.png') no-repeat left top / 18px 18px,
+        url('../image/ui/topright.png') no-repeat right top / 18px 18px,
+        url('../image/ui/topcenter.png') repeat-x center top / auto 18px,
+        url('../image/ui/centerleft.png') repeat-y left center / 18px auto,
+        url('../image/ui/centereight.png') repeat-y right center / 18px auto,
+        linear-gradient( rgba(18, 10, 6, 0.98) 100%);
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.5), 0 12px 26px rgba(0, 0, 0, 0.7);
+    }
+
+    .game-panel { display: none; }
+    .game-panel.active { display: block; animation: panelFade 0.28s ease; }
+    @keyframes panelFade {
+      from { opacity: 0; transform: perspective(900px) rotateX(-2.5deg) translateY(-6px); }
+      to   { opacity: 1; transform: perspective(900px) rotateX(0) translateY(0); }
+    }
+
+    .logo-row { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(197, 155, 67, 0.25); }
+    .logo-wrap { display: flex; justify-content: center; align-items: center; min-height: 96px; }
+    .logo-wrap img { max-width: 100%; max-height: 120px; object-fit: contain; }
+
+    .game-panel .content-section { padding-top: 20px; margin-top: 20px; }
+    .game-panel .content-section:first-of-type { padding-top: 0; margin-top: 4px; }
+    .game-panel .section-heading { font-size: 1.2rem; margin-bottom: 10px; }
+    .game-panel .feature-card p { margin-bottom: 5px; line-height: 1.5; }
+    .game-panel .feature-card p:last-child { margin-bottom: 0; }
+
+    @media (max-width: 720px) {
+      .game-tabs { flex-direction: column; align-items: stretch; padding: 0 18px; }
+      .game-tab { flex: none; width: 100%; height: 62px; }
+      .game-tab.active {
+        height: 62px;
+        margin-bottom: 0;
+        border-bottom-color: rgba(139, 104, 41, 0.55);
+        background:
+          url('../image/ui/topleft.png') no-repeat left top / 18px 18px,
+          url('../image/ui/topright.png') no-repeat right top / 18px 18px,
+          url('../image/ui/bottomleft.png') no-repeat left bottom / 18px 18px,
+          url('../image/ui/bottomright.png') no-repeat right bottom / 18px 18px,
+          url('../image/ui/topcenter.png') repeat-x center top / auto 18px,
+          url('../image/ui/bottomcenter.png') repeat-x center bottom / auto 18px,
+          url('../image/ui/centerleft.png') repeat-y left center / 18px auto,
+          url('../image/ui/centereight.png') repeat-y right center / 18px auto,
+          linear-gradient(180deg, rgba(52, 30, 17, 0.97) 0%, rgba(18, 10, 6, 0.97) 100%);
+      }
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-slideshow" id="bgSlideshow" aria-hidden="true">
+    <div class="bg-slide active" style="background-image: url('../image/bg/ac.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('../image/bg/acfb.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('../image/bg/acdn.jpg');"></div>
+  </div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <div class="portal-wrapper">
+    <header class="top-brand-header" id="topBrandHeader">
+      <a href="../index.html" class="logo-link" title="Return to Main Screen">
+        <img class="top-logo-img" alt="American Conquest" src="../image/bg/ac_logo.png" />
+      </a>
+    </header>
+    <div class="action-bar-spacer" id="actionBarSpacer"></div>
+
+    <nav class="action-bar-container" id="actionBarContainer" aria-label="Main Portal Navigation">
+      <div class="action-bar">
+        <ul class="nav-list" id="actionNavList">
+          <li class="nav-item"><a href="main.html" data-dossier="overview" class="nav-trigger"><span>Main Page</span></a></li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>American Conquest</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="11_acr.html"><span>American Conquest Remaster</span></a></li>
+              <li><a class="dropdown-link" href="12_gold.html"><span>American Conquest : Gold Edition</span></a></li>
+              <li><a class="dropdown-link" href="13_acold.html"><span>Original American Conquest Series</span><span class="tag">&#10004;</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>European Warfare</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="21_ew1.html"><span>European Warfare : Napoleonica</span></a></li>
+              <li><a class="dropdown-link" href="22_ew2.html"><span>European Warfare 2 : Age of Reason</span></a></li>
+              <li><a class="dropdown-link" href="23_ew3.html"><span>European Warfare 3 : Blood and Iron</span></a></li>
+              <li><a class="dropdown-link" href="24_ewguide.html"><span>Tactics and Strategy Guide</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>About</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="31_gsc.html"><span>Game History</span></a></li>
+              <li><a class="dropdown-link" href="32_web.html"><span>About This Site</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="content-stage">
+      <div class="game-tabs" role="tablist" aria-label="Choose a game in the original American Conquest series">
+        <button class="game-tab active" type="button" role="tab" aria-selected="true" id="tab-ac" data-panel="ac">American Conquest</button>
+        <button class="game-tab" type="button" role="tab" aria-selected="false" id="tab-fb" data-panel="fb">American Conquest: Fight Back</button>
+        <button class="game-tab" type="button" role="tab" aria-selected="false" id="tab-dn" data-panel="dn">American Conquest: Divided Nation</button>
+      </div>
+
+      <div class="textured-frame">
+        <div class="frame-edges" aria-hidden="true">
+          <span class="edge-top"></span><span class="edge-bottom"></span>
+          <span class="edge-left"></span><span class="edge-right"></span>
+          <span class="corner-tl"></span><span class="corner-tr"></span>
+          <span class="corner-bl"></span><span class="corner-br"></span>
+        </div>
+
+        <div class="frame-inner-body">
+
+          <!-- Tab 1: American Conquest -->
+          <section class="game-panel active" id="panel-ac" role="tabpanel">
+            <section class="content-section1 logo-row">
+              <div class="logo-wrap"><img src="../image/13_acold/ac_logo.png" alt="American Conquest" /></div>
+            </section>
+
+            <section class="game-hero-banner">
+              <div>
+                <h2 class="section-heading">American Conquest</h2>
+                <p class="game-lead">
+                  <em>American Conquest</em> – Players set sail from Europe to discover new world and conquer its innumerable riches. The game begins in 1492, when Columbus lands in the Caribbean beginning three centuries of war as 12 different tribes and nations battle for survival and conquest. In eight historical campaigns spanning 42 missions you will play the role of great legends such as Pizarro and Washington commanding epic real-time battles containing up to 16000 soldiers on 3D landscapes. Harness new technologies, unique weaponry, improved fighting units, and the delicate world of diplomacy.
+                </p>
+              </div>
+
+              <div class="game-cover-card" data-zoom-src="../image/13_acold/2_146.jpg" data-zoom-caption="American Conquest — Main Artwork">
+                <img src="../image/13_acold/2_146.jpg" alt="American Conquest" />
+              </div>
+            </section>
+
+            <section class="content-section">
+              <h2 class="section-heading">Nations and Campaigns</h2>
+              <div class="feature-grid">
+                <article class="feature-card">
+                  <h3>Nations</h3>
+                  <p>European Colonizers: Spain, England, France, United States</p>
+                  <p>Native Americans: Aztecs, Incas, Mayas, Sioux, Delaware, Huron, Iroquois, Pueblos</p>
+                </article>
+                <article class="feature-card">
+                  <h3>Campaigns</h3>
+                  <p>Columbus' voyages 1492-1502 (Spaniards)</p>
+                  <p>Pizarro's Raid 1532-1544 (Spaniards)</p>
+                  <p>The Seven Years' war 1756-1763 (Britons)</p>
+                  <p>The Seven Years' war 1756-1763 (French)</p>
+                  <p>Tecumseh's rebellion (American Natives)</p>
+                  <p>Tecumseh's rebellion (Americans)</p>
+                  <p>War of Independence 1775-1783 (Britons)</p>
+                  <p>War of Independence 1775-1783 (Americans)</p>
+                </article>
+              </div>
+            </section>
+			
+			
+           <section class="content-section">
+  <h2 class="section-heading">Download</h2>
+
+  <div class="feature-grid">
+    <article class="feature-card">
+      <h3>English Version</h3>
+      <div class="cta-button-bar" style="margin-top: 10px;">
+        <a href="https://store.steampowered.com/app/115210/American_Conquest/" target="_blank" rel="noopener noreferrer">
+          <button class="btn-rts-bronze primary" type="button">Buy on Steam</button>
+        </a>
+        <a href="https://www.gog.com/en/game/american_conquest_fight_back" target="_blank" rel="noopener noreferrer">
+          <button class="btn-rts-bronze primary" type="button">Buy on GOG.com</button>
+        </a>
+      </div>
+
+      <h3 style="margin-top: 20px;">dplayx Patch (for windows 8/Windows 10)</h3>
+      <div class="cta-button-bar" style="margin-top: 10px;">
+        <a href="https://1drv.ms/u/c/742a5b102eabffde/IQDsiNb0InblTJXrQyh-8avrAdLTDrxW-4rxyv7a8qE5s4o?e=Ut6vn7" target="_blank" rel="noopener noreferrer">
+          <button class="btn-rts-bronze primary" type="button">OneDrive</button>
+        </a>
+        <a href="https://wwbxf.lanzouc.com/i5Fo04iwplde" target="_blank" rel="noopener noreferrer">
+          <button class="btn-rts-bronze primary" type="button">Lanzou Cloud</button>
+        </a>
+      </div>
+    </article>
+
+    <article class="feature-card">
+
+      <h3 style="margin-top: 20px;">Chinese Language Patch</h3>
+      <div class="cta-button-bar" style="margin-top: 10px;">
+        <a href="https://1drv.ms/u/c/742a5b102eabffde/IQDZ01yqXQA7Sq7_hgrzPaDsAXwzSqMj5Px-x_SE3HSViNo?e=XdjOYB" target="_blank" rel="noopener noreferrer">
+          <button class="btn-rts-bronze primary" type="button">OneDrive</button>
+        </a>
+        <a href="https://wwbxf.lanzouc.com/iQEeo4iwplpg" target="_blank" rel="noopener noreferrer">
+          <button class="btn-rts-bronze primary" type="button">Lanzou Cloud</button>
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
+</section>
+
+          <!-- Tab 2: Fight Back -->
+          <section class="game-panel" id="panel-fb" role="tabpanel">
+            <section class="content-section1 logo-row">
+              <div class="logo-wrap"><img src="../image/13_acold/acfb_logo.png" alt="American Conquest: Fight Back" /></div>
+            </section>
+
+            <section class="game-hero-banner">
+              <div>
+                <h2 class="section-heading">American Conquest: Fight Back</h2>
+                <p class="game-lead">
+                  <em>American Conquest: Fight Back</em> – The standalone sequel to American Conquest takes players directly back to the bloody battles of the Americas from 1517 to 1804. Featuring five new nations and tribes alongside all twelve factions from the original title, it introduces more than 50 new units, tactical formations, morale influenced by supply and victories, and the new tactical Battlefield mode for single-player and up to 7-player multiplayer clashes with up to 16,000 soldiers on 3D terrain.
+                </p>
+              </div>
+
+              <div class="game-cover-card" data-zoom-src="../image/13_acold/3_150.jpg" data-zoom-caption="American Conquest: Fight Back — Main Artwork">
+                <img src="../image/13_acold/3_150.jpg" alt="American Conquest: Fight Back" />
+              </div>
+            </section>
+
+            <section class="content-section">
+              <h2 class="section-heading">Nations and Campaigns</h2>
+              <div class="feature-grid">
+                <article class="feature-card">
+                  <h3>Nations</h3>
+                  <p>New Nations: Germany, Russia, Haida, Netherlands, Portugal</p>
+                  <p>Returning Nations: Spain, England, France, United States, Aztecs, Incas, Mayas, Sioux, Delaware, Huron, Iroquois, Pueblos</p>
+                </article>
+                <article class="feature-card">
+                  <h3>Campaigns</h3>
+                  <p>The Mayas (Mayas &amp; Aztecs vs. Spaniards)</p>
+                  <p>The Search for El Dorado (Germans)</p>
+                  <p>Pontiac's War (Native Americans &amp; Britons)</p>
+                  <p>The Conquest of Alaska (Russians)</p>
+                  <p>Defense of the Northwest Coast (Haida)</p>
+                  <p>Battlefield Mode (10 Tactical Single &amp; Multiplayer Missions)</p>
+                </article>
+              </div>
+            </section>
+
+           <section class="content-section">
+  <h2 class="section-heading">Download</h2>
+  <div class="feature-grid">
+    <article class="feature-card">
+      <h3>English Version</h3>
+      <div class="cta-button-bar" style="margin-top: 10px;">
+        <a href="https://store.steampowered.com/app/115220/American_Conquest_Fight_Back/" target="_blank" rel="noopener noreferrer">
+          <button class="btn-rts-bronze primary" type="button">Buy on Steam</button>
+        </a>
+        <a href="https://www.gog.com/en/game/american_conquest_fight_back" target="_blank" rel="noopener noreferrer">
+          <button class="btn-rts-bronze primary" type="button">Buy on GOG.com</button>
+        </a>
+      </div>
+
+      <h3 style="margin-top: 20px;">dplayx Patch (for windows 8/Windows 10)</h3>
+      <div class="cta-button-bar" style="margin-top: 10px;">
+        <a href="https://1drv.ms/u/c/742a5b102eabffde/IQDsiNb0InblTJXrQyh-8avrAdLTDrxW-4rxyv7a8qE5s4o?e=Ut6vn7" target="_blank" rel="noopener noreferrer">
+          <button class="btn-rts-bronze primary" type="button">OneDrive</button>
+        </a>
+        <a href="https://wwbxf.lanzouc.com/i5Fo04iwplde" target="_blank" rel="noopener noreferrer">
+          <button class="btn-rts-bronze primary" type="button">Lanzou Cloud</button>
+        </a>
+      </div>
+    </article>
+
+    <article class="feature-card">
+
+      <h3 style="margin-top: 20px;">Chinese Language Patch</h3>
+      <div class="cta-button-bar" style="margin-top: 10px;">
+        <a href="https://1drv.ms/u/c/742a5b102eabffde/IQC2703kXnfcQJy-2Ma36s69AeLP0Kf42C0GpK2kqY37uOw?e=mekR3u" target="_blank" rel="noopener noreferrer">
+          <button class="btn-rts-bronze primary" type="button">OneDrive</button>
+        </a>
+        <a href="https://wwbxf.lanzouc.com/iBvva4iwplyf" target="_blank" rel="noopener noreferrer">
+          <button class="btn-rts-bronze primary" type="button">Lanzou Cloud</button>
+        </a>
+      </div>
+    </article>
+  </div>
+
+          </section>
+          </section>
+
+          <!-- Tab 3: Divided Nation -->
+          <section class="game-panel" id="panel-dn" role="tabpanel">
+            <section class="content-section1 logo-row">
+              <div class="logo-wrap"><img src="../image/13_acold/acdn_logo.png" alt="American Conquest: Divided Nation" /></div>
+            </section>
+
+            <section class="game-hero-banner">
+              <div>
+                <h2 class="section-heading">American Conquest: Divided Nation</h2>
+                <p class="game-lead">
+                  <em>American Conquest: Divided Nation</em> – Moving the series into the turbulent nineteenth century, this second standalone expansion focuses on authentic command, formation discipline, and large-scale black-powder warfare across North America. Adding around 100 new units, 20 building types, and over 50 maps, players can command regular armies, irregular raiders, or naval corsairs across the American Civil War, the Texas Revolution, and the Battle of New Orleans.
+                </p>
+              </div>
+
+              <div class="game-cover-card" data-zoom-src="../image/13_acold/4_186.jpg" data-zoom-caption="American Conquest: Divided Nation — Main Artwork">
+                <img src="../image/13_acold/4_186.jpg" alt="American Conquest: Divided Nation" />
+              </div>
+            </section>
+
+            <section class="content-section">
+              <h2 class="section-heading">Nations and Campaigns</h2>
+              <div class="feature-grid">
+                <article class="feature-card">
+                  <h3>Nations</h3>
+                  <p>The Union (United States), The Confederacy, Republic of Texas, Mexico</p>
+                </article>
+                <article class="feature-card">
+                  <h3>Campaigns</h3>
+                  <p>The American Civil War (The Union)</p>
+                  <p>The American Civil War (The Confederacy)</p>
+                  <p>The Texas Revolution (Republic of Texas)</p>
+                  <p>The Texas Revolution (Mexico)</p>
+                  <p>The Battle of New Orleans (Americans &amp; Pirates)</p>
+                </article>
+              </div>
+            </section>
+
+  <section class="content-section">
+  <h2 class="section-heading">Download</h2>
+  <div class="feature-grid">
+    <article class="feature-card">
+      <h3>English Version</h3>
+      <div class="cta-button-bar" style="margin-top: 10px;">
+        <a href="https://1drv.ms/u/c/742a5b102eabffde/IQDe_6suEFsqIIB0ZJIBAAAAASJHKjL8TLXxdBgbejYCC-A?e=Mbr4tz" target="_blank" rel="noopener noreferrer">
+          <button class="btn-rts-bronze primary" type="button">OneDrive</button>
+        </a>
+        <a href="https://share.weiyun.com/huIapZ4M" target="_blank" rel="noopener noreferrer">
+          <button class="btn-rts-bronze primary" type="button">Tencent Weiyun</button>
+        </a>
+      </div>
+
+      <h3 style="margin-top: 20px;">dplayx Patch (for windows 8/Windows 10)</h3>
+      <div class="cta-button-bar" style="margin-top: 10px;">
+        <a href="https://1drv.ms/u/c/742a5b102eabffde/IQDsiNb0InblTJXrQyh-8avrAdLTDrxW-4rxyv7a8qE5s4o?e=Ut6vn7" target="_blank" rel="noopener noreferrer">
+          <button class="btn-rts-bronze primary" type="button">OneDrive</button>
+        </a>
+        <a href="https://wwbxf.lanzouc.com/i5Fo04iwplde" target="_blank" rel="noopener noreferrer">
+          <button class="btn-rts-bronze primary" type="button">Lanzou Cloud</button>
+        </a>
+      </div>
+    </article>
+
+    <article class="feature-card">
+      <h3>Chinese Version</h3>
+      <div class="cta-button-bar" style="margin-top: 10px;">
+        <a href="https://1drv.ms/u/c/742a5b102eabffde/IQDe_6suEFsqIIB0YpIBAAAAAX6hLl92VXx8RWL8DjSKCbM?e=QZnhRY" target="_blank" rel="noopener noreferrer">
+          <button class="btn-rts-bronze primary" type="button">OneDrive</button>
+        </a>
+        <a href="https://share.weiyun.com/8CDCp5a3" target="_blank" rel="noopener noreferrer">
+          <button class="btn-rts-bronze primary" type="button">Tencent Weiyun</button>
+        </a>
+      </div>
+
+      <h3 style="margin-top: 20px;">Chinese Language Patch</h3>
+      <div class="cta-button-bar" style="margin-top: 10px;">
+        <a href="https://1drv.ms/u/c/742a5b102eabffde/IQCOs7oUJsyrTqsfVfmJC3grATXLA0ziT_A8jlM2925SIcw?e=jgejTm" target="_blank" rel="noopener noreferrer"><button class="btn-rts-bronze primary" type="button">OneDrive</button>
+        </a>
+        <a href="https://wwbxf.lanzouc.com/i7n3Q4iwpmah" target="_blank" rel="noopener noreferrer"><button class="btn-rts-bronze primary" type="button">Lanzou Cloud</button>
+        </a>
+      </div>
+    </article>
+  </div>
+
+          </section>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="site-footer"></div><script src="footer.js"></script>
+
+  <script>
+    (function () {
+      const bgSlides = Array.from(document.querySelectorAll('#bgSlideshow .bg-slide'));
+      let currentBg = 0;
+      if (bgSlides.length > 1) {
+        setInterval(() => {
+          bgSlides[currentBg].classList.remove('active');
+          currentBg = (currentBg + 1) % bgSlides.length;
+          void bgSlides[currentBg].offsetWidth;
+          bgSlides[currentBg].classList.add('active');
+        }, 7000);
+      }
+
+      const topHeader = document.getElementById('topBrandHeader');
+      const actionBar = document.getElementById('actionBarContainer');
+      const spacer = document.getElementById('actionBarSpacer');
+      function updateStickyHeader() {
+        const triggerOffset = topHeader ? topHeader.offsetHeight : 100;
+        if (window.scrollY >= triggerOffset) {
+          if (!document.body.classList.contains('is-scrolled')) {
+            spacer.style.height = actionBar.offsetHeight + 'px';
+            document.body.classList.add('is-scrolled');
+          }
+        } else if (document.body.classList.contains('is-scrolled')) {
+          document.body.classList.remove('is-scrolled');
+          spacer.style.height = '0px';
+        }
+      }
+      window.addEventListener('scroll', updateStickyHeader, { passive: true });
+      window.addEventListener('resize', () => {
+        if (document.body.classList.contains('is-scrolled')) {
+          spacer.style.height = actionBar.offsetHeight + 'px';
+        }
+      });
+      updateStickyHeader();
+
+      const navItems = Array.from(document.querySelectorAll('#actionNavList .nav-item'));
+      navItems.forEach((item) => {
+        const trigger = item.querySelector('.nav-trigger');
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = item.classList.contains('open');
+          navItems.forEach((n) => n.classList.remove('open'));
+          if (!isOpen) item.classList.add('open');
+        });
+      });
+      document.addEventListener('click', () => navItems.forEach((n) => n.classList.remove('open')));
+
+      const tabs = Array.from(document.querySelectorAll('.game-tab'));
+      const panels = Array.from(document.querySelectorAll('.game-panel'));
+      /* Each game has its own URL hash: #ac / #fb / #dn (friendly aliases also work). */
+      const hashAliases = {
+        ac: ['ac', 'tab-ac', 'panel-ac', 'american-conquest'],
+        fb: ['fb', 'tab-fb', 'panel-fb', 'fight-back'],
+        dn: ['dn', 'tab-dn', 'panel-dn', 'divided-nation']
+      };
+      function activateTab(idx, writeHash) {
+        tabs.forEach((t, i) => {
+          t.classList.toggle('active', i === idx);
+          t.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+        });
+        panels.forEach((p, i) => p.classList.toggle('active', i === idx));
+        if (writeHash) {
+          const key = tabs[idx].dataset.panel;
+          const target = hashAliases[key][0];
+          if (location.hash !== '#' + target) {
+            try {
+              history.replaceState(null, '', '#' + target);
+            } catch (e) {
+              /* file:// pages may reject replaceState; hash still works */
+              location.hash = target;
+            }
+          }
+        }
+      }
+      function tabIndexFromHash() {
+        let raw;
+        try {
+          raw = decodeURIComponent(location.hash.replace(/^#/, '')).toLowerCase();
+        } catch (e) {
+          raw = location.hash.replace(/^#/, '').toLowerCase();
+        }
+        if (!raw) return -1;
+        for (let i = 0; i < tabs.length; i++) {
+          if (hashAliases[tabs[i].dataset.panel].indexOf(raw) !== -1) return i;
+        }
+        return -1;
+      }
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activateTab(idx, true));
+      });
+      const initialTab = tabIndexFromHash();
+      if (initialTab >= 0) activateTab(initialTab, false);
+      window.addEventListener('hashchange', () => {
+        const idx = tabIndexFromHash();
+        if (idx >= 0) activateTab(idx, false);
+      });
+    })();
+  </script>
+</body>
+</html>

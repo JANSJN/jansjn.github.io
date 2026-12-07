@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>European Warfare : Napoleonica | | American Conquest Greater China Gaming Platform | 征服美洲大中华区游戏平台</title>
+ <!-- 引入 Google Fonts: 复古衬线字体 Cinzel 与 思源宋体 Noto Serif SC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="shortcut icon" href="../image/favicon.ico" type="../image/x-icon" />
+  <link rel="Bookmark" href="../image/favicon.ico" />
+
+     <link href="../style.css"  rel="stylesheet"/>
+<style>
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr)!important;}
+</style>
+</head>
+<body>
+  <!-- Fullscreen Historical Background Slideshow -->
+  <div class="bg-slideshow" id="bgSlideshow" aria-hidden="true">
+    <div class="bg-slide active" style="background-image: url('../image/bg/ew1.jpg');"></div>
+  </div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <!-- Main Portal Interface -->
+  <div class="portal-wrapper">
+    <!-- Top Centered Emblem Header (Hidden when scrolled down) -->
+    <header class="top-brand-header" id="topBrandHeader">
+      <a href="../index.html" class="logo-link" title="Return to Main Screen">
+        <img
+          class="top-logo-img"
+          alt="American Conquest"
+          src="../image/bg/ac_logo.png"
+        />
+      </a>
+    </header>
+
+    <!-- Spacer to prevent page jump when Action Bar sticks to top -->
+    <div class="action-bar-spacer" id="actionBarSpacer"></div>
+
+    <!-- Full-Width Action Bar Navigation (Sticks to top of browser on scroll) -->
+    <nav class="action-bar-container" id="actionBarContainer" aria-label="Main Portal Navigation">
+      <div class="action-bar">
+        <ul class="nav-list" id="actionNavList">
+		<li class="nav-item">
+            <a href="main.html" data-dossier="overview" class="nav-trigger">
+              <span>Main Page</span>
+            </a>
+          </li>
+          <!-- 1. AC -->
+          <li class="nav-item">
+            <button class="nav-trigger" type="button">
+              <span>American Conquest</span>
+              <span class="caret">&#9662;</span>
+            </button>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-link" href="11_acr.html">
+                  <span>American Conquest Remaster</span>
+                  
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-link" href="12_gold.html">
+                  <span>American Conquest : Gold Edition</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-link" href="13_acold.html">
+                  <span>Original American Conquest Series</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- 2. EW -->
+          <li class="nav-item">
+            <button class="nav-trigger" type="button">
+              <span>European Warfare</span>
+              <span class="caret">&#9662;</span>
+            </button>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-link" href="21_ew1.html">
+                  <span>European Warfare : Napoleonica</span><span class="tag">✔</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-link" href="22_ew2.html">
+                  <span>European Warfare 2: Age of Reason</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-link" href="23_ew3.html">
+                  <span>European Warfare 3: Blood and Iron</span>
+                </a>
+              </li>
+			  <li><a class="dropdown-link" href="24_ewguide.html"><span>Tactics and Strategy Guide</span></a></li>
+			  
+            </ul>
+          </li>
+
+          <!-- 3. Media & Art -->
+          <li class="nav-item">
+            <button class="nav-trigger" type="button">
+              <span>About</span>
+              <span class="caret">&#9662;</span>
+            </button>
+            <ul class="dropdown-menu">
+              <li>
+                <a class="dropdown-link" href="31_gsc.html">
+                  <span>Game History</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-link" href="32_web.html">
+                  <span>About This Site</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+    </nav>
+
+
+
+
+
+
+    <!-- Single Game Content Stage with Custom Image-Textured Border -->
+    <main class="content-stage">
+      <div class="textured-frame">
+        <!-- 8-Slice Custom Border Textures -->
+        <div class="frame-edges" aria-hidden="true">
+          <span class="edge-top"></span>
+          <span class="edge-bottom"></span>
+          <span class="edge-left"></span>
+          <span class="edge-right"></span>
+          <span class="corner-tl"></span>
+          <span class="corner-tr"></span>
+          <span class="corner-bl"></span>
+          <span class="corner-br"></span>
+        </div>
+
+        <div class="frame-inner-body">
+
+
+ <!-- single game logo -->
+	<section class="content-section1" id="screenshotsSection">	
+		<div  style="width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2px 0px 16px;
+    position: relative;
+    z-index: 30;
+    transition: opacity 0.28s ease, transform 0.28s ease;">
+      <img class="top-logo-img" alt="American Conquest" src="../image/21_ew1/ew1_logo.png">
+    </div>
+		 </section>
+		
+          <!-- Hero Overview Section -->
+          <section class="game-hero-banner">
+		 
+            <div>
+			<h2 class="section-heading">European Warfare : Napoleonica</h2>
+              <p class="game-lead">
+                 European Warfare is a total conversion mod focused on the Napoleonic Wars, introducing new units and buildings’ graphics, a heavily overhauled combat system, and a wide range of new features and fixes. For example, formation pathfinding—originally flawed in <a href="13_acold.html#fb">American Conquest Fight Back</a>—has now been fully corrected. A fully customized engine with bug fixes and new features. In short, European Warfare aims to deliver the best of both worlds: a unique blend of American Conquest and Cossacks 2 in a single experience.
+              </p>
+
+            </div>
+
+        <div class="game-cover-card" data-zoom-src="../image/21_ew1/mainimage.jpg" data-zoom-caption="European Warfare : Napoleonica — Main Artwork">
+              <img src="../image/21_ew1/mainimage_min.jpg" alt="European Warfare : Napoleonica" />
+            </div>
+          </section>
+
+         <!-- In-Frame Game Screenshot Carousel Section (Click image to enlarge in Lightbox) -->
+          <section class="content-section" id="screenshotsSection">
+            <h2 class="section-heading">Gameplay Screenshots Gallery</h2>
+            <div class="screenshot-carousel" id="gameScreenshotCarousel">
+              <!-- Active Main Display Viewport -->
+              <div class="carousel-viewport" id="carouselViewport" title="Click to Enlarge Screenshot">
+                <img
+                  class="carousel-main-img"
+                  id="carouselMainImg"
+                  src="../image/21_ew1/screen01.jpg"
+                  alt="American Conquest Remaster Screenshot"
+                />
+
+                <button class="carousel-arrow prev" id="carouselPrevBtn" type="button" aria-label="Previous Screenshot">
+                  &#10094;
+                </button>
+                <button class="carousel-arrow next" id="carouselNextBtn" type="button" aria-label="Next Screenshot">
+                  &#10095;
+                </button>
+
+                <div class="carousel-caption-bar">
+                  <span class="carousel-caption-text" id="carouselCaptionText"></span>
+                  <span class="carousel-counter" id="carouselCounter">1 / 4</span>
+                </div>
+              </div>
+
+              <!-- Thumbnail Strip (Add or replace <button class="thumb-item"> right here in HTML) -->
+              <div class="carousel-thumbs" id="carouselThumbs">
+<button class="thumb-item active" type="button"  data-src="../image/21_ew1/screen01.jpg" ><img src="../image/21_ew1/screen01.jpg" alt="screenshot 1" /></button>
+<button class="thumb-item"        type="button"  data-src="../image/21_ew1/screen02.jpg" ><img src="../image/21_ew1/screen02.jpg" alt="screenshot 2" /></button>
+<button class="thumb-item"        type="button"  data-src="../image/21_ew1/screen03.jpg" ><img src="../image/21_ew1/screen03.jpg" alt="screenshot 3" /></button>
+<button class="thumb-item"        type="button"  data-src="../image/21_ew1/screen04.jpg" ><img src="../image/21_ew1/screen04.jpg" alt="screenshot 4" /></button>
+<button class="thumb-item"        type="button"  data-src="../image/21_ew1/screen05.jpg" ><img src="../image/21_ew1/screen05.jpg" alt="screenshot 5" /></button>
+<button class="thumb-item"        type="button"  data-src="../image/21_ew1/screen06.jpg" ><img src="../image/21_ew1/screen06.jpg" alt="screenshot 6" /></button>
+<button class="thumb-item"        type="button"  data-src="../image/21_ew1/screen07.jpg" ><img src="../image/21_ew1/screen07.jpg" alt="screenshot 7" /></button>
+<button class="thumb-item"        type="button"  data-src="../image/21_ew1/screen08.jpg" ><img src="../image/21_ew1/screen08.jpg" alt="screenshot 8" /></button>			  
+              </div>
+            </div>
+          </section>
+
+        <!-- Key Enhancements Section -->
+          <section class="content-section">
+            <h2 class="section-heading">About</h2>
+<p class="game-lead">
+European Warfare : Napolenica is development began in 2003, with the original full release in 2007, and a re-release in December 2024. Since then, several patches have been released, each expanding content and improving gameplay.</p>
+			
+            <div class="feature-grid">
+              <article class="feature-card">
+                <h3>Main Features:</h3>
+                <p>   ◇  al background   Modern Direct3D 11 and OpenGL rendering     </p>
+                 <p>   ◇   Over 250 new units                                                                                    </p>
+                  <p>   ◇ Over 60 new buildings, plus additional map objects                                                     </p>
+                  <p>   ◇ 14 fully implemented nations                                                                           </p>
+                  <p>   ◇ Fully animated artillery crews with a variety of artillery pieces, including Rocket Artillery          </p>
+                  <p>   ◇ Completely reworked naval units and combat, featuring 7 new ships                                      </p>
+                  <p>   ◇ Historical map collection for multiplayer                                                              </p>
+                  <p>   ◇ Historical maps also playable in single player                                                         </p>
+                  <p>   ◇ Single player missions                                                                                 </p>
+                  <p>   ◇ Single player tutorial and full campaigns                                                              </p>
+					  
+					  
+					  
+					  
+              </article>
+
+              <article class="feature-card">
+                <h3>Game Visuals</h3>
+                <p> ◇ New systems, tech trees, upgrades, and more                                                  </p>
+                <p> ◇ AI support for random maps, fully playable with all nations                                                         </p>
+                <p> ◇ Modified and improved engine, including major features like a completely new morale and stamina system              </p>
+                <p> ◇ Ongoing development plans for additional single missions and campaigns                                              </p>
+                <p> ◇ Language packs available in: French, German, Spanish, Russian, Chinese, and Turkish, in addition to English         </p>
+                <p> ◇ SDL2 and netcode improvements                                                       </p>
+	
+		      </article>
+
+            </div>
+          </section>
+		 
+
+          <!-- faction and nation -->
+          <section class="content-section">
+            <h2 class="section-heading">Nations</h2>
+            <table class="spec-table">
+              <tbody>
+                <tr>
+                  <th>European countries</th>
+                  <td>Austria, Britain, France, Italy, Netherlands, Poland, Prussia, Rhine Confed, Russia, Spain, Sweden</td>
+                </tr>
+                <tr>
+                  <th>Non-European</th>
+                  <td>Haiti, Egypt, USA</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="cta-button-bar" style="margin-top: 20px;">
+              <button class="btn-rts-bronze" type="button" data-modal-target="modal-map">View on map</button>
+            </div>
+          </section>
+
+
+
+          
+
+          <!-- Key Enhancements Section -->
+          <section class="content-section">
+            <h2 class="section-heading">Download</h2>
+<p> Multilingual Version </p>
+			<div class="cta-button-bar" style="margin-top: 20px;">
+              <a href="https://www.moddb.com/mods/european-warfare-napoleonica/downloads"target="_blank"><button class="btn-rts-bronze" type="button" ><span>ModDB</span></button></a>
+              <a href="https://www.ac-server.net/#project-ew1"target="_blank"><button class="btn-rts-bronze" type="button" ><span>AC·SERVER</span></button></a>
+           
+                <p> How to install: <br>
+1) Make sure the original <a href="13_acold.html#fb">American Conquest Fight Back</a> is installed.
+2) Run the installer. It installs everything automatically and works on its own copy of the game, so your original install stays as it is.
+3) Start the game.</p> </div>
+		
+
+          </section>
+		  
+		  
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==========================================================================
+       图片展示  FULLSCREEN IMAGE LIGHTBOX VIEWER (Opens when clicking carousel/cover images)
+       ========================================================================== -->
+  <div class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-frame">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="Enlarged Game Screenshot" />
+    </div>
+    <div class="lightbox-controls">
+      <button class="btn-rts-bronze" id="lightboxPrevBtn" type="button">&#10094; Prev</button>
+      <div class="lightbox-caption" id="lightboxCaption">Screenshot Caption</div>
+      <button class="btn-rts-bronze" id="lightboxNextBtn" type="button">Next &#10095;</button>
+      <button class="btn-rts-bronze primary" id="lightboxCloseBtn" type="button">Close [ESC]</button>
+    </div>
+  </div>
+  
+
+
+  <!-- 模态框==========================================================================
+       HTML-DEFINED MODALS (Edit links & content directly here — no JS changes needed!)
+       To trigger any modal from a button or link, add: data-modal-target="modal-id"
+       ========================================================================== -->
+
+
+
+
+
+
+  <!-- Modal 1: Download & External Mirrors -->
+  
+ 
+  
+  
+<!-- Modal 4: map Gallery -->
+  <div class="dossier-modal" id="modal-map" role="dialog" aria-modal="true">
+    <div class="dossier-box1">
+      <h3 class="dossier-title">Nations Map</h3>
+      <div class="dossier-body1">
+<iframe style="border-width:0px;"
+  id="inlineFrameExample"
+  title="Inline Frame Example"
+  width="100%"
+  height="95%"
+  src="map/map_ew1.html">
+</iframe>
+                                                                                                        </p>
+        </div>
+      <div class="dossier-actions">
+        <button class="btn-rts-bronze" type="button" data-modal-close>Close Window</button>
+      </div>
+    </div>
+  </div>
+  
+  
+  
+    <div id="site-footer"></div><script src="footer.js"></script>
+
+
+  <script>
+    (function () {
+      /* 1. Background Slideshow Loop */
+      const bgSlides = Array.from(document.querySelectorAll('#bgSlideshow .bg-slide'));
+      let currentBg = 0;
+
+      if (bgSlides.length > 1) {
+        setInterval(() => {
+          bgSlides[currentBg].classList.remove('active');
+          currentBg = (currentBg + 1) % bgSlides.length;
+          void bgSlides[currentBg].offsetWidth;
+          bgSlides[currentBg].classList.add('active');
+        }, 7000);
+      }
+
+      /* 2. Scroll Behavior: Hide top-brand-header and pin action-bar to top */
+      const topHeader = document.getElementById('topBrandHeader');
+      const actionBar = document.getElementById('actionBarContainer');
+      const spacer = document.getElementById('actionBarSpacer');
+
+      function updateStickyHeader() {
+        const triggerOffset = topHeader ? topHeader.offsetHeight : 100;
+        if (window.scrollY >= triggerOffset) {
+          if (!document.body.classList.contains('is-scrolled')) {
+            spacer.style.height = actionBar.offsetHeight + 'px';
+            document.body.classList.add('is-scrolled');
+          }
+        } else {
+          if (document.body.classList.contains('is-scrolled')) {
+            document.body.classList.remove('is-scrolled');
+            spacer.style.height = '0px';
+          }
+        }
+      }
+
+      window.addEventListener('scroll', updateStickyHeader, { passive: true });
+      window.addEventListener('resize', () => {
+        if (document.body.classList.contains('is-scrolled')) {
+          spacer.style.height = actionBar.offsetHeight + 'px';
+        }
+      });
+      updateStickyHeader();
+
+      /* 3. Action Bar Dropdown Interaction */
+      const navItems = Array.from(document.querySelectorAll('#actionNavList .nav-item'));
+
+      navItems.forEach((item) => {
+        const trigger = item.querySelector('.nav-trigger');
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = item.classList.contains('open');
+          navItems.forEach((n) => n.classList.remove('open'));
+          if (!isOpen) item.classList.add('open');
+        });
+      });
+
+      document.addEventListener('click', () => {
+        navItems.forEach((n) => n.classList.remove('open'));
+      });
+
+      /* 4. In-Frame Game Screenshot Carousel + Lightbox Enlarge Viewer */
+      const carouselEl = document.getElementById('gameScreenshotCarousel');
+      const viewportEl = document.getElementById('carouselViewport');
+      const mainImgEl = document.getElementById('carouselMainImg');
+      const captionEl = document.getElementById('carouselCaptionText');
+      const counterEl = document.getElementById('carouselCounter');
+      const prevBtn = document.getElementById('carouselPrevBtn');
+      const nextBtn = document.getElementById('carouselNextBtn');
+      const thumbButtons = Array.from(document.querySelectorAll('#carouselThumbs .thumb-item'));
+
+      const lightbox = document.getElementById('imageLightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxPrevBtn = document.getElementById('lightboxPrevBtn');
+      const lightboxNextBtn = document.getElementById('lightboxNextBtn');
+      const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
+
+      let activeSlideIdx = 0;
+      let carouselPaused = false;
+      let lightboxMode = 'carousel'; // 'carousel' or 'single'
+
+      function showCarouselSlide(index) {
+        if (!thumbButtons.length) return;
+        activeSlideIdx = (index + thumbButtons.length) % thumbButtons.length;
+        const activeThumb = thumbButtons[activeSlideIdx];
+        const src = activeThumb.getAttribute('data-src');
+        const caption = activeThumb.getAttribute('data-caption') || '';
+
+        mainImgEl.src = src;
+        captionEl.textContent = caption;
+        counterEl.textContent = (activeSlideIdx + 1) + ' / ' + thumbButtons.length;
+
+        thumbButtons.forEach((btn, idx) => {
+          btn.classList.toggle('active', idx === activeSlideIdx);
+        });
+
+        if (lightbox.classList.contains('open') && lightboxMode === 'carousel') {
+          lightboxImg.src = src;
+          lightboxCaption.textContent = caption + ' (' + (activeSlideIdx + 1) + ' / ' + thumbButtons.length + ')';
+        }
+      }
+
+      thumbButtons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => showCarouselSlide(idx));
+      });
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          showCarouselSlide(activeSlideIdx - 1);
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          showCarouselSlide(activeSlideIdx + 1);
+        });
+      }
+
+      if (carouselEl) {
+        carouselEl.addEventListener('mouseenter', () => { carouselPaused = true; });
+        carouselEl.addEventListener('mouseleave', () => { carouselPaused = false; });
+
+        setInterval(() => {
+          if (!carouselPaused && !lightbox.classList.contains('open') && thumbButtons.length > 1) {
+            showCarouselSlide(activeSlideIdx + 1);
+          }
+        }, 5000);
+      }
+
+      function openLightbox(src, caption, mode) {
+        lightboxMode = mode || 'single';
+        lightboxImg.src = src;
+        lightboxCaption.textContent = caption || '';
+        const showNav = lightboxMode === 'carousel' && thumbButtons.length > 1;
+        lightboxPrevBtn.style.display = showNav ? 'inline-flex' : 'none';
+        lightboxNextBtn.style.display = showNav ? 'inline-flex' : 'none';
+        lightbox.classList.add('open');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+      }
+
+      if (viewportEl) {
+        viewportEl.addEventListener('click', () => {
+          const activeThumb = thumbButtons[activeSlideIdx];
+          const src = activeThumb ? activeThumb.getAttribute('data-src') : mainImgEl.src;
+          const cap = activeThumb ? activeThumb.getAttribute('data-caption') : '';
+          openLightbox(src, cap + ' (' + (activeSlideIdx + 1) + ' / ' + thumbButtons.length + ')', 'carousel');
+        });
+      }
+
+      document.querySelectorAll('[data-zoom-src]').forEach((el) => {
+        el.addEventListener('click', () => {
+          openLightbox(el.getAttribute('data-zoom-src'), el.getAttribute('data-zoom-caption'), 'single');
+        });
+      });
+
+      lightboxPrevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showCarouselSlide(activeSlideIdx - 1);
+      });
+
+      lightboxNextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showCarouselSlide(activeSlideIdx + 1);
+      });
+
+      lightboxCloseBtn.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      /* 5. Declarative HTML Modal System (Reads target ID directly from data-modal-target) */
+      function closeAllModals() {
+        document.querySelectorAll('.dossier-modal.open').forEach((modal) => {
+          modal.classList.remove('open');
+        });
+      }
+
+      document.querySelectorAll('[data-modal-target]').forEach((trigger) => {
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const targetId = trigger.getAttribute('data-modal-target');
+          const targetModal = document.getElementById(targetId);
+          if (targetModal) {
+            closeAllModals();
+            navItems.forEach((n) => n.classList.remove('open'));
+            targetModal.classList.add('open');
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-modal-close]').forEach((btn) => {
+        btn.addEventListener('click', closeAllModals);
+      });
+
+      document.querySelectorAll('.dossier-modal').forEach((modal) => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeAllModals();
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeLightbox();
+          closeAllModals();
+        } else if (lightbox.classList.contains('open') && lightboxMode === 'carousel') {
+          if (e.key === 'ArrowLeft') showCarouselSlide(activeSlideIdx - 1);
+          if (e.key === 'ArrowRight') showCarouselSlide(activeSlideIdx + 1);
+        }
+      });
+    })();
+  </script>
+  
+  
+  
+
+  
+  
+  
+  
+</body>
+</html>

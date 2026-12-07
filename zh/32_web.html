@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>关于本站 | 征服美洲大中华区游戏平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="../image/favicon.ico" type="image/x-icon" />
+  <link rel="Bookmark" href="../image/favicon.ico" />
+  <link href="../style.css" rel="stylesheet"/>
+  <style>
+
+    /* ---------- Modern inner-page layout ---------- */
+    .textured-frame .frame-inner-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 26px;
+    }
+
+    .page-toc-sidebar {
+      flex: 0 0 232px;
+      width: 232px;
+      position: sticky;
+      top: 62px;
+      z-index: 15;
+      background: linear-gradient(180deg, rgba(42,23,12,0.95), rgba(16,9,5,0.97));
+      border: 1px solid rgba(197,155,67,0.42);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,224,150,0.16);
+      padding: 14px 12px 16px;
+      max-height: calc(100vh - 84px);
+      display: flex;
+      flex-direction: column;
+    }
+    .page-toc-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 10px; margin-bottom: 10px;
+      border-bottom: 1px solid rgba(197,155,67,0.34);
+    }
+    .page-toc-title {
+      font: 700 0.95rem 'Noto Serif SC', serif;
+      letter-spacing: 0.08em; color: #f4d68c;
+    }
+    .page-toc-toggle {
+      display: none; align-items: center; gap: 5px;
+      background: linear-gradient(180deg, #54321a, #2b160b);
+      border: 1px solid #c59b43; color: #f4d68c;
+      font: 600 0.74rem 'Noto Serif SC', serif;
+      padding: 4px 9px; cursor: pointer;
+    }
+    .page-toc-list {
+      list-style: none; margin: 0; padding: 0 2px 0 0;
+      display: flex; flex-direction: column; gap: 3px;
+      overflow-y: auto;
+    }
+    .page-toc-list::-webkit-scrollbar { width: 5px; }
+    .page-toc-list::-webkit-scrollbar-thumb { background: rgba(197,155,67,0.45); }
+    .page-toc-link {
+      display: block; padding: 7px 10px;
+      color: #e4d4b3; text-decoration: none !important;
+      font: 600 0.87rem/1.35 'Noto Serif SC', serif;
+      border-left: 2px solid transparent; border-radius: 0 3px 3px 0;
+      transition: background .18s ease, color .18s ease, border-color .18s ease, padding-left .18s ease;
+    }
+    .page-toc-link:hover { background: rgba(197,155,67,0.12); color: #f4d68c; padding-left: 13px; }
+    .page-toc-link.active { background: linear-gradient(90deg, rgba(197,155,67,0.24), rgba(197,155,67,0.04)); border-left-color: #f4d68c; color: #fff2cf; }
+
+    .page-main { flex: 1 1 0; min-width: 0; }
+    .page-head { position: relative; padding: 4px 0 16px; margin-bottom: 24px; border-bottom: 1px solid rgba(197,155,67,0.3); }
+    .page-head::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 78px; height: 2px; background: linear-gradient(90deg, var(--gold-bright), transparent); }
+    .page-eyebrow { display: inline-block; font: 700 0.7rem 'Cinzel', 'Noto Serif SC', serif; letter-spacing: 0.18em; color: var(--gold-mid); margin-bottom: 8px; }
+    .page-title { font: 700 clamp(1.6rem, 3vw, 2.15rem)/1.25 'Noto Serif SC', serif; color: var(--gold-bright); letter-spacing: 0.05em; }
+    .page-lead { color: var(--parchment-muted); font-size: 0.94rem; margin-top: 10px; line-height: 1.8; }
+
+    .content-section { scroll-margin-top: 82px; margin-bottom: 34px; }
+    .section-heading {
+      font: 700 1.16rem 'Noto Serif SC', serif;
+      color: #f4d68c !important;
+      margin: 0 0 14px;
+      padding: 7px 0 9px 15px;
+      border-left: 3px solid var(--gold-mid);
+      border-bottom: 1px dotted rgba(197,155,67,0.32);
+    }
+    .game-lead { font-family: 'Noto Serif SC', serif; font-size: 0.96rem; line-height: 1.95; color: var(--parchment-text) !important; margin: 0 0 14px; }
+    .game-lead b { color: #f4d68c !important; }
+    .info-note {
+      margin: 18px 0; padding: 13px 16px 13px 42px; position: relative;
+      border: 1px solid rgba(197,155,67,0.35); border-left: 3px solid var(--gold-mid);
+      border-radius: 0 4px 4px 0;
+      background: linear-gradient(90deg, rgba(197,155,67,0.12), rgba(197,155,67,0.02));
+      color: var(--parchment-text) !important; font-size: 0.9rem; line-height: 1.85;
+    }
+    .info-note::before {
+      content: 'i'; position: absolute; left: 14px; top: 13px;
+      width: 19px; height: 19px; border: 1px solid var(--gold-mid); border-radius: 50%;
+      color: #f4d68c; font: italic 700 0.75rem/17px 'Cinzel', serif; text-align: center;
+    }
+
+    .timeline { position: relative; margin: 18px 0 8px; padding-left: 26px; }
+    .timeline::before { content: ''; position: absolute; left: 7px; top: 4px; bottom: 4px; width: 1px; background: linear-gradient(180deg, var(--gold-mid), rgba(197,155,67,0.12)); }
+    .timeline-item { position: relative; margin-bottom: 18px; padding: 14px 16px 14px 18px; border: 1px solid rgba(197,155,67,0.3); border-radius: 4px; background: linear-gradient(180deg, rgba(45,25,14,0.58), rgba(18,10,5,0.72)); }
+    .timeline-item::before { content: ''; position: absolute; left: -24px; top: 20px; width: 11px; height: 11px; border-radius: 50%; background: #f4d68c; box-shadow: 0 0 0 4px rgba(197,155,67,0.16); }
+    .timeline-year { display: inline-block; margin-right: 10px; padding: 2px 9px; border: 1px solid rgba(197,155,67,0.5); border-radius: 3px; color: #f4d68c; font: 700 0.78rem 'Cinzel', 'Noto Serif SC', serif; }
+    .timeline-title { display: inline; font: 700 1rem 'Noto Serif SC', serif; color: #fff2cf; }
+    .timeline-item p { margin: 9px 0 0; font-size: 0.92rem; line-height: 1.85; color: var(--parchment-text) !important; }
+
+    .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin: 16px 0 4px; }
+    .info-card { padding: 15px 17px; border: 1px solid rgba(197,155,67,0.3); border-radius: 4px; background: linear-gradient(180deg, rgba(45,25,14,0.58), rgba(18,10,5,0.72)); }
+    .info-card h3 { margin: 0 0 8px; font: 700 1rem 'Noto Serif SC', serif; color: #f4d68c !important; }
+    .info-card p { margin: 0; font-size: 0.9rem; line-height: 1.85; color: var(--parchment-text) !important; }
+
+    .link-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 16px; }
+    .link-card {
+      display: block; padding: 12px 15px;
+      border: 1px solid rgba(197,155,67,0.32); border-radius: 4px;
+      background: linear-gradient(180deg, rgba(45,25,14,0.6), rgba(18,10,5,0.74));
+      text-decoration: none !important;
+      transition: border-color .18s ease, background .18s ease, transform .18s ease;
+    }
+    .link-card:hover { border-color: #f4d68c; background: rgba(197,155,67,0.14); transform: translateY(-1px); }
+    .link-card strong { display: block; color: #f4d68c; font: 700 0.94rem 'Noto Serif SC', serif; margin-bottom: 4px; }
+    .link-card span { display: block; color: var(--parchment-muted); font-size: 0.78rem; line-height: 1.5; word-break: break-all; }
+    .link-group-title { margin: 22px 0 8px; font: 700 0.98rem 'Noto Serif SC', serif; color: #f4d68c; }
+
+    .section-nav { margin-top: 34px; padding-top: 18px; border-top: 1px solid rgba(197,155,67,0.28); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .section-nav a {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px; color: var(--gold-bright) !important;
+      border: 1px solid rgba(197,155,67,0.45); border-radius: 3px;
+      background: linear-gradient(180deg, rgba(84,50,26,0.55), rgba(43,22,11,0.7));
+      text-decoration: none !important; font: 600 0.9rem 'Noto Serif SC', serif;
+      transition: background .18s ease, color .18s ease, transform .18s ease;
+    }
+    .section-nav a:hover { color: #fff2cf !important; background: rgba(197,155,67,0.24); transform: translateY(-1px); }
+
+    @media (max-width: 1080px) {
+      .textured-frame .frame-inner-body { flex-direction: column; gap: 16px; }
+      .page-toc-sidebar { flex: none; width: 100%; max-height: none; position: sticky; top: 44px; padding: 8px 12px; }
+      .page-toc-toggle { display: inline-flex; }
+      .page-toc-list { display: none; max-height: 240px; margin-top: 8px; }
+      .page-toc-sidebar.is-expanded .page-toc-list { display: flex; }
+      .content-section { scroll-margin-top: 96px; }
+      .info-grid, .link-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="bg-slideshow" id="bgSlideshow" aria-hidden="true">
+    <div class="bg-slide active" style="background-image: url('../image/bg/ac.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('../image/bg/acr.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('../image/bg/acfb.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('../image/bg/acdn.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('../image/bg/ew1.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('../image/bg/ew2.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('../image/bg/ew3.jpg');"></div>
+  </div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <div class="portal-wrapper">
+    <header class="top-brand-header" id="topBrandHeader">
+      <a href="../index.html" class="logo-link" title="Back to Main Screen">
+        <img class="top-logo-img" src="../image/bg/ac_logo.png" alt="American Conquest" />
+      </a>
+    </header>
+    <div class="action-bar-spacer" id="actionBarSpacer"></div>
+
+    <nav class="action-bar-container" id="actionBarContainer" aria-label="Main Portal Navigation">
+      <div class="action-bar">
+        <ul class="nav-list" id="actionNavList">
+          <li class="nav-item"><a href="main.html" data-dossier="overview" class="nav-trigger"><span>主页</span></a></li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>征服美洲 系列</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="11_acr.html"><span>征服美洲 重制版</span></a></li>
+              <li><a class="dropdown-link" href="12_gold.html"><span>征服美洲：黄金版</span></a></li>
+              <li><a class="dropdown-link" href="13_acold.html"><span>原版 征服美洲 系列</span></a></li>
+              <li><a class="dropdown-link" href="guide/index.html"><span>游戏教程</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>欧洲战争 系列</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="21_ew1.html"><span>欧洲战争：拿破仑</span></a></li>
+              <li><a class="dropdown-link" href="22_ew2.html"><span>欧洲战争 2：理性时代</span></a></li>
+              <li><a class="dropdown-link" href="23_ew3.html"><span>欧洲战争 3：血与铁</span></a></li>
+              <li><a class="dropdown-link" href="24_ewguide.html"><span>战术与策略指南</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>关于</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="31_gsc.html"><span>游戏开发历史</span></a></li>
+              <li><a class="dropdown-link" href="32_web.html"><span>关于本站</span><span class="tag">&#10004;</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="content-stage">
+      <div class="textured-frame">
+        <div class="frame-edges" aria-hidden="true">
+          <span class="edge-top"></span><span class="edge-bottom"></span>
+          <span class="edge-left"></span><span class="edge-right"></span>
+          <span class="corner-tl"></span><span class="corner-tr"></span>
+          <span class="corner-bl"></span><span class="corner-br"></span>
+        </div>
+        <div class="frame-inner-body">
+<aside class="page-toc-sidebar" id="pageTocSidebar" aria-label="目录">
+  <div class="page-toc-header">
+    <span class="page-toc-title">目录</span>
+    <button class="page-toc-toggle" id="pageTocToggle" type="button" aria-expanded="false" aria-controls="pageTocList">章节 <span id="pageTocCaret">&#9662;</span></button>
+  </div>
+  <ul class="page-toc-list" id="pageTocList">
+    <li><a class="page-toc-link" href="#mission">关于本站</a></li>
+    <li><a class="page-toc-link" href="#histort">中国玩家社群历史</a></li>
+    <li><a class="page-toc-link" href="#legal">版权与声明</a></li>
+  </ul>
+</aside>
+          <div class="page-main">
+
+<section class="content-section" id="mission">
+  <h2 class="section-heading">征服美洲大中华区游戏平台</h2>
+  <p class="game-lead">征服美洲大中华区游戏平台 网站是玩家自建的一个用于分享、传播、推广征服美洲游戏的网站，在此玩家可以下载到所有版本的征服美洲游戏，查看游戏教程、数据等。征服美洲作为一款在中国地区受众不大的游戏，从2003年游戏发售时发展到现在，玩家群体经历过风风雨雨，曾经的论坛也因一些原因无法再访问。创建本站旨在给玩家带来更好的游戏体验与下载平台，欢迎加入征服美洲联机游戏群：602408074 或 加入 Discord 群组，与其他玩家共同交流、联机、讨论经验。</p>
+ 
+</section>
+
+
+
+
+
+
+<section class="content-section" id="histort">
+  <h2 class="section-heading">中国玩家社群历史</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <span class="timeline-year">2007—2010</span><span class="timeline-title">American Conquest 《征服美洲》论坛 </span>
+      <p>2007年，玩家 饭大 依托 浙江TOP免费论坛 系统搭建了 American Conquest 《征服美洲》论坛 ，吸引大量玩家，最大日活跃数达 10000 人次。然而随着其他游戏冲击及游戏版本在 Windows 7、Windows 10 等 操作系统上运行存在BUG，后期玩家数量逐渐减少。2010年，浙江TOP免费论坛 关闭，导致论坛停止运营。
+	  </p>
+    </div>
+	 <div class="timeline-item">
+      <span class="timeline-year">2013</span><span class="timeline-title">征服美洲大中华区游戏平台 创建</span>
+	  <section class="game-hero-banner">
+            <div><p class="game-lead">2013年，玩家 shiunghanching 创建了 征服美洲大中华区游戏平台，旨在推广和分享当时可玩的 征服美洲、征服美洲：反击、征服美洲：分裂的国家 三个游戏版本。</p>
+            </div>
+            <div class="game-cover-card" data-zoom-src="../image/32_web/2013.jpg" data-zoom-caption="2013 · 平台创建">
+              <img src="../image/32_web/2013_min.jpg" alt="2013" />
+            </div>
+          </section>
+    </div>
+    <div class="timeline-item">
+      <span class="timeline-year">2018</span><span class="timeline-title">征服美洲大中华区游戏平台 改版更新</span>
+	  <section class="game-hero-banner">
+            <div><p class="game-lead">2018年，征服美洲大中华区游戏平台 更新，页面版本重新升级，并更新了大量游戏教程、战役教程、MOD教程、补丁等内容。</p>
+            </div>
+            <div class="game-cover-card" data-zoom-src="../image/32_web/2018.jpg" data-zoom-caption="2018 · 网站改版">
+              <img src="../image/32_web/2018_min.jpg" alt="2018" />
+            </div>
+          </section>
+</div>
+    <div class="timeline-item">
+      <span class="timeline-year">2020</span><span class="timeline-title">征服美洲大中华区游戏平台 更新 征服美洲：黄金版</span>
+      <section class="game-hero-banner">
+            <div><p class="game-lead">2020年，征服美洲大中华区游戏平台 发布 征服美洲：黄金版，玩家 shiunghanching 同时也在 Bilibili 等平台大力推广，国内 征服美洲玩家社群迎来新一轮热潮。</p>
+            </div>
+            <div class="game-cover-card" data-zoom-src="../image/32_web/2020.jpg" data-zoom-caption="2020 · 黄金版发布">
+              <img src="../image/32_web/2020.jpg_min" alt="2020" />
+            </div>
+          </section>
+</div>
+  
+    <div class="timeline-item">
+      <span class="timeline-year">2026</span><span class="timeline-title">征服美洲大中华区游戏平台 最新更新</span>
+      <section class="game-hero-banner">
+            <div><p class="game-lead">2026年，征服美洲大中华区游戏平台 更新，主推 征服美洲 重制版 、征服美洲：黄金版 及 欧洲战争 系列游戏。</p>
+            </div>
+            <div class="game-cover-card" data-zoom-src="../image/32_web/2026.jpg" data-zoom-caption="2026 · 最新更新">
+              <img src="../image/32_web/2026_min.jpg" alt="2026" />
+            </div>
+          </section>
+</div> 
+  
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+<section class="content-section" id="legal">
+  <h2 class="section-heading">版权与声明</h2>
+  <p class="game-lead">American Conquest 系列及相关商标归 GSC Game World、CDV Software Entertainment 及其他权利方所有。本站为非官方玩家资料站，与上述公司没有隶属或代理关系。</p>
+  <p class="game-lead">建议通过 Steam 与 GOG 等正规渠道购买游戏，以支持开发者与后续的社区项目。本站提供的外部链接仅作信息导航，不保证第三方站点内容的准确性或持续可用性。</p>
+</section>
+
+
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="图片放大查看">
+    <div class="lightbox-frame">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="放大的图片" />
+    </div>
+    <div class="lightbox-controls">
+      <button class="btn-rts-bronze" id="lightboxPrevBtn" type="button">&#10094; 前一张</button>
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+      <button class="btn-rts-bronze" id="lightboxNextBtn" type="button">后一张 &#10095;</button>
+      <button class="btn-rts-bronze primary" id="lightboxCloseBtn" type="button">关闭 [ESC]</button>
+    </div>
+  </div>
+
+  <div id="site-footer"></div><script src="footer.js"></script>
+  <script>
+  
+  
+  
+  
+  
+  
+  
+  
+    (function () {
+      const bgSlides = Array.from(document.querySelectorAll('#bgSlideshow .bg-slide'));
+      let currentBg = 0;
+      if (bgSlides.length > 1) {
+        setInterval(() => {
+          bgSlides[currentBg].classList.remove('active');
+          currentBg = (currentBg + 1) % bgSlides.length;
+          void bgSlides[currentBg].offsetWidth;
+          bgSlides[currentBg].classList.add('active');
+        }, 7000);
+      }
+
+      const topHeader = document.getElementById('topBrandHeader');
+      const actionBar = document.getElementById('actionBarContainer');
+      const spacer = document.getElementById('actionBarSpacer');
+      function updateStickyHeader() {
+        const triggerOffset = topHeader ? topHeader.offsetHeight : 100;
+        if (window.scrollY >= triggerOffset) {
+          if (!document.body.classList.contains('is-scrolled')) {
+            if (spacer && actionBar) spacer.style.height = actionBar.offsetHeight + 'px';
+            document.body.classList.add('is-scrolled');
+          }
+        } else if (document.body.classList.contains('is-scrolled')) {
+          document.body.classList.remove('is-scrolled');
+          if (spacer) spacer.style.height = '0px';
+        }
+      }
+      window.addEventListener('scroll', updateStickyHeader, { passive: true });
+      window.addEventListener('resize', () => {
+        if (document.body.classList.contains('is-scrolled') && spacer && actionBar) {
+          spacer.style.height = actionBar.offsetHeight + 'px';
+        }
+      });
+      updateStickyHeader();
+
+      const navItems = Array.from(document.querySelectorAll('#actionNavList .nav-item'));
+      navItems.forEach((item) => {
+        const trigger = item.querySelector('.nav-trigger');
+        if (!trigger) return;
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = item.classList.contains('open');
+          navItems.forEach((n) => n.classList.remove('open'));
+          if (!isOpen) item.classList.add('open');
+        });
+      });
+      document.addEventListener('click', () => navItems.forEach((n) => n.classList.remove('open')));
+
+      const tocSidebar = document.getElementById('pageTocSidebar');
+      const tocToggle = document.getElementById('pageTocToggle');
+      const tocCaret = document.getElementById('pageTocCaret');
+      if (tocToggle && tocSidebar) {
+        tocToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const expanded = tocSidebar.classList.toggle('is-expanded');
+          tocToggle.setAttribute('aria-expanded', String(expanded));
+          if (tocCaret) tocCaret.textContent = expanded ? '\u25B2' : '\u25BC';
+        });
+      }
+
+      const zoomItems = Array.from(document.querySelectorAll('[data-zoom-src]'));
+      const lightbox = document.getElementById('imageLightbox');
+      if (lightbox && zoomItems.length) {
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const prevBtn = document.getElementById('lightboxPrevBtn');
+        const nextBtn = document.getElementById('lightboxNextBtn');
+        const closeBtn = document.getElementById('lightboxCloseBtn');
+        let lightboxIndex = 0;
+
+        function renderLightbox() {
+          const item = zoomItems[lightboxIndex];
+          const caption = item.getAttribute('data-zoom-caption') || '图片';
+          lightboxImg.src = item.getAttribute('data-zoom-src');
+          lightboxImg.alt = caption;
+          lightboxCaption.textContent = caption + '（' + (lightboxIndex + 1) + ' / ' + zoomItems.length + '）';
+          const multiple = zoomItems.length > 1;
+          prevBtn.style.display = multiple ? 'inline-flex' : 'none';
+          nextBtn.style.display = multiple ? 'inline-flex' : 'none';
+        }
+        function openLightbox(index) {
+          lightboxIndex = index;
+          renderLightbox();
+          lightbox.classList.add('open');
+        }
+        function closeLightbox() {
+          lightbox.classList.remove('open');
+        }
+        function stepLightbox(delta) {
+          lightboxIndex = (lightboxIndex + delta + zoomItems.length) % zoomItems.length;
+          renderLightbox();
+        }
+
+        zoomItems.forEach((item, index) => {
+          item.addEventListener('click', () => openLightbox(index));
+        });
+        prevBtn.addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(-1); });
+        nextBtn.addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(1); });
+        closeBtn.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox || e.target.classList.contains('lightbox-frame')) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (!lightbox.classList.contains('open')) return;
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowLeft') stepLightbox(-1);
+          if (e.key === 'ArrowRight') stepLightbox(1);
+        });
+      }
+
+      const links = Array.from(document.querySelectorAll('.page-toc-link'));
+      const targets = links.map((a) => ({ link: a, el: document.getElementById(a.getAttribute('href').slice(1)) })).filter((x) => x.el);
+      function highlightSection() {
+        const offset = window.innerWidth <= 1080 ? 120 : 100;
+        let active = null;
+        targets.forEach((item) => {
+          if (item.el.getBoundingClientRect().top <= offset) active = item.link;
+        });
+        links.forEach((a) => a.classList.toggle('active', a === active));
+      }
+      if (targets.length) {
+        window.addEventListener('scroll', highlightSection, { passive: true });
+        highlightSection();
+      }
+    })();
+	
+	
+	
+	
+	
+  </script></body>
+</html>

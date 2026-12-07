@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4.3 欧洲国家战术 | 游戏教程详解 | 征服美洲大中华区游戏平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="guide/favicon.ico" type="image/x-icon" />
+  <link rel="Bookmark" href="guide/favicon.ico" />
+  <link href="../../style.css" rel="stylesheet"/>
+  <style>
+    /* ---------- 现代教程排版 ---------- */
+    .textured-frame .frame-inner-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 26px;
+    }
+
+    .guide-toc-sidebar {
+      flex: 0 0 234px;
+      width: 234px;
+      position: sticky;
+      top: 62px;
+      z-index: 15;
+      background: linear-gradient(180deg, rgba(42, 23, 12, 0.95), rgba(16, 9, 5, 0.97));
+      border: 1px solid rgba(197, 155, 67, 0.42);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,224,150,0.16);
+      padding: 14px 12px 16px;
+      max-height: calc(100vh - 84px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .guide-toc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(197,155,67,0.34);
+    }
+
+    .guide-toc-brand {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #f4d68c;
+      text-decoration: none !important;
+    }
+    .guide-toc-brand:hover { color: #fff2cf; }
+
+    .guide-toc-toggle {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(180deg, #54321a, #2b160b);
+      border: 1px solid #c59b43;
+      color: #f4d68c;
+      font: 600 0.74rem 'Noto Serif SC', serif;
+      padding: 4px 9px;
+      cursor: pointer;
+    }
+
+    .guide-toc-groups { overflow-y: auto; padding-right: 3px; }
+    .guide-toc-groups::-webkit-scrollbar { width: 5px; }
+    .guide-toc-groups::-webkit-scrollbar-thumb { background: rgba(197,155,67,0.45); }
+
+    .guide-toc-chapter { border-bottom: 1px dotted rgba(197,155,67,0.22); }
+    .guide-toc-chapter:last-child { border-bottom: none; }
+    .guide-toc-chapter > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 6px;
+      color: #d9c39b;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: color .18s ease, background .18s ease;
+    }
+    .guide-toc-chapter > summary::-webkit-details-marker { display: none; }
+    .guide-toc-chapter > summary:hover { color: #f4d68c; background: rgba(197,155,67,0.1); }
+    .guide-toc-chapter[open] > summary { color: #f4d68c; }
+    .toc-chapter-index {
+      flex: 0 0 auto;
+      width: 24px; height: 24px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(197,155,67,0.5);
+      border-radius: 50%;
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+    }
+    .toc-chapter-label { flex: 1 1 auto; line-height: 1.3; }
+    .toc-chapter-caret { font-size: 0.6rem; color: var(--gold-mid); transition: transform .18s ease; }
+    .guide-toc-chapter[open] .toc-chapter-caret { transform: rotate(180deg); }
+
+    .guide-toc-list {
+      list-style: none;
+      margin: 0 0 8px;
+      padding: 0 0 0 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .guide-toc-link {
+      display: block;
+      padding: 5px 9px;
+      color: #e4d4b3;
+      text-decoration: none !important;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.86rem;
+      line-height: 1.35;
+      border-left: 2px solid transparent;
+      border-radius: 0 3px 3px 0;
+      transition: background .18s ease, color .18s ease, border-color .18s ease, padding-left .18s ease;
+    }
+    .guide-toc-link:hover { background: rgba(197,155,67,0.12); color: #f4d68c; padding-left: 12px; }
+    .guide-toc-link.current {
+      background: linear-gradient(90deg, rgba(197,155,67,0.24), rgba(197,155,67,0.04));
+      border-left-color: #f4d68c;
+      color: #fff2cf;
+      font-weight: 700;
+    }
+    .guide-toc-sublist { list-style: none; margin: 2px 0 6px; padding: 0 0 0 15px; }
+    .guide-toc-sublink {
+      display: block;
+      padding: 3px 8px;
+      color: #bda982;
+      text-decoration: none !important;
+      font-size: 0.79rem;
+      line-height: 1.3;
+      border-left: 1px solid rgba(197,155,67,0.22);
+      transition: color .18s ease, background .18s ease;
+    }
+    .guide-toc-sublink:hover, .guide-toc-sublink.active { color: #f4d68c; background: rgba(197,155,67,0.12); }
+
+    .guide-main-content { flex: 1 1 0; min-width: 0; }
+    .guide-page-head {
+      position: relative;
+      padding: 4px 0 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(197,155,67,0.3);
+    }
+    .guide-page-head::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -1px;
+      width: 74px; height: 2px;
+      background: linear-gradient(90deg, var(--gold-bright), transparent);
+    }
+    .guide-eyebrow {
+      display: inline-block;
+      font-family: 'Cinzel', 'Noto Serif SC', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      color: var(--gold-mid);
+      margin-bottom: 7px;
+      text-transform: uppercase;
+    }
+    .guide-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(1.55rem, 3vw, 2.1rem);
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.25;
+      letter-spacing: 0.05em;
+    }
+    .guide-chapter { color: var(--parchment-muted); font-size: 0.9rem; margin-top: 8px; line-height: 1.7; }
+
+    .guide-body {
+      font-family: 'Noto Serif SC', serif;
+      color: var(--parchment-text) !important;
+      font-size: 0.98rem;
+      line-height: 1.9;
+    }
+    .guide-body div, .guide-body p, .guide-body td, .guide-body th, .guide-body span { color: var(--parchment-text) !important; }
+    .guide-body font { color: inherit !important; }
+    .guide-body a, .guide-body a:link, .guide-body a:visited,
+    .guide-body a:hover, .guide-body a:active {
+      color: var(--gold-bright) !important;
+      text-decoration: none !important;
+      border-bottom: none !important;
+      background-image: none !important;
+    }
+    .guide-body a:hover { color: #fff2cf !important; }
+    .guide-body img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid rgba(197,155,67,0.38);
+      border-radius: 4px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+      background: #0d0704;
+      vertical-align: middle;
+    }
+    .guide-body img.guide-figure {
+      display: block;
+      margin: 18px auto 22px;
+      padding: 7px;
+      border: 1px solid rgba(197,155,67,0.45);
+      background: linear-gradient(180deg, rgba(45,25,14,0.65), rgba(20,11,6,0.8));
+    }
+    .guide-body h3.guide-anchor-title, .guide-body h3.guide-section-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #f4d68c !important;
+      margin: 30px 0 12px;
+      padding: 7px 0 8px 14px;
+      border-left: 3px solid var(--gold-mid);
+      border-bottom: 1px dotted rgba(197,155,67,0.3);
+      scroll-margin-top: 78px;
+      line-height: 1.4;
+    }
+    .guide-body h3.guide-section-title { font-size: 1.2rem; text-align: center; border-left: none; padding-left: 0; }
+    .guide-body .mulu1, .guide-body .mulu2, .guide-body .mulu3 {
+      border-bottom: 1px dotted rgba(197,155,67,0.28);
+      padding: 6px 4px;
+    }
+    .guide-body .mulu1 { margin-top: 14px; font-weight: 700; color: var(--gold-bright) !important; }
+    .guide-body .mulu2 { padding-left: 30px; }
+    .guide-body .mulu3 { padding-left: 56px; font-size: 0.94rem; color: var(--parchment-muted) !important; }
+    .guide-body .kuangguide,
+    .guide-body .panel, .guide-body .panel-default {
+      background: linear-gradient(180deg, rgba(45,25,14,0.72), rgba(22,12,7,0.85));
+      border: 1px solid rgba(154,116,48,0.42);
+      border-radius: 4px;
+      padding: 14px 16px;
+      margin: 16px 0;
+      box-shadow: inset 0 1px 0 rgba(255,224,150,0.12);
+    }
+    .guide-body .panel-heading { padding: 0; }
+    .guide-body .panel-title { margin: 0; }
+    .guide-body .panel-body { padding: 8px 0; }
+    .guide-body hr { border: none; border-top: 1px dotted rgba(197,155,67,0.35); margin: 20px 0; }
+
+    .guide-note {
+      margin: 18px 0;
+      padding: 13px 16px 13px 42px;
+      position: relative;
+      border: 1px solid rgba(197,155,67,0.35);
+      border-left: 3px solid var(--gold-mid);
+      border-radius: 0 4px 4px 0;
+      background: linear-gradient(90deg, rgba(197,155,67,0.12), rgba(197,155,67,0.02));
+      color: var(--parchment-text) !important;
+      font-size: 0.94rem;
+      line-height: 1.8;
+    }
+    .guide-note::before {
+      content: 'i';
+      position: absolute;
+      left: 14px; top: 13px;
+      width: 19px; height: 19px;
+      border: 1px solid var(--gold-mid);
+      border-radius: 50%;
+      color: #f4d68c;
+      font: italic 700 0.75rem/17px 'Cinzel', serif;
+      text-align: center;
+    }
+    .guide-nav {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-top: 32px; padding-top: 18px;
+      border-top: 1px solid rgba(197,155,67,0.28);
+      flex-wrap: wrap;
+    }
+    .guide-nav a {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px;
+      color: var(--gold-bright) !important;
+      border: 1px solid rgba(197,155,67,0.45);
+      border-radius: 3px;
+      background: linear-gradient(180deg, rgba(84,50,26,0.55), rgba(43,22,11,0.7));
+      text-decoration: none !important;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.9rem;
+      transition: background .18s ease, color .18s ease, transform .18s ease;
+    }
+    .guide-nav a:hover { color: #fff2cf !important; background: rgba(197,155,67,0.24); transform: translateY(-1px); }
+
+    /* ---------- 教程目录卡片 ---------- */
+    .guide-intro {
+      padding: 16px 18px;
+      border: 1px solid rgba(197,155,67,0.28);
+      border-radius: 4px;
+      background: linear-gradient(180deg, rgba(45,25,14,0.6), rgba(20,11,6,0.7));
+      margin-bottom: 22px;
+    }
+    .guide-intro p { margin: 0 0 8px; line-height: 1.9; }
+    .guide-intro p:last-child { margin-bottom: 0; }
+    .chapter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .chapter-card {
+      border: 1px solid rgba(197,155,67,0.34);
+      border-radius: 5px;
+      background: linear-gradient(180deg, rgba(45,25,14,0.62), rgba(18,10,5,0.8));
+      box-shadow: inset 0 1px 0 rgba(255,224,150,0.1);
+      overflow: hidden;
+    }
+    .chapter-card-head {
+      display: flex; align-items: center; gap: 12px;
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(197,155,67,0.28);
+      background: linear-gradient(90deg, rgba(197,155,67,0.16), transparent);
+    }
+    .chapter-card-num {
+      flex: 0 0 auto;
+      width: 34px; height: 34px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(197,155,67,0.55);
+      border-radius: 4px;
+      color: #f4d68c;
+      font: 700 0.9rem 'Cinzel', 'Noto Serif SC', serif;
+    }
+    .chapter-card-title { font: 700 1.02rem 'Noto Serif SC', serif; color: #f4d68c; }
+    .chapter-card-body { padding: 8px 16px 14px; }
+    .chapter-card-body a {
+      display: inline-block;
+      margin: 4px 12px 4px 0;
+      color: #e4d4b3;
+      text-decoration: none !important;
+      font-size: 0.92rem;
+      border-bottom: 1px dotted rgba(197,155,67,0.3);
+      padding: 2px 0;
+      transition: color .18s ease;
+    }
+    .chapter-card-body a:hover { color: #fff2cf; border-bottom-color: #f4d68c; }
+    .chapter-card-body .sub-links { color: var(--parchment-muted); font-size: 0.81rem; margin: -2px 0 8px; }
+    .chapter-card-body .sub-links a { font-size: 0.81rem; color: var(--parchment-muted); margin-right: 9px; border: none; }
+    .chapter-card-body .sub-links a:hover { color: #f4d68c; }
+    .cover-gallery { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(197,155,67,0.25); }
+    .cover-gallery figure { margin: 0; text-align: center; }
+    .cover-gallery img { width: 118px; height: auto; border: 1px solid rgba(197,155,67,0.4); border-radius: 3px; box-shadow: 0 6px 14px rgba(0,0,0,0.7); }
+    .cover-gallery figcaption { margin-top: 6px; color: var(--parchment-muted); font-size: 0.76rem; }
+
+    @media (max-width: 1080px) {
+      .textured-frame .frame-inner-body { flex-direction: column; gap: 16px; }
+      .guide-toc-sidebar {
+        flex: none; width: 100%; max-height: none; position: sticky; top: 44px; padding: 8px 12px;
+      }
+      .guide-toc-toggle { display: inline-flex; }
+      .guide-toc-groups { display: none; max-height: 260px; margin-top: 8px; }
+      .guide-toc-sidebar.is-expanded .guide-toc-groups { display: block; }
+      .guide-body h3.guide-anchor-title, .guide-body h3.guide-section-title { scroll-margin-top: 96px; }
+      .chapter-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="bg-slideshow" id="bgSlideshow" aria-hidden="true">
+    <div class="bg-slide active" style="background-image: url('guide/ac.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('guide/acfb.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('guide/acdn.jpg');"></div>
+  </div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <div class="portal-wrapper">
+    <header class="top-brand-header" id="topBrandHeader">
+      <a href="../../index.html" class="logo-link" title="返回主界面">
+        <img class="top-logo-img" alt=" 征服美洲 " src="guide/ac_logo.png" />
+      </a>
+    </header>
+    <div class="action-bar-spacer" id="actionBarSpacer"></div>
+
+    <nav class="action-bar-container" id="actionBarContainer" aria-label="主站导航">
+      <div class="action-bar">
+        <ul class="nav-list" id="actionNavList">
+          <li class="nav-item"><a href="../main.html" data-dossier="overview" class="nav-trigger"><span>主页</span></a></li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>征服美洲 系列</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="../11_acr.html"><span>征服美洲 重制版</span></a></li>
+              <li><a class="dropdown-link" href="../12_gold.html"><span>征服美洲：黄金版</span></a></li>
+              <li><a class="dropdown-link" href="../13_acold.html"><span>原版 征服美洲 系列</span></a></li>
+              <li><a class="dropdown-link" href="index.html"><span>游戏教程</span><span class="tag">&#10004;</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>欧洲战争 系列</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="../21_ew1.html"><span>欧洲战争： 拿破仑</span></a></li>
+              <li><a class="dropdown-link" href="../22_ew2.html"><span>欧洲战争 2： 理性时代</span></a></li>
+              <li><a class="dropdown-link" href="../23_ew3.html"><span>欧洲战争 3： 血与铁</span></a></li>
+              <li><a class="dropdown-link" href="../24_ewguide.html"><span>战术与策略指南</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>关于</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="../31_gsc.html"><span>游戏开发历史</span></a></li>
+              <li><a class="dropdown-link" href="../32_web.html"><span>关于本站</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="content-stage">
+      <div class="textured-frame">
+        <div class="frame-edges" aria-hidden="true">
+          <span class="edge-top"></span><span class="edge-bottom"></span>
+          <span class="edge-left"></span><span class="edge-right"></span>
+          <span class="corner-tl"></span><span class="corner-tr"></span>
+          <span class="corner-bl"></span><span class="corner-br"></span>
+        </div>
+
+        <div class="frame-inner-body">
+<aside class="guide-toc-sidebar" id="guideTocSidebar" aria-label="教程目录">
+  <div class="guide-toc-header">
+    <a class="guide-toc-brand" href="index.html">游戏教程详解</a>
+    <button class="guide-toc-toggle" id="guideTocToggle" type="button" aria-expanded="false" aria-controls="guideTocGroups">目录 <span id="guideTocCaret">▼</span></button>
+  </div>
+  <div class="guide-toc-groups" id="guideTocGroups">
+    <details class="guide-toc-chapter">
+      <summary><span class="toc-chapter-index">1</span><span class="toc-chapter-label">第一章 了解游戏模式</span><span class="toc-chapter-caret">▼</span></summary>
+      <ul class="guide-toc-list">
+        <li><a class="guide-toc-link" href="guide1-1.html">1.1 游戏主菜单</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-2.html">1.2 单人游戏</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-3.html">1.3 多人游戏</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-4.html">1.4 加载游戏</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-5.html">1.5 选项</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-6.html">1.6 编辑器</a>
+        </li>
+      </ul>
+    </details>
+    <details class="guide-toc-chapter">
+      <summary><span class="toc-chapter-index">2</span><span class="toc-chapter-label">第二章 游戏界面介绍</span><span class="toc-chapter-caret">▼</span></summary>
+      <ul class="guide-toc-list">
+        <li><a class="guide-toc-link" href="guide2-1.html">2.1 游戏界面一览</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide2-2.html">2.2 单位与建筑介绍</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide2-3.html">2.3 单位与建筑操作界面</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide2-4.html">2.4 信息界面</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide2-5.html">2.5 得分统计表</a>
+        </li>
+      </ul>
+    </details>
+    <details class="guide-toc-chapter">
+      <summary><span class="toc-chapter-index">3</span><span class="toc-chapter-label">第三章 游戏操作方法</span><span class="toc-chapter-caret">▼</span></summary>
+      <ul class="guide-toc-list">
+        <li><a class="guide-toc-link" href="guide3-1.html">3.1 行动指示</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-2.html">3.2 建造建筑</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-3.html">3.3 创建农民并获取资源</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-4.html">3.4 训练军事单位及操作</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-5.html">3.5 强化与升级</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-6.html">3.6 贸易体系</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-7.html">3.7 游戏快捷键</a>
+        </li>
+      </ul>
+    </details>
+    <details class="guide-toc-chapter" open>
+      <summary><span class="toc-chapter-index">4</span><span class="toc-chapter-label">第四章 高级战术指导</span><span class="toc-chapter-caret">▼</span></summary>
+      <ul class="guide-toc-list">
+        <li><a class="guide-toc-link" href="guide4-1.html">4.1 士气系统</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-2.html">4.2 编队与阵型</a>
+        </li>
+        <li><a class="guide-toc-link current" href="guide4-3.html">4.3 欧洲国家战术</a>
+          <ul class="guide-toc-sublist">
+            <li><a class="guide-toc-sublink" href="guide4-3.html#1">4.3.1 长矛兵和火枪兵</a></li>
+            <li><a class="guide-toc-sublink" href="guide4-3.html#2">4.3.2 骑兵</a></li>
+            <li><a class="guide-toc-sublink" href="guide4-3.html#3">4.3.3 炮兵</a></li>
+          </ul>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-4.html">4.4 美洲原住民战术</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-5.html">4.5 海军战术</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-6.html">4.6 建筑的攻击和防御</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-7.html">4.7 与中立部落结盟</a>
+        </li>
+      </ul>
+    </details>
+  </div>
+</aside>
+          <div class="guide-main-content" id="guideMainContent">
+            <header class="guide-page-head">
+              <span class="guide-eyebrow">GAME GUIDE / 游戏教程详解</span>
+              <h2 class="guide-title">4.3 欧洲国家战术</h2>
+              <p class="guide-chapter">第四章　游戏教程</p>
+            </header>
+            <div class="guide-body">
+<p align="center"><font size="4"  color="#301a06">第四章　高级战术指导</font></p>
+
+	  <br>
+	        <p align="center"></p><br><br><div>　　由于可以使用火枪、铁质武器和火炮等武器，欧洲国家的在对阵美洲原住民时有着强大的优势。并且由于金属铠甲的普及，欧洲国家的军队往往防御值更高，士气更强。不过，美洲原住民的军队生产速度极快，移动速度也快。因此，要战胜敌人，必须强化欧洲国家的长矛兵、火枪兵、骑兵和炮兵，使军事攻击能力最大化，合理的使用战术，可以在战场上占据上风。</div><p>
+<div class="kuangguide">本章节介绍的战术、战法可以广泛使用，与下一章节的一些兵种都是通用的。</div><br><br></p><p align="center"></p>
+			<br>
+<div><h3 id="1" class="guide-anchor-title">4.3.1 长矛兵和火枪兵</h3>	</div>
+
+
+
+             <br>
+
+<div>　　长矛兵、火枪步兵、火绳枪兵是欧洲初期战场的主要兵种，可以在堡垒中训练，并且训练速度较快。随着经济发展，堡垒要塞中训练的燧发枪兵，也将投入战场。在战斗的后期，燧发枪兵将会承担火枪射击的主力。燧发枪兵是最强的火枪兵种，射程最远、射击频率高、火力强大，并且近战攻击力也不低。长矛不和火枪兵每杀死一个敌人，近战攻击力会加1。下面将介绍一些常用的战法。</div><br>
+
+
+
+<div style="width:700px; margin-bottom:4px;" >
+ <div style="text-align:left;width:130px; border-top:1px #703410 solid; border-right:1px #703410 solid; float:left;padding-bottom:6px;padding-top:9px;"><b>火枪的射击规律</b></div>
+ <div style="text-align:right;width:558px;border-bottom:1px #703410 solid; float:left;">
+
+ <div style="float:right;padding-bottom:1px;">
+ <div style="float:left;width:36px;"> </div>
+   <div style="clear:both;"></div>
+ </div>
+ </div>
+ <div style="clear:both;"></div></div>
+<div style="float:left;width:330px;"><img class="guide-figure" loading="lazy" style="border:1px solid #a36c1f"  src="guide/4_3_1.jpg" /> </div>
+<div style="float:left;width:360px;padding-left:4px;">　　火枪的精准度是不够高的，单个火枪兵种远距离射击敌军，往往并不会命中，因此，火枪齐射就显得尤为重要。火枪的攻击输出和命中率都随着距离的增加而递减。例如，攻击力为600的燧发枪兵，射击一个远距离的敌军，如果击中，可能敌人受到的伤害只有100，如果没有命中，那么敌人不会受到伤害。每一颗子弹只能击中一个敌人，而且，子弹也是有可能击中射击范围附近的其他单位甚至是友军。如左图粗略的描绘了火枪兵射击攻击输出和命中率随着距离递减。由于子弹是按照直线飞行的，因此会被高山遮挡。</div>
+   <div style="clear:both;"></div>
+<br>
+
+
+
+<div style="width:700px; margin-bottom:4px;" >
+ <div style="text-align:left;width:146px; border-top:1px #703410 solid; border-right:1px #703410 solid; float:left;padding-bottom:6px;padding-top:9px;"><b>使用军队操作图标</b></div>
+ <div style="text-align:right;width:542px;border-bottom:1px #703410 solid; float:left;">
+
+ <div style="float:right;padding-bottom:1px;">
+ <div style="float:left;width:36px;"><img loading="lazy" src="guide/3_4_8.jpg" width="36" /> </div>
+  <div style="float:left;width:36px;margin-left:2px;"><img loading="lazy"  src="guide/3_4_13.jpg" width="36" /> </div>
+  <div style="float:left;width:36px;margin-left:2px;"><img loading="lazy"  src="guide/3_4_14.jpg" width="36" /> </div>
+   <div style="clear:both;"></div>
+ </div>
+ </div>
+ <div style="clear:both;"></div></div>
+
+<div>　　有效使用“保持位置”和“禁止攻击”这2种操作按钮，可以让火枪兵进行更好的攻击。保持位置可以让火枪兵保持在原来的位置上，因为无法近到敌人身边进行近战攻击，因此只能使用威力更大的火枪；在敌人尚未靠近时，可以让火枪兵禁止攻击，待靠近后，再点击“允许攻击”齐射，会带来更好的效果。另外，学会切换其他操作图标，也可以提高战斗技巧。</div>
+<br>
+
+
+	<div style="width:700px; margin-bottom:4px;" >
+ <div style="text-align:left;width:126px; border-top:1px #703410 solid; border-right:1px #703410 solid; float:left;padding-bottom:6px;padding-top:9px;"><b>单位的视野规则</b></div>
+ <div style="text-align:right;width:562px;border-bottom:1px #703410 solid; float:left;">
+
+ <div style="float:right;padding-bottom:1px;">
+ <div style="float:left;width:36px;"><img loading="lazy" src="guide/4_3_4.jpg" width="36" /> </div>
+   <div style="clear:both;"></div>
+ </div>
+ </div>
+ <div style="clear:both;"></div></div>
+<div>　　每一个单位都有特定的视野范围，对于消除战争烟雾来说，军官的视野范围较大，农民的比较小。每个单位也会因为站立方向的不同，而对特定方向的敌军有特别的视野。如下图是一个军事单位的视野和操作范围。</div>
+<div style="float:left;width:240px;"><p>
+<div><b>A</b> 单位可以消除战争烟雾的范围；</div>
+<div><b>B</b> 远程单位可以在该范围内搜索敌人走过去自动攻击，根据单位的方向，视野之内向单位的前方延伸，单位后方的敌人不会被发现；</div>
+<div><b>C</b> 远程兵种（火枪兵、弓箭手、掷斧手等）攻击范围；</div>
+<div><b>D</b> 近战单位可以在该范围内搜索敌人以进行近战攻击；</div>
+<div><b>E</b> 军事单位可以与敌人近战攻击的范围；</div>
+<div><b>F</b> 军事单位的视野盲区，单位不会主动攻击背后70度范围内的敌军；</div>
+</div>
+<div style="float:left;width:460px;padding-left:4px;"><img class="guide-figure" loading="lazy" style="border:1px solid #a36c1f"  src="guide/4_3_30.jpg" /> </div>
+   <div style="clear:both;"></div>
+
+
+<br>
+<br>
+
+
+
+
+<div style="width:700px; margin-bottom:4px;" >
+ <div style="text-align:left;width:116px; border-top:1px #703410 solid; border-right:1px #703410 solid; float:left;padding-bottom:6px;padding-top:9px;"><b>利用树木防御</b></div>
+ <div style="text-align:right;width:572px;border-bottom:1px #703410 solid; float:left;">
+
+ <div style="float:right;padding-bottom:1px;">
+ <div style="float:left;width:36px;"> </div>
+   <div style="clear:both;"></div>
+ </div>
+ </div>
+ <div style="clear:both;"></div></div>
+<div style="float:left;width:420px;">　　士兵位于树林中时，树木可以为士兵挡住火枪子弹，为士兵增加一定的防御值。如图，右边的戟兵位于森林中，可以利用树木减少一些燧发枪兵的火枪伤害。</div>
+<div style="float:left;width:270px;padding-left:4px;"><img class="guide-figure" loading="lazy" style="border:1px solid #a36c1f"  src="guide/4_3_2.jpg" /> </div>
+   <div style="clear:both;"></div>
+<br>
+
+
+
+
+
+<div style="width:700px; margin-bottom:4px;" >
+ <div style="text-align:left;width:144px; border-top:1px #703410 solid; border-right:1px #703410 solid; float:left;padding-bottom:6px;padding-top:9px;"><b>高地射击射程更远</b></div>
+ <div style="text-align:right;width:544px;border-bottom:1px #703410 solid; float:left;">
+
+ <div style="float:right;padding-bottom:1px;">
+ <div style="float:left;width:36px;"> </div>
+   <div style="clear:both;"></div>
+ </div>
+ </div>
+ <div style="clear:both;"></div></div>
+
+<div style="float:left;width:420px;">　　当火枪兵种位于高地、高山上时候，往往会因为高度而带来更远的射程。而且，有的时候，高地由于地势崎岖，不容易被攻陷。守住一块高地，往往会带来意想不到的效果。不过同样也由于一些高地地势崎岖，对于在高地上移动的士兵造成了一些阻碍，会降低士兵的士气。需要选择一块合适的高地作为阵地，来对抗敌人。</div>
+<div style="float:left;width:270px;padding-left:4px;"><img class="guide-figure" loading="lazy" style="border:1px solid #a36c1f"  src="guide/4_3_8.jpg" /> </div>
+   <div style="clear:both;"></div>
+
+  <br>
+
+
+<div style="width:700px; margin-bottom:4px;" >
+ <div style="text-align:left;width:110px; border-top:1px #703410 solid; border-right:1px #703410 solid; float:left;padding-bottom:6px;padding-top:9px;"><b>开拓地图视野</b></div>
+ <div style="text-align:right;width:578px;border-bottom:1px #703410 solid; float:left;">
+
+ <div style="float:right;padding-bottom:1px;">
+ <div style="float:left;width:36px;"><img loading="lazy" src="guide/4_3_3.jpg" width="36" /> </div>
+   <div style="clear:both;"></div>
+ </div>
+ </div>
+ <div style="clear:both;"></div></div>
+<div style="float:left;width:250px;"><img class="guide-figure" loading="lazy"  src="guide/4_3_31.jpg" /> </div>
+<div style="float:left;width:440px;padding-left:4px;">　　游戏初期战争烟雾会覆盖到更个地图，玩家只能看到自己周边的一些情况，此时需要派出士兵或农民来探路。当发展到一定规模时，也可以指派一些低端便宜的士兵到地图的各个角落去，以达到最大的视野。当地人前来进攻、绕路、偷袭时，更多的视野往往能让自己掌握主动权。如右图小地区中，黄色玩家派出一些士兵，让自己能看到地图的大部分区域。</div>
+   <div style="clear:both;"></div>
+<br>
+
+
+
+
+<div style="width:700px; margin-bottom:4px;" >
+ <div style="text-align:left;width:174px; border-top:1px #703410 solid; border-right:1px #703410 solid; float:left;padding-bottom:6px;padding-top:9px;"><b>火枪兵与长矛兵的配合</b></div>
+ <div style="text-align:right;width:514px;border-bottom:1px #703410 solid; float:left;">
+
+ <div style="float:right;padding-bottom:1px;">
+ <div style="float:left;width:36px;"><img loading="lazy" src="guide/4_3_4.jpg" width="36" /> </div>
+  <div style="float:left;width:36px;margin-left:2px;"><img loading="lazy"  src="guide/4_3_3.jpg" width="36" /> </div>
+   <div style="clear:both;"></div>
+ </div>
+ </div>
+ <div style="clear:both;"></div></div>
+
+<div>　　将火枪兵部署在长矛兵（或戟兵）的前方，面对敌人，并且使火枪兵保持位置，并且按下禁止攻击按钮。当敌军冲锋过来时，进入火枪威力最大的范围后，可以操作火枪兵允许攻击，此时火枪兵会火枪齐射，由于距离近，而且火枪密集，会对敌人造成重创。随后，因为火枪兵需要重新填充但要，派出后面的长矛兵（或戟兵），出击已经受到重创的敌人，将剩余的敌军歼灭。火枪兵在此时也可以随意出击，进行多次射击。</div>
+
+<div style="float:left;width:232px;"><img class="guide-figure" loading="lazy" style="border:1px solid #a36c1f"  src="guide/4_3_5.jpg" /> </div>
+<div style="float:left;width:232px;margin-left:2px;"><img class="guide-figure" loading="lazy"  style="border:1px solid #a36c1f" src="guide/4_3_6.jpg" /> </div>
+<div style="float:left;width:232px;margin-left:2px;"><img class="guide-figure" loading="lazy" style="border:1px solid #a36c1f"  src="guide/4_3_7.jpg" /> </div>
+<div style="clear:both;"></div>
+
+ <br>
+
+<div style="width:700px; margin-bottom:4px;" >
+ <div style="text-align:left;width:130px; border-top:1px #703410 solid; border-right:1px #703410 solid; float:left;padding-bottom:6px;padding-top:9px;"><b>侧翼、夹击包抄</b></div>
+ <div style="text-align:right;width:558px;border-bottom:1px #703410 solid; float:left;">
+
+ <div style="float:right;padding-bottom:1px;">
+ <div style="float:left;width:36px;"> </div>
+   <div style="clear:both;"></div>
+ </div>
+ </div>
+ <div style="clear:both;"></div></div>
+
+<div>　　从侧翼、后方攻击敌人，将敌人包围起来攻击，或夹击敌人，会降低敌军的士气，使其更容易溃逃。在操作上，需要将自己的士兵控制到指定位置，这样才能对敌军形成包围、夹击和攻击后方的态势。所有骑兵和步兵都可以使用包抄夹击战术。</div>
+
+<div style="float:left;width:232px;"><img class="guide-figure" loading="lazy" style="border:1px solid #a36c1f" src="guide/4_3_9.jpg"/> </div>
+<div style="float:left;width:232px;margin-left:2px;"><img class="guide-figure" loading="lazy" style="border:1px solid #a36c1f" src="guide/4_3_10.jpg"/> </div>
+<div style="float:left;width:232px;margin-left:2px;"><img class="guide-figure" loading="lazy" style="border:1px solid #a36c1f" src="guide/4_3_11.jpg"/> </div>
+<div style="clear:both;"></div><br><br></p><p align="center"></p>
+			<br>
+<div><h3 id="2" class="guide-anchor-title">4.3.2 骑兵</h3>	</div>
+
+
+
+             <br>
+
+<div>　　骑兵有较强的机动性能，一般来说，骑兵18C的速度比骑兵17C要快。在战场上，使用骑兵包抄、或侧翼攻击敌人，是非常好的办法。在对阵步兵时，也可以恐吓敌人，让其士气降低。不过，骑兵虽然生命值较高，但很少有盔甲，合理的将骑兵和步兵配合使用，发挥最大作用，可能会在战争中起到最大作用。骑兵17C需要较多黄金维持，骑兵18C需要消耗较多粮食，使用骑兵时，需注意经济发展。</div><br>
+
+
+
+
+
+
+<br>
+
+<div style="width:700px; margin-bottom:4px;" >
+ <div style="text-align:left;width:116px; border-top:1px #703410 solid; border-right:1px #703410 solid; float:left;padding-bottom:6px;padding-top:9px;"><b>骑兵集体冲锋</b></div>
+ <div style="text-align:right;width:572px;border-bottom:1px #703410 solid; float:left;">
+
+ <div style="float:right;padding-bottom:1px;">
+ <div style="float:left;width:36px;"><img loading="lazy" src="guide/4_3_14.jpg" width="36" /> </div>
+   <div style="clear:both;"></div>
+ </div>
+ </div>
+ <div style="clear:both;"></div></div>
+
+<div>　　庞大数量的骑兵向着敌人的17世纪步兵或美洲原住民的军队发起冲锋。可以有效的击溃敌人的士气，使其军队溃散而逃。尤其是法国骑兵，训练速度非常快，可以迅速大批量的生产。</div>
+
+
+
+ <br>
+
+<div style="width:700px; margin-bottom:4px;" >
+ <div style="text-align:left;width:168px; border-top:1px #703410 solid; border-right:1px #703410 solid; float:left;padding-bottom:6px;padding-top:9px;"><b>移动还击</b>（风筝战术）</div>
+ <div style="text-align:right;width:520px;border-bottom:1px #703410 solid; float:left;">
+
+ <div style="float:right;padding-bottom:1px;">
+ <div style="float:left;width:36px;"><img loading="lazy" src="guide/4_3_14.jpg" width="36" /> </div>
+  <div style="float:left;width:36px;margin-left:2px;"><img loading="lazy"  src="guide/4_3_15.jpg" width="36" /></div>
+   <div style="clear:both;"></div>
+ </div>
+ </div>
+ <div style="clear:both;"></div></div>
+
+<div>　　骑兵、猎人等移动速度较快的兵种利用优势甩开敌军后，突然回头还击，然后继续逃跑。对手就在背后追击，但却无法追上，就好像被风筝线牵住的风筝一样，因此又叫风筝战术。在追击的过程中，被追击的士兵多次回头开枪，而追击者来不及还击，会遭受重大损失。如果后方追击的是长矛兵或其他近战兵种，效果会更好。对于移动速度一般的火枪兵种，也可以采用这种战术，不过对操作要求较高。</div>
+
+<div style="float:left;width:349px;"><img class="guide-figure" loading="lazy" style="border:1px solid #a36c1f" src="guide/4_3_12.jpg"/> </div>
+<div style="float:left;width:349px;margin-left:2px;"><img class="guide-figure" loading="lazy" style="border:1px solid #a36c1f" src="guide/4_3_13.jpg"/> </div>
+<div style="clear:both;"></div>
+
+
+
+
+
+  <br>
+
+
+
+
+<div style="width:700px; margin-bottom:4px;" >
+ <div style="text-align:left;width:164px; border-top:1px #703410 solid; border-right:1px #703410 solid; float:left;padding-bottom:6px;padding-top:9px;"><b>火枪兵与骑兵的配合</b></div>
+ <div style="text-align:right;width:524px;border-bottom:1px #703410 solid; float:left;">
+
+ <div style="float:right;padding-bottom:1px;">
+ <div style="float:left;width:36px;"><img loading="lazy" src="guide/4_3_14.jpg" width="36" /> </div>
+  <div style="float:left;width:36px;margin-left:2px;"><img loading="lazy"  src="guide/4_3_4.jpg" width="36" /> </div>
+   <div style="clear:both;"></div>
+ </div>
+ </div>
+ <div style="clear:both;"></div></div>
+
+<div>　　将火枪兵部署在骑兵的前方，面对敌人，并且使火枪兵保持位置。当敌军冲锋过来时，通过禁止攻击和允许攻击的按钮切换，近距离齐射杀伤敌军。随后，立刻派出后方的骑兵，骑兵射击后会与敌军展开肉搏。待火枪兵更换好弹药后，将骑兵撤回，操作火枪兵射击敌人。反复几次，敌军基本被击毙或溃散。</div>
+
+<div style="float:left;width:232px;"><img class="guide-figure" loading="lazy" style="border:1px solid #a36c1f"  src="guide/4_3_17.jpg" /> </div>
+<div style="float:left;width:232px;margin-left:2px;"><img class="guide-figure" loading="lazy"  style="border:1px solid #a36c1f" src="guide/4_3_18.jpg" /> </div>
+<div style="float:left;width:232px;margin-left:2px;"><img class="guide-figure" loading="lazy" style="border:1px solid #a36c1f"  src="guide/4_3_19.jpg" /> </div>
+<div style="clear:both;"></div>
+<br>
+ <div>　　进攻敌人时，让火枪兵先行出发，骑兵在跟随后面。快要遇到敌人时，派出骑兵与敌军对射，由于骑兵生命值较高，可以扛住敌军火力。随后，火枪兵也走到敌军身边，此时撤回骑兵，操作火枪兵进行齐射，可以重创敌人。</div>
+<div style="float:left;width:232px;"><img class="guide-figure" loading="lazy" style="border:1px solid #a36c1f"  src="guide/4_3_20.jpg" /> </div>
+<div style="float:left;width:232px;margin-left:2px;"><img class="guide-figure" loading="lazy"  style="border:1px solid #a36c1f" src="guide/4_3_21.jpg" /> </div>
+<div style="float:left;width:232px;margin-left:2px;"><img class="guide-figure" loading="lazy" style="border:1px solid #a36c1f"  src="guide/4_3_22.jpg" /> </div>
+<div style="clear:both;"></div>
+
+
+
+
+
+
+
+
+
+ <br>
+
+
+
+
+<div style="width:700px; margin-bottom:4px;" >
+ <div style="text-align:left;width:210px; border-top:1px #703410 solid; border-right:1px #703410 solid; float:left;padding-bottom:6px;padding-top:9px;"><b>火枪兵、骑兵与军官的配合</b></div>
+ <div style="text-align:right;width:478px;border-bottom:1px #703410 solid; float:left;">
+
+ <div style="float:right;padding-bottom:1px;">
+ <div style="float:left;width:36px;"><img loading="lazy" src="guide/4_3_14.jpg" width="36" /> </div>
+  <div style="float:left;width:36px;margin-left:2px;"><img loading="lazy"  src="guide/4_3_4.jpg" width="36" /> </div>
+  <div style="float:left;width:36px;margin-left:2px;"><img loading="lazy"  src="guide/4_3_16.jpg" width="36" /> </div>
+   <div style="clear:both;"></div>
+ </div>
+ </div>
+ <div style="clear:both;"></div></div>
+
+<div>　　利用火枪兵扛住阵线，操作骑兵混合着军官向敌人冲锋。骑兵冲进敌阵后会射击随后近战攻击，此时只要军官靠近敌人，由于军官的超高近战攻击力，基本可以瞬间杀光敌军。由于军官需要大量黄金维持，务必发展好自己的经济。</div>
+
+<div style="float:left;width:232px;"><img class="guide-figure" loading="lazy" style="border:1px solid #a36c1f"  src="guide/4_3_23.jpg" /> </div>
+<div style="float:left;width:232px;margin-left:2px;"><img class="guide-figure" loading="lazy"  style="border:1px solid #a36c1f" src="guide/4_3_24.jpg" /> </div>
+<div style="float:left;width:232px;margin-left:2px;"><img class="guide-figure" loading="lazy" style="border:1px solid #a36c1f"  src="guide/4_3_25.jpg" /> </div>
+<div style="clear:both;"></div>
+
+<br>
+<div style="width:700px; margin-bottom:4px;" >
+ <div style="text-align:left;width:210px; border-top:1px #703410 solid; border-right:1px #703410 solid; float:left;padding-bottom:6px;padding-top:9px;"><b>骑兵与火枪兵配合抢夺建筑</b></div>
+ <div style="text-align:right;width:478px;border-bottom:1px #703410 solid; float:left;">
+
+ <div style="float:right;padding-bottom:1px;">
+ <div style="float:left;width:36px;"><img loading="lazy" src="guide/4_3_14.jpg" width="36" /> </div>
+  <div style="float:left;width:36px;margin-left:2px;"><img loading="lazy"  src="guide/4_3_4.jpg" width="36" /> </div>
+   <div style="clear:both;"></div>
+ </div>
+ </div>
+ <div style="clear:both;"></div></div>
+<div style="clear:both;"></div>
+<div style="float:left;width:380px;">　　利用骑兵冲到建筑旁边对建筑开枪，并且扛住建筑的枪击，再派出火枪兵对建筑射击，可以有效的杀光建筑内的敌人。随后，使用火枪兵攻入建筑，即可夺取。骑兵冲上前后，站在建筑的门口可以有效保护己方冲进建筑的火枪兵。若在敌建筑内还有少量驻军的情况下就让火枪兵强行攻入，可以在一批火枪兵已经进入门内后，再次操作其余的火枪兵开枪射击建筑。</div>
+<div style="float:left;width:310px;padding-left:4px;"><img class="guide-figure" loading="lazy" style="border:1px solid #a36c1f"  src="guide/4_3_29.jpg" /> </div>
+   <div style="clear:both;"></div>
+
+<br>
+
+
+<div style="width:700px; margin-bottom:4px;" >
+ <div style="text-align:left;width:160px; border-top:1px #703410 solid; border-right:1px #703410 solid; float:left;padding-bottom:6px;padding-top:9px;"><b>骑兵执旗手抢夺建筑</b></div>
+ <div style="text-align:right;width:528px;border-bottom:1px #703410 solid; float:left;">
+
+ <div style="float:right;padding-bottom:1px;">
+ <div style="float:left;width:36px;"><img loading="lazy" src="guide/4_3_33.jpg" width="36" /> </div>
+  <div style="float:left;width:36px;margin-left:2px;"><img loading="lazy"  src="guide/4_3_14.jpg" width="36" /> </div>
+   <div style="clear:both;"></div>
+ </div>
+ </div>
+ <div style="clear:both;"></div></div>
+<div style="float:left;width:310px;"><img class="guide-figure" loading="lazy"  src="guide/4_3_32.jpg" /> </div>
+<div style="float:left;width:380px;padding-left:4px;">　　骑兵执旗手的混战强度值达到了100，在后期经济发展的非常好的时候（尤其是黄金充足），可以利用骑兵执旗手混杂在骑兵队伍里，一起抢夺堡垒等大型建筑。</div>
+   <div style="clear:both;"></div><br><br><p align="center"></p>
+			<br>
+<div><h3 id="3" class="guide-anchor-title">4.3.3 炮兵</h3>	</div>
+
+
+
+
+
+			 <div style="text-align:center;"><img loading="lazy" src="guide/4_3_28.png" width="149" /></div>
+
+<div>　　一门加农炮虽然很小，但是威力巨大，可以对建筑物造成严重破坏。每台加农炮有4个炮手辅助，2个负责移动位置，1个负责装填弹药，1个负责指挥，4个炮手和炮体视为一个整体。炮兵虽然威力强大，但是不能保护自己，需要其他士兵的保护。火炮发射出的炮弹有普通炮弹（实心的跳弹）和葡萄弹，普通炮弹可以用于攻击建筑，但因为是跳弹，也会对士兵造成伤害，葡萄弹适合攻击大片人群。加农炮开火需要消耗铁和煤。操作加农炮使用齐射，会瞬间对敌人建筑造成重大伤害，让敌方农民来不及修理。由于炮弹是按照较平的抛物线飞行的，因此会被高山遮挡。</div><br>
+
+
+
+
+
+
+<br>
+
+<div style="width:700px; margin-bottom:4px;" >
+ <div style="text-align:left;width:112px; border-top:1px #703410 solid; border-right:1px #703410 solid; float:left;padding-bottom:6px;padding-top:9px;"><b>指定火炮攻击</b></div>
+ <div style="text-align:right;width:576px;border-bottom:1px #703410 solid; float:left;">
+
+ <div style="float:right;padding-bottom:1px;">
+ <div style="float:left;width:36px;"><img loading="lazy" src="guide/3_4_15.jpg" width="36" /> </div>
+   <div style="clear:both;"></div>
+ </div>
+ </div>
+ <div style="clear:both;"></div></div>
+
+<div>　　使用指定火炮攻击按钮，可以操作加农炮向指定的位置轰击，即使这片位置是空地也行。当大致了解敌军建筑群的位置时，可以在战争烟雾存在的情况下，选择自己认为的敌军建筑群，并指定轰击该位置。由于加农炮的精准度不够高，轰击指定位置时势必会影响到周边，并且位于弹道上的建筑也会受到影响。将敌人建筑轰击失火，可以有效扰乱敌军的经济。每隔一段时间，适当微调指定轰击的位置，效果会更好。</div>
+<div><img class="guide-figure" loading="lazy" style="border:1px solid #a36c1f"  src="guide/4_3_26.jpg" /> </div>
+
+
+
+<br>
+
+<div style="width:700px; margin-bottom:4px;" >
+ <div style="text-align:left;width:96px; border-top:1px #703410 solid; border-right:1px #703410 solid; float:left;padding-bottom:6px;padding-top:9px;"><b>葡萄弹攻击</b></div>
+ <div style="text-align:right;width:592px;border-bottom:1px #703410 solid; float:left;">
+
+ <div style="float:right;padding-bottom:1px;">
+ <div style="float:left;width:36px;"><img loading="lazy" src="guide/3_4_17.jpg" width="36" /> </div>
+   <div style="clear:both;"></div>
+ </div>
+ </div>
+ <div style="clear:both;"></div></div>
+<div style="float:left;width:370px;">　　有大量敌军前来进攻时，当敌军移动到加农炮的前方，可以操作加农炮发射葡萄弹，即可瞬间消灭加农炮前方的敌军。注意加农炮的更换弹药冷却时间，合理利用“禁止攻击”与“允许攻击”按钮来进行操作。同时也务必注意保护加农炮不受敌军攻击。</div>
+<div style="float:left;width:320px;padding-left:4px;"><img class="guide-figure" loading="lazy" style="border:1px solid #a36c1f"  src="guide/4_3_27.jpg" /> </div>
+   <div style="clear:both;"></div><br><br><div  style="padding-left:8px;width:700px;">
+
+<div  style="text-align:left;width:110px;  float:left;">
+<a href="guide4-2.html" style="font-size:16px;color:#f9f0e8;text-align:left;">
+</a>
+ </div>
+<div  style="text-align:left;width:467px;  float:left;"> 　
+</div>
+<div  style="text-align:right;width:111px;float:left;">
+<a href="guide4-4.html" style="font-size:16px;color:#f9f0e8;">
+<div onmouseover="this.style.backgroundColor='rgba(96, 67, 28,0.3)';this.style.color='#4f2806'" onmouseout="this.style.backgroundColor='rgba(96, 67, 28,0.7)';this.style.color='#f9f0e8'" style="padding:4px 12px 4px 6px; border-color:#855c34; border-style:solid;border-width:1px; background:rgba(96, 67, 28,0.7); width:110px; ">
+下一节 >>>
+</div></a>
+ </div>
+ <div style="clear:both;"></div>
+
+</div>
+
+
+
+
+
+
+
+
+    <br>
+            </div>
+<div class="guide-nav"> <a href="guide4-2.html">&#9664; 上一节</a> <a href="index.html">返回目录</a> <a href="guide4-4.html">下一节 &#9654;</a> </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="site-footer"></div><script src="../footer.js"></script>
+  <script>
+    (function () {
+      const bgSlides = Array.from(document.querySelectorAll('#bgSlideshow .bg-slide'));
+      let currentBg = 0;
+      if (bgSlides.length > 1) {
+        setInterval(() => {
+          bgSlides[currentBg].classList.remove('active');
+          currentBg = (currentBg + 1) % bgSlides.length;
+          void bgSlides[currentBg].offsetWidth;
+          bgSlides[currentBg].classList.add('active');
+        }, 7000);
+      }
+
+      const topHeader = document.getElementById('topBrandHeader');
+      const actionBar = document.getElementById('actionBarContainer');
+      const spacer = document.getElementById('actionBarSpacer');
+      function updateStickyHeader() {
+        const triggerOffset = topHeader ? topHeader.offsetHeight : 100;
+        if (window.scrollY >= triggerOffset) {
+          if (!document.body.classList.contains('is-scrolled')) {
+            if (spacer && actionBar) spacer.style.height = actionBar.offsetHeight + 'px';
+            document.body.classList.add('is-scrolled');
+          }
+        } else if (document.body.classList.contains('is-scrolled')) {
+          document.body.classList.remove('is-scrolled');
+          if (spacer) spacer.style.height = '0px';
+        }
+      }
+      window.addEventListener('scroll', updateStickyHeader, { passive: true });
+      window.addEventListener('resize', () => {
+        if (document.body.classList.contains('is-scrolled') && spacer && actionBar) {
+          spacer.style.height = actionBar.offsetHeight + 'px';
+        }
+      });
+      updateStickyHeader();
+
+      const navItems = Array.from(document.querySelectorAll('#actionNavList .nav-item'));
+      navItems.forEach((item) => {
+        const trigger = item.querySelector('.nav-trigger');
+        if (!trigger) return;
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = item.classList.contains('open');
+          navItems.forEach((n) => n.classList.remove('open'));
+          if (!isOpen) item.classList.add('open');
+        });
+      });
+      document.addEventListener('click', () => navItems.forEach((n) => n.classList.remove('open')));
+
+      const tocSidebar = document.getElementById('guideTocSidebar');
+      const tocToggle = document.getElementById('guideTocToggle');
+      const tocCaret = document.getElementById('guideTocCaret');
+      if (tocToggle && tocSidebar) {
+        tocToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const expanded = tocSidebar.classList.toggle('is-expanded');
+          tocToggle.setAttribute('aria-expanded', String(expanded));
+          if (tocCaret) tocCaret.textContent = expanded ? '\u25B2' : '\u25BC';
+        });
+      }
+
+      const subLinks = Array.from(document.querySelectorAll('.guide-toc-sublink[href*="#"]'));
+      const targets = subLinks.map((a) => {
+        const id = a.getAttribute('href').split('#')[1];
+        return { link: a, el: document.getElementById(id) || document.querySelector('a[name="' + id + '"]') };
+      }).filter((x) => x.el);
+
+      function highlightAnchor() {
+        const offset = window.innerWidth <= 1080 ? 120 : 100;
+        let active = null;
+        targets.forEach((item) => {
+          if (item.el.getBoundingClientRect().top <= offset) active = item.link;
+        });
+        subLinks.forEach((a) => a.classList.toggle('active', a === active));
+      }
+      if (targets.length) {
+        window.addEventListener('scroll', highlightAnchor, { passive: true });
+        highlightAnchor();
+      }
+    })();
+  </script></body>
+</html>

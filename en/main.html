@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>American Conquest | American Conquest Greater China Gaming Platform | 征服美洲大中华区游戏平台</title>
+  <!-- 引入 Google Fonts: 复古衬线字体 Cinzel 与 思源宋体 Noto Serif SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="shortcut icon" href="../image/favicon.ico" type="../image/x-icon" />
+  <link rel="Bookmark" href="../image/favicon.ico" />
+
+  <style>
+    /* ==========================================================================
+       1. Classic European RTS Portal Theme Variables & Reset
+       ========================================================================== */
+    :root {
+      --gold-bright: #f4d68c;
+      --gold-mid: #c59b43;
+      --gold-dark: #78551b;
+      --bronze-border: #8b6829;
+      --mahogany-dark: #1d100a;
+      --mahogany-mid: #2f190f;
+      --parchment-text: #efe1c4;
+      --parchment-muted: #c2ae89;
+      --bevel-light: rgba(255, 224, 150, 0.35);
+      --bevel-shadow: rgba(0, 0, 0, 0.88);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background-color: #0b0705;
+      color: var(--parchment-text);
+      font-family: 'Noto Serif SC', serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* ==========================================================================
+       2. Background Image Slideshow & Vignette
+       ========================================================================== */
+    .bg-slideshow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bg-slide {
+      position: absolute;
+      inset: -4%;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 2.2s ease-in-out;
+      will-change: opacity, transform;
+      filter: brightness(0.45) sepia(0.25) contrast(1.08);
+    }
+
+    .bg-slide.active {
+      opacity: 1;
+      animation: kenBurns 16s ease-out forwards;
+    }
+
+    @keyframes kenBurns {
+      0% {
+        transform: scale(1.07) translate3d(0, 0, 0);
+      }
+      100% {
+        transform: scale(1.0) translate3d(-1%, -0.5%, 0);
+      }
+    }
+
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(28, 16, 8, 0.25) 0%, rgba(10, 6, 4, 0.36) 80%),
+        linear-gradient(180deg, rgba(14, 8, 5, 0.35) 0%, rgba(14, 8, 5, 0.2) 30%, rgba(10, 6, 4, 0.38) 100%);
+    }
+
+    /* ==========================================================================
+       3. Main Page Shell
+       ========================================================================== */
+    .portal-wrapper {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ==========================================================================
+       4. Top Centered Logo Header
+       ========================================================================== */
+    .top-brand-header {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 6px 16px 4px;
+      position: relative;
+      z-index: 30;
+      flex-shrink: 0;
+    }
+
+    .logo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .logo-link:hover {
+      transform: translateY(-1px) scale(1.015);
+      filter: drop-shadow(0 0 14px rgba(218, 174, 88, 0.48));
+    }
+
+    .top-logo-img {
+      width: min(620px, 74vw);
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.9));
+    }
+
+    /* ==========================================================================
+       5. Full-Width Carved Bronze & Mahogany Action Bar with Dropdowns
+       ========================================================================== */
+    .action-bar-container {
+      width: 100%;
+      position: relative;
+      z-index: 40;
+      flex-shrink: 0;
+    }
+
+    .action-bar {
+      width: 100%;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      background:
+        url(../image/ui/menu_bg.png) top left,
+        linear-gradient(180deg, #3c2214 0%, #24130b 48%, #180c07 52%, #2a160c 100%);
+      border-top: 2px solid var(--bronze-border);
+      border-bottom: 2px solid var(--bronze-border);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.85);
+      position: relative;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    .nav-item {
+      position: relative;
+      flex: 1;
+      max-width: 240px;
+      border-right: 1px solid rgba(139, 104, 41, 0.45);
+      border-left: 1px solid rgba(0, 0, 0, 0.65);
+    }
+
+    .nav-item:first-child {
+      border-left: 1px solid rgba(139, 104, 41, 0.45);
+    }
+
+    .nav-trigger {
+      width: 100%;
+      height: 40px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: transparent;
+      border: none;
+      color: var(--gold-bright);
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.95);
+      transition: background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .nav-trigger .caret {
+      font-size: 0.62rem;
+      color: var(--gold-mid);
+      transition: transform 0.25s ease;
+    }
+
+    .nav-item:hover > .nav-trigger,
+    .nav-item.open > .nav-trigger {
+      background: linear-gradient(180deg, #4b2b18 0%, #2b160b 100%);
+      color: #fff2cf;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 226, 156, 0.45),
+        inset 0 -2px 6px rgba(212, 162, 66, 0.35);
+    }
+
+    .nav-item:hover > .nav-trigger .caret,
+    .nav-item.open > .nav-trigger .caret {
+      transform: rotate(180deg);
+      color: var(--gold-bright);
+    }
+
+    /* Dropdown Menu */
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 2px);
+      left: 0;
+      min-width: 245px;
+      background: linear-gradient(180deg, #27150c 0%, #160b06 100%);
+      border: 2px solid var(--bronze-border);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.95),
+        inset 0 1px 0 var(--bevel-light);
+      list-style: none;
+      padding: 4px 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+      z-index: 60;
+    }
+
+    .nav-item:last-child .dropdown-menu {
+      left: auto;
+      right: 0;
+    }
+
+    .nav-item:hover > .dropdown-menu,
+    .nav-item.open > .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-menu li {
+      border-bottom: 1px solid rgba(139, 104, 41, 0.22);
+    }
+
+    .dropdown-menu li:last-child {
+      border-bottom: none;
+    }
+
+    .dropdown-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      color: var(--parchment-text);
+      text-decoration: none;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      transition: background 0.18s ease, color 0.18s ease, padding-left 0.18s ease;
+      cursor: pointer;
+    }
+
+    .dropdown-link:hover {
+      background: linear-gradient(90deg, rgba(168, 118, 42, 0.35) 0%, rgba(74, 42, 20, 0.2) 100%);
+      color: var(--gold-bright);
+      padding-left: 19px;
+    }
+
+    /* ==========================================================================
+       6. Horizontal Hover-Expand Accordion Showcase
+       ========================================================================== */
+.accordion-stage {
+  width: min(1440px, 97vw);
+  /* 随视口高度缩放，最低 420px，最高 760px */
+  height: clamp(420px, 82vh, 760px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 0 14px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .accordion-stage {
+    /* 小屏下 6 个面板纵向排列，需要更高的高度以保证每个面板都能点/看 */
+    height: clamp(480px, 82vh, 780px);
+  }
+}
+
+    .accordion-frame {
+      width: 100%;
+      height: 100%;
+      padding: 5px;
+      background: linear-gradient(180deg, #351e11 0%, #1a0e08 100%);
+      border: 2px solid var(--bronze-border);
+      box-shadow:
+        0 16px 40px rgba(0, 0, 0, 0.92),
+        inset 0 1px 0 var(--bevel-light),
+        inset 0 0 18px rgba(0, 0, 0, 0.9);
+      position: relative;
+      display: flex;
+    }
+
+    .accordion-track {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      gap: 5px;
+      overflow: hidden;
+      background: #0c0704;
+    }
+
+    .acc-panel {
+      position: relative;
+      flex: 1 1 0%;
+      min-width: 64px;
+      height: 100%;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid rgba(154, 116, 48, 0.45);
+      transition:
+        flex 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+    }
+
+    .accordion-track:hover .acc-panel {
+      flex: 0.72 1 0%;
+    }
+
+    .accordion-track .acc-panel:hover {
+      flex: 4.6 1 0%;
+      border-color: var(--gold-bright);
+      box-shadow: inset 0 0 28px rgba(244, 214, 140, 0.22);
+    }
+
+    .acc-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      filter: brightness(0.75) contrast(1.06) sepia(0.12);
+      transform: scale(1.04);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s ease;
+    }
+
+    .acc-panel:hover .acc-bg {
+      filter: brightness(0.95) contrast(1.08) sepia(0.04);
+      transform: scale(1.0);
+    }
+
+    .acc-shade {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(14, 8, 5, 0.62) 0%, rgba(14, 8, 5, 0.14) 42%, rgba(10, 6, 3, 0.92) 100%);
+      transition: opacity 0.45s ease;
+    }
+
+    /* Default & Collapsed Vertical Spine Label */
+    .acc-spine {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 8px 18px;
+      opacity: 1;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .acc-panel:hover .acc-spine {
+      opacity: 0;
+    }
+
+    .spine-num {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--gold-mid);
+      background: rgba(24, 13, 7, 0.85);
+      box-shadow: inset 0 1px 0 var(--bevel-light);
+    }
+
+    .spine-title {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.98);
+      white-space: nowrap;
+    }
+
+    .spine-ornament {
+      width: 10px;
+      height: 10px;
+      border: 1px solid var(--gold-mid);
+      transform: rotate(45deg);
+      background: rgba(197, 155, 67, 0.25);
+    }
+
+    /* ==========================================================================
+       新增：Panel 悬停时顶部置中的游戏 Logo 容器
+       ========================================================================== */
+    .acc-top-logo {
+      position: absolute;
+      top: 18px;
+      left: 0;
+      right: 0;
+      padding: 0 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(-14px);
+      transition: opacity 0.35s ease 0.16s, transform 0.4s ease 0.16s;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .acc-panel:hover .acc-top-logo {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .acc-top-logo img {
+      /* 常规与窄屏尽量撑满，超宽屏下最多到 640px（可按需改成 720px 或 80%） */
+      width: min(100%, 640px);
+      max-height: 175px;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.92));
+    }
+
+    /* Expanded Content Panel (Shown on Hover at Bottom) */
+    .acc-content {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 24px 28px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.35s ease 0.16s, transform 0.4s ease 0.16s;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .acc-panel:hover .acc-content {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .acc-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(1.35rem, 2.2vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff3d1;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.95);
+    }
+
+    .acc-desc {
+      max-width: 560px;
+      font-size: 1.05rem;
+      line-height: 1.48;
+      color: var(--parchment-text);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+    }
+
+    /* ==========================================================================
+       7. Dossier Detail Modal
+       ========================================================================== */
+    .dossier-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(6, 4, 2, 0.84);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .dossier-modal.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .dossier-box {
+      width: min(640px, 95vw);
+      background:
+        radial-gradient(circle at top, rgba(84, 49, 25, 0.35), transparent 70%),
+        linear-gradient(180deg, #2b180e 0%, #160c07 100%);
+      border: 2px solid var(--gold-mid);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.96),
+        inset 0 1px 0 var(--bevel-light);
+      padding: 26px 30px;
+      position: relative;
+      transform: translateY(10px);
+      transition: transform 0.25s ease;
+    }
+
+    .dossier-modal.open .dossier-box {
+      transform: translateY(0);
+    }
+
+    .dossier-corner {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border: 2px solid var(--gold-bright);
+      background: #2b180e;
+    }
+
+    .dossier-corner.tl { top: 6px; left: 6px; }
+    .dossier-corner.tr { top: 6px; right: 6px; }
+    .dossier-corner.bl { bottom: 6px; left: 6px; }
+    .dossier-corner.br { bottom: 6px; right: 6px; }
+
+    .dossier-kicker {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-mid);
+      margin-bottom: 4px;
+    }
+
+    .dossier-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(197, 155, 67, 0.35);
+    }
+
+    .dossier-body {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--parchment-text);
+      margin-bottom: 20px;
+    }
+
+    .dossier-actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-rts-bronze {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: linear-gradient(180deg, #54321a 0%, #2f1a0d 50%, #211108 100%);
+      border: 1px solid var(--gold-mid);
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 var(--bevel-light);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-rts-bronze:hover {
+      background: linear-gradient(180deg, #744625 0%, #442613 100%);
+      color: #ffffff;
+      border-color: var(--gold-bright);
+    }
+
+
+/* ==========================================================================
+   10. Universal Carved Bronze & Mahogany Portal Footer
+   ========================================================================== */
+.portal-footer {
+  width: 100%;
+  margin-top: auto; /* 确保在 Flex 布局中始终沉底 */
+  position: relative;
+  z-index: 20;
+  background:
+    linear-gradient(180deg, rgba(36, 19, 11, 0.96) 0%, rgba(16, 8, 5, 0.98) 100%);
+  border-top: 2px solid var(--bronze-border);
+  box-shadow:
+    0 -8px 26px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 var(--bevel-light);
+  color: var(--parchment-muted);
+  font-family: 'Noto Serif SC', serif;
+}
+
+.footer-inner {
+  width: min(1240px, 95vw);
+  margin: 0 auto;
+  padding: 26px 16px 20px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(197, 155, 67, 0.25);
+}
+
+/* 左侧品牌与网站声明区 */
+.footer-brand-title {
+ font-family: 'Noto Serif SC', serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 8px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+
+.footer-desc {
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--parchment-muted);
+  max-width: 460px;
+}
+
+/* 栏目标题 */
+.footer-col-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-mid);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-col-title::before {
+  content: "◆";
+  font-size: 0.65rem;
+  color: var(--gold-bright);
+}
+
+/* 链接列表 */
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--parchment-text);
+  text-decoration: none;
+  font-size: 0.98rem;
+  font-weight: 600;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--gold-bright);
+  transform: translateX(4px);
+}
+
+.footer-ext-tag {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: var(--gold-mid);
+  border: 1px solid rgba(197, 155, 67, 0.4);
+  padding: 0 5px;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/* 底部版权与返回顶部栏 */
+.footer-bottom {
+  padding-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.88rem;
+}
+
+.footer-copyright {
+  color: var(--parchment-muted);
+  letter-spacing: 0.03em;
+}
+
+.footer-back-top {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  text-decoration: none;
+  padding: 4px 12px;
+  border: 1px solid rgba(197, 155, 67, 0.45);
+  background: rgba(45, 25, 14, 0.6);
+  transition: all 0.2s ease;
+}
+
+.footer-back-top:hover {
+  background: rgba(116, 70, 37, 0.85);
+  border-color: var(--gold-bright);
+  color: #ffffff;
+}
+
+@media (max-width: 820px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+    /* ==========================================================================
+       9. Responsive Adjustments
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .nav-list {
+        flex-wrap: wrap;
+      }
+
+      .nav-item {
+        flex: 1 1 33.333%;
+        max-width: none;
+      }
+
+      .nav-trigger {
+        height: 36px;
+        font-size: 0.78rem;
+        padding: 0 8px;
+      }
+
+      .accordion-stage {
+        height: 480px;
+        min-height: 440px;
+      }
+
+      .accordion-track {
+        flex-direction: column;
+      }
+
+      .accordion-track:hover .acc-panel {
+        flex: 0.75 1 0%;
+      }
+
+      .accordion-track .acc-panel:hover {
+        flex: 3.4 1 0%;
+      }
+
+      .acc-spine {
+        flex-direction: row;
+        padding: 0 14px;
+      }
+
+      .spine-title {
+        writing-mode: horizontal-tb;
+        font-size: 0.92rem;
+      }
+
+      .acc-top-logo {
+        top: 10px;
+      }
+
+      .acc-top-logo img {
+        width: min(75%, 240px);
+        max-height: 75px;
+      }
+
+      .acc-desc {
+        display: none;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fullscreen Historical Background Slideshow -->
+  <div class="bg-slideshow" id="bgSlideshow" aria-hidden="true">
+<div class="hero-slide active"><div class="hero-slide-bg" style="background-image: linear-gradient(to bottom, rgba(10,8,6,0.35), rgba(10,8,6,0.65)), url('image/bg/ac.jpg');"></div></div>
+<div class="hero-slide"><div class="hero-slide-bg" style="background-image: linear-gradient(to bottom, rgba(10,8,6,0.35), rgba(10,8,6,0.65)), url('image/bg/acr.jpg');"></div></div>
+<div class="hero-slide"><div class="hero-slide-bg" style="background-image: linear-gradient(to bottom, rgba(10,8,6,0.35), rgba(10,8,6,0.65)), url('image/bg/ew1.jpg');"></div></div>
+<div class="hero-slide"><div class="hero-slide-bg" style="background-image: linear-gradient(to bottom, rgba(10,8,6,0.35), rgba(10,8,6,0.65)), url('image/bg/acfb.jpg');"></div></div>
+<div class="hero-slide"><div class="hero-slide-bg" style="background-image: linear-gradient(to bottom, rgba(10,8,6,0.35), rgba(10,8,6,0.65)), url('image/bg/gold.jpg');"></div></div>
+<div class="hero-slide"><div class="hero-slide-bg" style="background-image: linear-gradient(to bottom, rgba(10,8,6,0.35), rgba(10,8,6,0.65)), url('image/bg/ew2.jpg');"></div></div>
+<div class="hero-slide"><div class="hero-slide-bg" style="background-image: linear-gradient(to bottom, rgba(10,8,6,0.35), rgba(10,8,6,0.65)), url('image/bg/acdn.jpg');"></div></div>
+<div class="hero-slide"><div class="hero-slide-bg" style="background-image: linear-gradient(to bottom, rgba(10,8,6,0.35), rgba(10,8,6,0.65)), url('image/bg/ew3.jpg');"></div></div>
+  </div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <!-- Main Portal Interface -->
+  <div class="portal-wrapper">
+    <!-- Top Centered Emblem Header -->
+    <header class="top-brand-header">
+      <a href="../index.html" class="logo-link" title="Return to Main Screen">
+        <img
+          class="top-logo-img"
+          alt="American Conquest"
+          src="../image/bg/ac_logo.png"
+        />
+      </a>
+    </header>
+
+    <!-- Full-Width Action Bar Navigation -->
+    <nav class="action-bar-container" id="actionBarContainer" aria-label="Main Portal Navigation">
+      <div class="action-bar">
+        <ul class="nav-list" id="actionNavList">
+          <li class="nav-item">
+            <a href="main.html" data-dossier="overview" class="nav-trigger">
+              <span>Main Page</span>
+            </a>
+          </li>
+
+          <!-- 1. AC -->
+          <li class="nav-item">
+            <button class="nav-trigger" type="button">
+              <span>American Conquest</span>
+              <span class="caret">&#9662;</span>
+            </button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="11_acr.html"><span>American Conquest Remaster</span></a></li>
+              <li><a class="dropdown-link" href="12_gold.html"><span>American Conquest : Gold Edition</span></a></li>
+              <li><a class="dropdown-link" href="13_acold.html"><span>Original American Conquest Series</span></a></li>
+            </ul>
+          </li>
+
+          <!-- 2. EW -->
+          <li class="nav-item">
+            <button class="nav-trigger" type="button">
+              <span>European Warfare</span>
+              <span class="caret">&#9662;</span>
+            </button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="21_ew1.html"><span>European Warfare : Napoleonica</span></a></li>
+              <li><a class="dropdown-link" href="22_ew2.html"><span>European Warfare 2: Age of Reason</span></a></li>
+              <li><a class="dropdown-link" href="23_ew3.html"><span>European Warfare 3: Blood and Iron</span></a></li>
+			  
+            </ul>
+          </li>
+
+          <!-- 3. About -->
+          <li class="nav-item">
+            <button class="nav-trigger" type="button">
+              <span>About</span>
+              <span class="caret">&#9662;</span>
+            </button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="31_gsc.html"><span>Game History</span></a></li>
+              <li><a class="dropdown-link" href="32_web.html"><span>About This Site</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Main Centerpiece: Horizontal Hover-Expand Accordion Showcase -->
+    <main class="accordion-stage" aria-label="Featured Chapters Accordion">
+      <div class="accordion-frame">
+        <div class="accordion-track" id="accordionTrack">
+
+          <!-- Panel 1: ACR -->
+          <article class="acc-panel">
+            <a href="11_acr.html">
+              <img class="acc-bg" src="../image/main_page/acr.jpg" alt="American Conquest Remaster" />
+              <div class="acc-shade"></div>
+              <div class="acc-spine">
+                <span class="spine-num">I</span>
+                <span class="spine-title">American Conquest Remaster</span>
+                <span class="spine-ornament"></span>
+              </div>
+              <!-- 悬停顶部 Logo（请按实际文件名修改 src） -->
+              <div class="acc-top-logo">
+                <img src="../image/11_acr/acr_logo.png" alt="American Conquest Remaster Logo" />
+              </div>
+              <div class="acc-content">
+                <h2 class="acc-title">American Conquest Remaster</h2>
+                <p class="acc-desc">
+                  American Conquest Remaster is a modernized version of American Conquest and American Conquest Fight Back, bringing the classic RTS up to date while keeping the original gameplay and feel. Better performance, modern rendering, UI scaling, improved controls and pathfinding, restored online multiplayer with relay support, huge custom maps, a more stable editor and many fixes to long-standing vanilla bugs.
+                </p>
+              </div>
+            </a>
+          </article>
+
+          <!-- Panel 2: AC Gold -->
+          <article class="acc-panel">
+            <a href="12_gold.html">
+              <img class="acc-bg" src="../image/main_page/gold.jpg" alt="American Conquest : Gold Edition" />
+              <div class="acc-shade"></div>
+              <div class="acc-spine">
+                <span class="spine-num">II</span>
+                <span class="spine-title">American Conquest : Gold Edition</span>
+                <span class="spine-ornament"></span>
+              </div>
+              <!-- 悬停顶部 Logo -->
+              <div class="acc-top-logo">
+                <img src="../image/12_gold/gold_en_logo.png" alt="American Conquest : Gold Edition Logo" />
+              </div>
+              <div class="acc-content">
+                <h2 class="acc-title">American Conquest : Gold Edition</h2>
+                <p class="acc-desc">
+                  American Conquest: Gold Edition is a collection of American Conquest, American Conquest: Fight Back and American Conquest: Rise of East Asia MOD. This version has 17 original nations of American Conquest: Fight Back and 4 new nations of the Rise of East Asia MOD (Ming, Japan, Korea, Nachitz). The American Conquest-gold Edition also integrates all the campaigns of American Conquest and American Conquest: Fight Back, and has new campaign from the Rise of East Asia MOD.
+                </p>
+              </div>
+            </a>
+          </article>
+
+
+          <!-- Panel 4: EW1 -->
+          <article class="acc-panel" data-dossier="spain">
+            <a href="21_ew1.html">
+              <img class="acc-bg" src="../image/main_page/ew1.jpg" alt="European Warfare : Napoleonica" />
+              <div class="acc-shade"></div>
+              <div class="acc-spine">
+                <span class="spine-num">I</span>
+                <span class="spine-title">European Warfare : Napoleonica</span>
+                <span class="spine-ornament"></span>
+              </div>
+              <!-- 悬停顶部 Logo（请按实际文件名修改 src） -->
+              <div class="acc-top-logo">
+                <img src="../image/21_ew1/ew1_logo.png" alt="European Warfare : Napoleonica Logo" />
+              </div>
+              <div class="acc-content">
+                <h2 class="acc-title">European Warfare : Napoleonica</h2>
+                <p class="acc-desc">
+                 This is a re-release of the original European Warfare: Napoleonica mod, which previously went through several “final” versions, including: EW:N Multiplayer Final Version, Single Player Final Version, and ultimately Hawk’s European Warfare: Napoleonica. The Hawk's version was released due to numerous bugs present in earlier builds, and as a result, most of the single-player content had to be removed in it.
+                </p>
+              </div>
+            </a>
+          </article>
+
+          <!-- Panel 5: EW2 -->
+          <article class="acc-panel" data-dossier="spain">
+            <a href="22_ew2.html">
+              <img class="acc-bg" src="../image/main_page/ew2.jpg" alt="European Warfare 2: Age of Reason" />
+              <div class="acc-shade"></div>
+              <div class="acc-spine">
+                <span class="spine-num">II</span>
+                <span class="spine-title">European Warfare 2: Age of Reason</span>
+                <span class="spine-ornament"></span>
+              </div>
+              <!-- 悬停顶部 Logo（请按实际文件名修改 src） -->
+              <div class="acc-top-logo">
+                <img src="../image/22_ew2/ew2_logo.png" alt="European Warfare 2 Logo" />
+              </div>
+              <div class="acc-content">
+                <h2 class="acc-title">European Warfare 2: Age of Reason</h2>
+                <p class="acc-desc">
+                 European Warfare 2: Age of Reason is the sequel to European Warfare: Napoleonica. It introduces over 200 brand-new units and 50 new buildings, featuring 14 fully-fledged nations.
+                </p>
+              </div>
+            </a>
+          </article>
+
+          <!-- Panel 6: EW3 -->
+          <article class="acc-panel" data-dossier="spain">
+            <a href="23_ew3.html">
+              <img class="acc-bg" src="../image/main_page/ew3.jpg" alt="European Warfare 3: Blood and Iron" />
+              <div class="acc-shade"></div>
+              <div class="acc-spine">
+                <span class="spine-num">III</span>
+                <span class="spine-title">European Warfare 3: Blood and Iron</span>
+                <span class="spine-ornament"></span>
+              </div>
+              <!-- 悬停顶部 Logo（请按实际文件名修改 src） -->
+              <div class="acc-top-logo">
+                <img src="../image/23_ew3/ew3_logo.png" alt="European Warfare 3 Logo" />
+              </div>
+              <div class="acc-content">
+                <h2 class="acc-title">European Warfare 3: Blood and Iron</h2>
+                <p class="acc-desc">
+                  European Warfare: Blood and Iron is the third chapter of European Warfare: the wars of the 1850s and 1860s in America and Europe. 
+                </p>
+              </div>
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </main>
+
+   
+    <div id="site-footer"></div><script src="footer.js"></script>
+
+
+  <!-- Vintage Bronze Dossier Modal -->
+  <div class="dossier-modal" id="dossierModal" role="dialog" aria-modal="true">
+    <div class="dossier-box">
+      <span class="dossier-corner tl"></span>
+      <span class="dossier-corner tr"></span>
+      <span class="dossier-corner bl"></span>
+      <span class="dossier-corner br"></span>
+      <div class="dossier-kicker" id="dossierKicker">ROYAL ARCHIVES // CHRONICLE</div>
+      <h3 class="dossier-title" id="dossierTitle">Dossier Title</h3>
+      <p class="dossier-body" id="dossierBody">Dossier details...</p>
+      <div class="dossier-actions">
+        <button class="btn-rts-bronze" id="closeDossierBtn" type="button">Close Dossier</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /* 1. Background 5-Image Slideshow Loop */
+      const bgSlides = Array.from(document.querySelectorAll('#bgSlideshow .bg-slide'));
+      let currentBg = 0;
+
+      if (bgSlides.length > 1) {
+        setInterval(() => {
+          bgSlides[currentBg].classList.remove('active');
+          currentBg = (currentBg + 1) % bgSlides.length;
+          void bgSlides[currentBg].offsetWidth;
+          bgSlides[currentBg].classList.add('active');
+        }, 7000);
+      }
+
+      /* 2. Action Bar Dropdown Interaction (Touch & Keyboard Support) */
+      const navItems = Array.from(document.querySelectorAll('#actionNavList .nav-item'));
+
+      navItems.forEach((item) => {
+        const trigger = item.querySelector('.nav-trigger');
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = item.classList.contains('open');
+          navItems.forEach((n) => n.classList.remove('open'));
+          if (!isOpen) item.classList.add('open');
+        });
+      });
+
+      document.addEventListener('click', () => {
+        navItems.forEach((n) => n.classList.remove('open'));
+      });
+    })();
+  </script>
+</body>
+</html>

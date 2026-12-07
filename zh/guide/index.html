@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>游戏教程详解 | 游戏教程详解 | 征服美洲大中华区游戏平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="guide/favicon.ico" type="image/x-icon" />
+  <link rel="Bookmark" href="guide/favicon.ico" />
+  <link href="../../style.css" rel="stylesheet"/>
+  <style>
+    /* ---------- 现代教程排版 ---------- */
+    .textured-frame .frame-inner-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 26px;
+    }
+
+    .guide-toc-sidebar {
+      flex: 0 0 234px;
+      width: 234px;
+      position: sticky;
+      top: 62px;
+      z-index: 15;
+      background: linear-gradient(180deg, rgba(42, 23, 12, 0.95), rgba(16, 9, 5, 0.97));
+      border: 1px solid rgba(197, 155, 67, 0.42);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,224,150,0.16);
+      padding: 14px 12px 16px;
+      max-height: calc(100vh - 84px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .guide-toc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(197,155,67,0.34);
+    }
+
+    .guide-toc-brand {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #f4d68c;
+      text-decoration: none !important;
+    }
+    .guide-toc-brand:hover { color: #fff2cf; }
+
+    .guide-toc-toggle {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(180deg, #54321a, #2b160b);
+      border: 1px solid #c59b43;
+      color: #f4d68c;
+      font: 600 0.74rem 'Noto Serif SC', serif;
+      padding: 4px 9px;
+      cursor: pointer;
+    }
+
+    .guide-toc-groups { overflow-y: auto; padding-right: 3px; }
+    .guide-toc-groups::-webkit-scrollbar { width: 5px; }
+    .guide-toc-groups::-webkit-scrollbar-thumb { background: rgba(197,155,67,0.45); }
+
+    .guide-toc-chapter { border-bottom: 1px dotted rgba(197,155,67,0.22); }
+    .guide-toc-chapter:last-child { border-bottom: none; }
+    .guide-toc-chapter > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 6px;
+      color: #d9c39b;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: color .18s ease, background .18s ease;
+    }
+    .guide-toc-chapter > summary::-webkit-details-marker { display: none; }
+    .guide-toc-chapter > summary:hover { color: #f4d68c; background: rgba(197,155,67,0.1); }
+    .guide-toc-chapter[open] > summary { color: #f4d68c; }
+    .toc-chapter-index {
+      flex: 0 0 auto;
+      width: 24px; height: 24px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(197,155,67,0.5);
+      border-radius: 50%;
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+    }
+    .toc-chapter-label { flex: 1 1 auto; line-height: 1.3; }
+    .toc-chapter-caret { font-size: 0.6rem; color: var(--gold-mid); transition: transform .18s ease; }
+    .guide-toc-chapter[open] .toc-chapter-caret { transform: rotate(180deg); }
+
+    .guide-toc-list {
+      list-style: none;
+      margin: 0 0 8px;
+      padding: 0 0 0 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .guide-toc-link {
+      display: block;
+      padding: 5px 9px;
+      color: #e4d4b3;
+      text-decoration: none !important;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.86rem;
+      line-height: 1.35;
+      border-left: 2px solid transparent;
+      border-radius: 0 3px 3px 0;
+      transition: background .18s ease, color .18s ease, border-color .18s ease, padding-left .18s ease;
+    }
+    .guide-toc-link:hover { background: rgba(197,155,67,0.12); color: #f4d68c; padding-left: 12px; }
+    .guide-toc-link.current {
+      background: linear-gradient(90deg, rgba(197,155,67,0.24), rgba(197,155,67,0.04));
+      border-left-color: #f4d68c;
+      color: #fff2cf;
+      font-weight: 700;
+    }
+    .guide-toc-sublist { list-style: none; margin: 2px 0 6px; padding: 0 0 0 15px; }
+    .guide-toc-sublink {
+      display: block;
+      padding: 3px 8px;
+      color: #bda982;
+      text-decoration: none !important;
+      font-size: 0.79rem;
+      line-height: 1.3;
+      border-left: 1px solid rgba(197,155,67,0.22);
+      transition: color .18s ease, background .18s ease;
+    }
+    .guide-toc-sublink:hover, .guide-toc-sublink.active { color: #f4d68c; background: rgba(197,155,67,0.12); }
+
+    .guide-main-content { flex: 1 1 0; min-width: 0; }
+    .guide-page-head {
+      position: relative;
+      padding: 4px 0 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(197,155,67,0.3);
+    }
+    .guide-page-head::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -1px;
+      width: 74px; height: 2px;
+      background: linear-gradient(90deg, var(--gold-bright), transparent);
+    }
+    .guide-eyebrow {
+      display: inline-block;
+      font-family: 'Cinzel', 'Noto Serif SC', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      color: var(--gold-mid);
+      margin-bottom: 7px;
+      text-transform: uppercase;
+    }
+    .guide-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(1.55rem, 3vw, 2.1rem);
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.25;
+      letter-spacing: 0.05em;
+    }
+    .guide-chapter { color: var(--parchment-muted); font-size: 0.9rem; margin-top: 8px; line-height: 1.7; }
+
+    .guide-body {
+      font-family: 'Noto Serif SC', serif;
+      color: var(--parchment-text) !important;
+      font-size: 0.98rem;
+      line-height: 1.9;
+    }
+    .guide-body div, .guide-body p, .guide-body td, .guide-body th, .guide-body span { color: var(--parchment-text) !important; }
+    .guide-body font { color: inherit !important; }
+    .guide-body a, .guide-body a:link, .guide-body a:visited,
+    .guide-body a:hover, .guide-body a:active {
+      color: var(--gold-bright) !important;
+      text-decoration: none !important;
+      border-bottom: none !important;
+      background-image: none !important;
+    }
+    .guide-body a:hover { color: #fff2cf !important; }
+    .guide-body img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid rgba(197,155,67,0.38);
+      border-radius: 4px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+      background: #0d0704;
+      vertical-align: middle;
+    }
+    .guide-body img.guide-figure {
+      display: block;
+      margin: 18px auto 22px;
+      padding: 7px;
+      border: 1px solid rgba(197,155,67,0.45);
+      background: linear-gradient(180deg, rgba(45,25,14,0.65), rgba(20,11,6,0.8));
+    }
+    .guide-body h3.guide-anchor-title, .guide-body h3.guide-section-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #f4d68c !important;
+      margin: 30px 0 12px;
+      padding: 7px 0 8px 14px;
+      border-left: 3px solid var(--gold-mid);
+      border-bottom: 1px dotted rgba(197,155,67,0.3);
+      scroll-margin-top: 78px;
+      line-height: 1.4;
+    }
+    .guide-body h3.guide-section-title { font-size: 1.2rem; text-align: center; border-left: none; padding-left: 0; }
+    .guide-body .mulu1, .guide-body .mulu2, .guide-body .mulu3 {
+      border-bottom: 1px dotted rgba(197,155,67,0.28);
+      padding: 6px 4px;
+    }
+    .guide-body .mulu1 { margin-top: 14px; font-weight: 700; color: var(--gold-bright) !important; }
+    .guide-body .mulu2 { padding-left: 30px; }
+    .guide-body .mulu3 { padding-left: 56px; font-size: 0.94rem; color: var(--parchment-muted) !important; }
+    .guide-body .kuangguide,
+    .guide-body .panel, .guide-body .panel-default {
+      background: linear-gradient(180deg, rgba(45,25,14,0.72), rgba(22,12,7,0.85));
+      border: 1px solid rgba(154,116,48,0.42);
+      border-radius: 4px;
+      padding: 14px 16px;
+      margin: 16px 0;
+      box-shadow: inset 0 1px 0 rgba(255,224,150,0.12);
+    }
+    .guide-body .panel-heading { padding: 0; }
+    .guide-body .panel-title { margin: 0; }
+    .guide-body .panel-body { padding: 8px 0; }
+    .guide-body hr { border: none; border-top: 1px dotted rgba(197,155,67,0.35); margin: 20px 0; }
+
+    .guide-note {
+      margin: 18px 0;
+      padding: 13px 16px 13px 42px;
+      position: relative;
+      border: 1px solid rgba(197,155,67,0.35);
+      border-left: 3px solid var(--gold-mid);
+      border-radius: 0 4px 4px 0;
+      background: linear-gradient(90deg, rgba(197,155,67,0.12), rgba(197,155,67,0.02));
+      color: var(--parchment-text) !important;
+      font-size: 0.94rem;
+      line-height: 1.8;
+    }
+    .guide-note::before {
+      content: 'i';
+      position: absolute;
+      left: 14px; top: 13px;
+      width: 19px; height: 19px;
+      border: 1px solid var(--gold-mid);
+      border-radius: 50%;
+      color: #f4d68c;
+      font: italic 700 0.75rem/17px 'Cinzel', serif;
+      text-align: center;
+    }
+    .guide-nav {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-top: 32px; padding-top: 18px;
+      border-top: 1px solid rgba(197,155,67,0.28);
+      flex-wrap: wrap;
+    }
+    .guide-nav a {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px;
+      color: var(--gold-bright) !important;
+      border: 1px solid rgba(197,155,67,0.45);
+      border-radius: 3px;
+      background: linear-gradient(180deg, rgba(84,50,26,0.55), rgba(43,22,11,0.7));
+      text-decoration: none !important;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.9rem;
+      transition: background .18s ease, color .18s ease, transform .18s ease;
+    }
+    .guide-nav a:hover { color: #fff2cf !important; background: rgba(197,155,67,0.24); transform: translateY(-1px); }
+
+    /* ---------- 教程目录卡片 ---------- */
+    .guide-intro {
+      padding: 16px 18px;
+      border: 1px solid rgba(197,155,67,0.28);
+      border-radius: 4px;
+      background: linear-gradient(180deg, rgba(45,25,14,0.6), rgba(20,11,6,0.7));
+      margin-bottom: 22px;
+    }
+    .guide-intro p { margin: 0 0 8px; line-height: 1.9; }
+    .guide-intro p:last-child { margin-bottom: 0; }
+    .chapter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .chapter-card {
+      border: 1px solid rgba(197,155,67,0.34);
+      border-radius: 5px;
+      background: linear-gradient(180deg, rgba(45,25,14,0.62), rgba(18,10,5,0.8));
+      box-shadow: inset 0 1px 0 rgba(255,224,150,0.1);
+      overflow: hidden;
+    }
+    .chapter-card-head {
+      display: flex; align-items: center; gap: 12px;
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(197,155,67,0.28);
+      background: linear-gradient(90deg, rgba(197,155,67,0.16), transparent);
+    }
+    .chapter-card-num {
+      flex: 0 0 auto;
+      width: 34px; height: 34px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(197,155,67,0.55);
+      border-radius: 4px;
+      color: #f4d68c;
+      font: 700 0.9rem 'Cinzel', 'Noto Serif SC', serif;
+    }
+    .chapter-card-title { font: 700 1.02rem 'Noto Serif SC', serif; color: #f4d68c; }
+    .chapter-card-body { padding: 8px 16px 14px; }
+    .chapter-card-body a {
+      display: inline-block;
+      margin: 4px 12px 4px 0;
+      color: #e4d4b3;
+      text-decoration: none !important;
+      font-size: 0.92rem;
+      border-bottom: 1px dotted rgba(197,155,67,0.3);
+      padding: 2px 0;
+      transition: color .18s ease;
+    }
+    .chapter-card-body a:hover { color: #fff2cf; border-bottom-color: #f4d68c; }
+    .chapter-card-body .sub-links { color: var(--parchment-muted); font-size: 0.81rem; margin: -2px 0 8px; }
+    .chapter-card-body .sub-links a { font-size: 0.81rem; color: var(--parchment-muted); margin-right: 9px; border: none; }
+    .chapter-card-body .sub-links a:hover { color: #f4d68c; }
+    .cover-gallery { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(197,155,67,0.25); }
+    .cover-gallery figure { margin: 0; text-align: center; }
+    .cover-gallery img { width: 118px; height: auto; border: 1px solid rgba(197,155,67,0.4); border-radius: 3px; box-shadow: 0 6px 14px rgba(0,0,0,0.7); }
+    .cover-gallery figcaption { margin-top: 6px; color: var(--parchment-muted); font-size: 0.76rem; }
+
+    @media (max-width: 1080px) {
+      .textured-frame .frame-inner-body { flex-direction: column; gap: 16px; }
+      .guide-toc-sidebar {
+        flex: none; width: 100%; max-height: none; position: sticky; top: 44px; padding: 8px 12px;
+      }
+      .guide-toc-toggle { display: inline-flex; }
+      .guide-toc-groups { display: none; max-height: 260px; margin-top: 8px; }
+      .guide-toc-sidebar.is-expanded .guide-toc-groups { display: block; }
+      .guide-body h3.guide-anchor-title, .guide-body h3.guide-section-title { scroll-margin-top: 96px; }
+      .chapter-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="bg-slideshow" id="bgSlideshow" aria-hidden="true">
+    <div class="bg-slide active" style="background-image: url('guide/ac.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('guide/acfb.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('guide/acdn.jpg');"></div>
+  </div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <div class="portal-wrapper">
+    <header class="top-brand-header" id="topBrandHeader">
+      <a href="../../index.html" class="logo-link" title="返回主界面">
+        <img class="top-logo-img" alt=" 征服美洲 " src="guide/ac_logo.png" />
+      </a>
+    </header>
+    <div class="action-bar-spacer" id="actionBarSpacer"></div>
+
+    <nav class="action-bar-container" id="actionBarContainer" aria-label="主站导航">
+      <div class="action-bar">
+        <ul class="nav-list" id="actionNavList">
+          <li class="nav-item"><a href="../main.html" data-dossier="overview" class="nav-trigger"><span>主页</span></a></li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>征服美洲 系列</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="../11_acr.html"><span>征服美洲 重制版</span></a></li>
+              <li><a class="dropdown-link" href="../12_gold.html"><span>征服美洲：黄金版</span></a></li>
+              <li><a class="dropdown-link" href="../13_acold.html"><span>原版 征服美洲 系列</span></a></li>
+              <li><a class="dropdown-link" href="index.html"><span>游戏教程</span><span class="tag">&#10004;</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>欧洲战争 系列</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="../21_ew1.html"><span>欧洲战争： 拿破仑</span></a></li>
+              <li><a class="dropdown-link" href="../22_ew2.html"><span>欧洲战争 2： 理性时代</span></a></li>
+              <li><a class="dropdown-link" href="../23_ew3.html"><span>欧洲战争 3： 血与铁</span></a></li>
+              <li><a class="dropdown-link" href="../24_ewguide.html"><span>战术与策略指南</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>关于</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="../31_gsc.html"><span>游戏开发历史</span></a></li>
+              <li><a class="dropdown-link" href="../32_web.html"><span>关于本站</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="content-stage">
+      <div class="textured-frame">
+        <div class="frame-edges" aria-hidden="true">
+          <span class="edge-top"></span><span class="edge-bottom"></span>
+          <span class="edge-left"></span><span class="edge-right"></span>
+          <span class="corner-tl"></span><span class="corner-tr"></span>
+          <span class="corner-bl"></span><span class="corner-br"></span>
+        </div>
+
+        <div class="frame-inner-body">
+<aside class="guide-toc-sidebar" id="guideTocSidebar" aria-label="教程目录">
+  <div class="guide-toc-header">
+    <a class="guide-toc-brand" href="index.html">游戏教程详解</a>
+    <button class="guide-toc-toggle" id="guideTocToggle" type="button" aria-expanded="false" aria-controls="guideTocGroups">目录 <span id="guideTocCaret">▼</span></button>
+  </div>
+  <div class="guide-toc-groups" id="guideTocGroups">
+    <details class="guide-toc-chapter" open>
+      <summary><span class="toc-chapter-index">1</span><span class="toc-chapter-label">第一章 了解游戏模式</span><span class="toc-chapter-caret">▼</span></summary>
+      <ul class="guide-toc-list">
+        <li><a class="guide-toc-link" href="guide1-1.html">1.1 游戏主菜单</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-2.html">1.2 单人游戏</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-3.html">1.3 多人游戏</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-4.html">1.4 加载游戏</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-5.html">1.5 选项</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-6.html">1.6 编辑器</a>
+        </li>
+      </ul>
+    </details>
+    <details class="guide-toc-chapter">
+      <summary><span class="toc-chapter-index">2</span><span class="toc-chapter-label">第二章 游戏界面介绍</span><span class="toc-chapter-caret">▼</span></summary>
+      <ul class="guide-toc-list">
+        <li><a class="guide-toc-link" href="guide2-1.html">2.1 游戏界面一览</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide2-2.html">2.2 单位与建筑介绍</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide2-3.html">2.3 单位与建筑操作界面</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide2-4.html">2.4 信息界面</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide2-5.html">2.5 得分统计表</a>
+        </li>
+      </ul>
+    </details>
+    <details class="guide-toc-chapter">
+      <summary><span class="toc-chapter-index">3</span><span class="toc-chapter-label">第三章 游戏操作方法</span><span class="toc-chapter-caret">▼</span></summary>
+      <ul class="guide-toc-list">
+        <li><a class="guide-toc-link" href="guide3-1.html">3.1 行动指示</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-2.html">3.2 建造建筑</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-3.html">3.3 创建农民并获取资源</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-4.html">3.4 训练军事单位及操作</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-5.html">3.5 强化与升级</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-6.html">3.6 贸易体系</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-7.html">3.7 游戏快捷键</a>
+        </li>
+      </ul>
+    </details>
+    <details class="guide-toc-chapter">
+      <summary><span class="toc-chapter-index">4</span><span class="toc-chapter-label">第四章 高级战术指导</span><span class="toc-chapter-caret">▼</span></summary>
+      <ul class="guide-toc-list">
+        <li><a class="guide-toc-link" href="guide4-1.html">4.1 士气系统</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-2.html">4.2 编队与阵型</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-3.html">4.3 欧洲国家战术</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-4.html">4.4 美洲原住民战术</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-5.html">4.5 海军战术</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-6.html">4.6 建筑的攻击和防御</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-7.html">4.7 与中立部落结盟</a>
+        </li>
+      </ul>
+    </details>
+  </div>
+</aside>
+          <div class="guide-main-content" id="guideMainContent">
+            <header class="guide-page-head">
+              <span class="guide-eyebrow">GAME GUIDE / 目录</span>
+              <h2 class="guide-title">游戏教程详解</h2>
+              <p class="guide-chapter">征服美洲 系列游戏教程：界面、操作、单位与战术。</p>
+            </header>
+            <div class="guide-body">
+
+<div class="guide-intro">
+  <p>　　本版块介绍 <strong>征服美洲</strong> 游戏的界面、单位与建筑的操作方法，以及从入门到进阶的战术指导。点击下面的章节卡片即可进入对应内容。</p>
+  <p>　　教程共分四章、26 节；每个页面左侧都带有可展开的目录，方便随时跳转。</p>
+</div>
+<div class="chapter-grid">
+  <section class="chapter-card">
+    <header class="chapter-card-head"><span class="chapter-card-num">01</span><span class="chapter-card-title">第一章　了解游戏模式</span></header>
+    <div class="chapter-card-body">
+      <div><a href="guide1-1.html">1.1 游戏主菜单</a></div>
+      <div><a href="guide1-2.html">1.2 单人游戏</a></div>
+      <div class="sub-links"><a href="guide1-2.html#1">1.2.1 战役</a>　<a href="guide1-2.html#2">1.2.2 单人任务</a>　<a href="guide1-2.html#3">1.2.3 随机地图</a>　<a href="guide1-2.html#4">1.2.4 竞技战役</a></div>
+      <div><a href="guide1-3.html">1.3 多人游戏</a></div>
+      <div class="sub-links"><a href="guide1-3.html#1">1.3.1 互联网游戏</a>　<a href="guide1-3.html#2">1.3.2 死亡竞赛</a>　<a href="guide1-3.html#3">1.3.3 联网竞技战役</a>　<a href="guide1-3.html#4">1.3.4 历史战役</a></div>
+      <div><a href="guide1-4.html">1.4 加载游戏</a></div>
+      <div><a href="guide1-5.html">1.5 选项</a></div>
+      <div><a href="guide1-6.html">1.6 编辑器</a></div>
+      <div class="sub-links"><a href="guide1-6.html#1">1.6.1 地图编辑器</a>　<a href="guide1-6.html#2">1.6.2 剧情编辑器</a>　<a href="guide1-6.html#3">1.6.3 为剧情编辑做准备</a>　<a href="guide1-6.html#4">1.6.4 任务 SDK 与 Visual C++ 6.0</a></div>
+    </div>
+  </section>
+  <section class="chapter-card">
+    <header class="chapter-card-head"><span class="chapter-card-num">02</span><span class="chapter-card-title">第二章　游戏界面介绍</span></header>
+    <div class="chapter-card-body">
+      <div><a href="guide2-1.html">2.1 游戏界面一览</a></div>
+      <div class="sub-links"><a href="guide2-1.html#1">2.1.1 总览</a>　<a href="guide2-1.html#2">2.1.2 M菜单及操作</a>　<a href="guide2-1.html#3">2.1.3 资源</a>　<a href="guide2-1.html#4">2.1.4 小地图</a>　<a href="guide2-1.html#5">2.1.5 L模式</a></div>
+      <div><a href="guide2-2.html">2.2 单位与建筑介绍</a></div>
+      <div><a href="guide2-3.html">2.3 单位与建筑操作界面</a></div>
+      <div><a href="guide2-4.html">2.4 信息界面</a></div>
+      <div class="sub-links"><a href="guide2-4.html#1">2.4.1 单位信息</a>　<a href="guide2-4.html#2">2.4.2 游戏信息</a></div>
+      <div><a href="guide2-5.html">2.5 得分统计表</a></div>
+    </div>
+  </section>
+  <section class="chapter-card">
+    <header class="chapter-card-head"><span class="chapter-card-num">03</span><span class="chapter-card-title">第三章　游戏操作方法</span></header>
+    <div class="chapter-card-body">
+      <div><a href="guide3-1.html">3.1 行动指示</a></div>
+      <div><a href="guide3-2.html">3.2 建造建筑</a></div>
+      <div><a href="guide3-3.html">3.3 创建农民并获取资源</a></div>
+      <div class="sub-links"><a href="guide3-3.html#1">3.3.1 创建农民</a>　<a href="guide3-3.html#2">3.3.2 获取资源</a></div>
+      <div><a href="guide3-4.html">3.4 训练军事单位及操作</a></div>
+      <div class="sub-links"><a href="guide3-4.html#1">3.4.1 训练军队</a>　<a href="guide3-4.html#2">3.4.2 攻击敌人</a>　<a href="guide3-4.html#3">3.4.3 攻击建筑物</a></div>
+      <div><a href="guide3-5.html">3.5 强化与升级</a></div>
+      <div><a href="guide3-6.html">3.6 贸易体系</a></div>
+      <div><a href="guide3-7.html">3.7 游戏快捷键</a></div>
+    </div>
+  </section>
+  <section class="chapter-card">
+    <header class="chapter-card-head"><span class="chapter-card-num">04</span><span class="chapter-card-title">第四章　高级战术指导</span></header>
+    <div class="chapter-card-body">
+      <div><a href="guide4-1.html">4.1 士气系统</a></div>
+      <div><a href="guide4-2.html">4.2 编队与阵型</a></div>
+      <div class="sub-links"><a href="guide4-2.html#1">4.2.1 综述</a>　<a href="guide4-2.html#2">4.2.2 创建编队</a>　<a href="guide4-2.html#3">4.2.3 编队属性</a>　<a href="guide4-2.html#4">4.2.4 操作编队</a></div>
+      <div><a href="guide4-3.html">4.3 欧洲国家战术</a></div>
+      <div class="sub-links"><a href="guide4-3.html#1">4.3.1 长矛兵和火枪兵</a>　<a href="guide4-3.html#2">4.3.2 骑兵</a>　<a href="guide4-3.html#3">4.3.3 炮兵</a></div>
+      <div><a href="guide4-4.html">4.4 美洲原住民战术</a></div>
+      <div class="sub-links"><a href="guide4-4.html#1">4.4.1 近战士兵和弓箭手</a>　<a href="guide4-4.html#2">4.4.2 其他远程士兵</a>　<a href="guide4-4.html#3">4.4.3 骑兵</a></div>
+      <div><a href="guide4-5.html">4.5 海军战术</a></div>
+      <div class="sub-links"><a href="guide4-5.html#1">4.5.1 欧洲国家的舰船</a>　<a href="guide4-5.html#2">4.5.2 美洲原住民的小舟</a></div>
+      <div><a href="guide4-6.html">4.6 建筑的攻击和防御</a></div>
+      <div><a href="guide4-7.html">4.7 与中立部落结盟</a></div>
+    </div>
+  </section>
+</div>
+
+<div class="cover-gallery">
+  <figure><img loading="lazy" src="guide/0cover1.jpg" alt="教程参考资料封面 1"><figcaption>参考资料 1</figcaption></figure>
+  <figure><img loading="lazy" src="guide/0cover2.jpg" alt="教程参考资料封面 2"><figcaption>参考资料 2</figcaption></figure>
+  <figure><img loading="lazy" src="guide/0cover3.jpg" alt="教程参考资料封面 3"><figcaption>参考资料 3</figcaption></figure>
+  <figure><img loading="lazy" src="guide/0cover4.jpg" alt="教程参考资料封面 4"><figcaption>参考资料 4</figcaption></figure>
+  <figure><img loading="lazy" src="guide/0cover5.jpg" alt="教程参考资料封面 5"><figcaption>参考资料 5</figcaption></figure>
+</div>
+
+            </div>
+          <div class="guide-nav">
+            <a href="../main.html">&#9664; 返回主页</a>
+            <a href="guide1-1.html">开始阅读 1.1 游戏主菜单 &#9654;</a>
+          </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="site-footer"></div><script src="../footer.js"></script>
+  <script>
+    (function () {
+      const bgSlides = Array.from(document.querySelectorAll('#bgSlideshow .bg-slide'));
+      let currentBg = 0;
+      if (bgSlides.length > 1) {
+        setInterval(() => {
+          bgSlides[currentBg].classList.remove('active');
+          currentBg = (currentBg + 1) % bgSlides.length;
+          void bgSlides[currentBg].offsetWidth;
+          bgSlides[currentBg].classList.add('active');
+        }, 7000);
+      }
+
+      const topHeader = document.getElementById('topBrandHeader');
+      const actionBar = document.getElementById('actionBarContainer');
+      const spacer = document.getElementById('actionBarSpacer');
+      function updateStickyHeader() {
+        const triggerOffset = topHeader ? topHeader.offsetHeight : 100;
+        if (window.scrollY >= triggerOffset) {
+          if (!document.body.classList.contains('is-scrolled')) {
+            if (spacer && actionBar) spacer.style.height = actionBar.offsetHeight + 'px';
+            document.body.classList.add('is-scrolled');
+          }
+        } else if (document.body.classList.contains('is-scrolled')) {
+          document.body.classList.remove('is-scrolled');
+          if (spacer) spacer.style.height = '0px';
+        }
+      }
+      window.addEventListener('scroll', updateStickyHeader, { passive: true });
+      window.addEventListener('resize', () => {
+        if (document.body.classList.contains('is-scrolled') && spacer && actionBar) {
+          spacer.style.height = actionBar.offsetHeight + 'px';
+        }
+      });
+      updateStickyHeader();
+
+      const navItems = Array.from(document.querySelectorAll('#actionNavList .nav-item'));
+      navItems.forEach((item) => {
+        const trigger = item.querySelector('.nav-trigger');
+        if (!trigger) return;
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = item.classList.contains('open');
+          navItems.forEach((n) => n.classList.remove('open'));
+          if (!isOpen) item.classList.add('open');
+        });
+      });
+      document.addEventListener('click', () => navItems.forEach((n) => n.classList.remove('open')));
+
+      const tocSidebar = document.getElementById('guideTocSidebar');
+      const tocToggle = document.getElementById('guideTocToggle');
+      const tocCaret = document.getElementById('guideTocCaret');
+      if (tocToggle && tocSidebar) {
+        tocToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const expanded = tocSidebar.classList.toggle('is-expanded');
+          tocToggle.setAttribute('aria-expanded', String(expanded));
+          if (tocCaret) tocCaret.textContent = expanded ? '\u25B2' : '\u25BC';
+        });
+      }
+
+      const subLinks = Array.from(document.querySelectorAll('.guide-toc-sublink[href*="#"]'));
+      const targets = subLinks.map((a) => {
+        const id = a.getAttribute('href').split('#')[1];
+        return { link: a, el: document.getElementById(id) || document.querySelector('a[name="' + id + '"]') };
+      }).filter((x) => x.el);
+
+      function highlightAnchor() {
+        const offset = window.innerWidth <= 1080 ? 120 : 100;
+        let active = null;
+        targets.forEach((item) => {
+          if (item.el.getBoundingClientRect().top <= offset) active = item.link;
+        });
+        subLinks.forEach((a) => a.classList.toggle('active', a === active));
+      }
+      if (targets.length) {
+        window.addEventListener('scroll', highlightAnchor, { passive: true });
+        highlightAnchor();
+      }
+    })();
+  </script></body>
+</html>

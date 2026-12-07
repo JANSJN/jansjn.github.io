@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.3 创建农民并获取资源 | 游戏教程详解 | 征服美洲大中华区游戏平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="guide/favicon.ico" type="image/x-icon" />
+  <link rel="Bookmark" href="guide/favicon.ico" />
+  <link href="../../style.css" rel="stylesheet"/>
+  <style>
+    /* ---------- 现代教程排版 ---------- */
+    .textured-frame .frame-inner-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 26px;
+    }
+
+    .guide-toc-sidebar {
+      flex: 0 0 234px;
+      width: 234px;
+      position: sticky;
+      top: 62px;
+      z-index: 15;
+      background: linear-gradient(180deg, rgba(42, 23, 12, 0.95), rgba(16, 9, 5, 0.97));
+      border: 1px solid rgba(197, 155, 67, 0.42);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,224,150,0.16);
+      padding: 14px 12px 16px;
+      max-height: calc(100vh - 84px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .guide-toc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(197,155,67,0.34);
+    }
+
+    .guide-toc-brand {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #f4d68c;
+      text-decoration: none !important;
+    }
+    .guide-toc-brand:hover { color: #fff2cf; }
+
+    .guide-toc-toggle {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(180deg, #54321a, #2b160b);
+      border: 1px solid #c59b43;
+      color: #f4d68c;
+      font: 600 0.74rem 'Noto Serif SC', serif;
+      padding: 4px 9px;
+      cursor: pointer;
+    }
+
+    .guide-toc-groups { overflow-y: auto; padding-right: 3px; }
+    .guide-toc-groups::-webkit-scrollbar { width: 5px; }
+    .guide-toc-groups::-webkit-scrollbar-thumb { background: rgba(197,155,67,0.45); }
+
+    .guide-toc-chapter { border-bottom: 1px dotted rgba(197,155,67,0.22); }
+    .guide-toc-chapter:last-child { border-bottom: none; }
+    .guide-toc-chapter > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 6px;
+      color: #d9c39b;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: color .18s ease, background .18s ease;
+    }
+    .guide-toc-chapter > summary::-webkit-details-marker { display: none; }
+    .guide-toc-chapter > summary:hover { color: #f4d68c; background: rgba(197,155,67,0.1); }
+    .guide-toc-chapter[open] > summary { color: #f4d68c; }
+    .toc-chapter-index {
+      flex: 0 0 auto;
+      width: 24px; height: 24px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(197,155,67,0.5);
+      border-radius: 50%;
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+    }
+    .toc-chapter-label { flex: 1 1 auto; line-height: 1.3; }
+    .toc-chapter-caret { font-size: 0.6rem; color: var(--gold-mid); transition: transform .18s ease; }
+    .guide-toc-chapter[open] .toc-chapter-caret { transform: rotate(180deg); }
+
+    .guide-toc-list {
+      list-style: none;
+      margin: 0 0 8px;
+      padding: 0 0 0 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .guide-toc-link {
+      display: block;
+      padding: 5px 9px;
+      color: #e4d4b3;
+      text-decoration: none !important;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.86rem;
+      line-height: 1.35;
+      border-left: 2px solid transparent;
+      border-radius: 0 3px 3px 0;
+      transition: background .18s ease, color .18s ease, border-color .18s ease, padding-left .18s ease;
+    }
+    .guide-toc-link:hover { background: rgba(197,155,67,0.12); color: #f4d68c; padding-left: 12px; }
+    .guide-toc-link.current {
+      background: linear-gradient(90deg, rgba(197,155,67,0.24), rgba(197,155,67,0.04));
+      border-left-color: #f4d68c;
+      color: #fff2cf;
+      font-weight: 700;
+    }
+    .guide-toc-sublist { list-style: none; margin: 2px 0 6px; padding: 0 0 0 15px; }
+    .guide-toc-sublink {
+      display: block;
+      padding: 3px 8px;
+      color: #bda982;
+      text-decoration: none !important;
+      font-size: 0.79rem;
+      line-height: 1.3;
+      border-left: 1px solid rgba(197,155,67,0.22);
+      transition: color .18s ease, background .18s ease;
+    }
+    .guide-toc-sublink:hover, .guide-toc-sublink.active { color: #f4d68c; background: rgba(197,155,67,0.12); }
+
+    .guide-main-content { flex: 1 1 0; min-width: 0; }
+    .guide-page-head {
+      position: relative;
+      padding: 4px 0 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(197,155,67,0.3);
+    }
+    .guide-page-head::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -1px;
+      width: 74px; height: 2px;
+      background: linear-gradient(90deg, var(--gold-bright), transparent);
+    }
+    .guide-eyebrow {
+      display: inline-block;
+      font-family: 'Cinzel', 'Noto Serif SC', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      color: var(--gold-mid);
+      margin-bottom: 7px;
+      text-transform: uppercase;
+    }
+    .guide-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(1.55rem, 3vw, 2.1rem);
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.25;
+      letter-spacing: 0.05em;
+    }
+    .guide-chapter { color: var(--parchment-muted); font-size: 0.9rem; margin-top: 8px; line-height: 1.7; }
+
+    .guide-body {
+      font-family: 'Noto Serif SC', serif;
+      color: var(--parchment-text) !important;
+      font-size: 0.98rem;
+      line-height: 1.9;
+    }
+    .guide-body div, .guide-body p, .guide-body td, .guide-body th, .guide-body span { color: var(--parchment-text) !important; }
+    .guide-body font { color: inherit !important; }
+    .guide-body a, .guide-body a:link, .guide-body a:visited,
+    .guide-body a:hover, .guide-body a:active {
+      color: var(--gold-bright) !important;
+      text-decoration: none !important;
+      border-bottom: none !important;
+      background-image: none !important;
+    }
+    .guide-body a:hover { color: #fff2cf !important; }
+    .guide-body img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid rgba(197,155,67,0.38);
+      border-radius: 4px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+      background: #0d0704;
+      vertical-align: middle;
+    }
+    .guide-body img.guide-figure {
+      display: block;
+      margin: 18px auto 22px;
+      padding: 7px;
+      border: 1px solid rgba(197,155,67,0.45);
+      background: linear-gradient(180deg, rgba(45,25,14,0.65), rgba(20,11,6,0.8));
+    }
+    .guide-body h3.guide-anchor-title, .guide-body h3.guide-section-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #f4d68c !important;
+      margin: 30px 0 12px;
+      padding: 7px 0 8px 14px;
+      border-left: 3px solid var(--gold-mid);
+      border-bottom: 1px dotted rgba(197,155,67,0.3);
+      scroll-margin-top: 78px;
+      line-height: 1.4;
+    }
+    .guide-body h3.guide-section-title { font-size: 1.2rem; text-align: center; border-left: none; padding-left: 0; }
+    .guide-body .mulu1, .guide-body .mulu2, .guide-body .mulu3 {
+      border-bottom: 1px dotted rgba(197,155,67,0.28);
+      padding: 6px 4px;
+    }
+    .guide-body .mulu1 { margin-top: 14px; font-weight: 700; color: var(--gold-bright) !important; }
+    .guide-body .mulu2 { padding-left: 30px; }
+    .guide-body .mulu3 { padding-left: 56px; font-size: 0.94rem; color: var(--parchment-muted) !important; }
+    .guide-body .kuangguide,
+    .guide-body .panel, .guide-body .panel-default {
+      background: linear-gradient(180deg, rgba(45,25,14,0.72), rgba(22,12,7,0.85));
+      border: 1px solid rgba(154,116,48,0.42);
+      border-radius: 4px;
+      padding: 14px 16px;
+      margin: 16px 0;
+      box-shadow: inset 0 1px 0 rgba(255,224,150,0.12);
+    }
+    .guide-body .panel-heading { padding: 0; }
+    .guide-body .panel-title { margin: 0; }
+    .guide-body .panel-body { padding: 8px 0; }
+    .guide-body hr { border: none; border-top: 1px dotted rgba(197,155,67,0.35); margin: 20px 0; }
+
+    .guide-note {
+      margin: 18px 0;
+      padding: 13px 16px 13px 42px;
+      position: relative;
+      border: 1px solid rgba(197,155,67,0.35);
+      border-left: 3px solid var(--gold-mid);
+      border-radius: 0 4px 4px 0;
+      background: linear-gradient(90deg, rgba(197,155,67,0.12), rgba(197,155,67,0.02));
+      color: var(--parchment-text) !important;
+      font-size: 0.94rem;
+      line-height: 1.8;
+    }
+    .guide-note::before {
+      content: 'i';
+      position: absolute;
+      left: 14px; top: 13px;
+      width: 19px; height: 19px;
+      border: 1px solid var(--gold-mid);
+      border-radius: 50%;
+      color: #f4d68c;
+      font: italic 700 0.75rem/17px 'Cinzel', serif;
+      text-align: center;
+    }
+    .guide-nav {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-top: 32px; padding-top: 18px;
+      border-top: 1px solid rgba(197,155,67,0.28);
+      flex-wrap: wrap;
+    }
+    .guide-nav a {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px;
+      color: var(--gold-bright) !important;
+      border: 1px solid rgba(197,155,67,0.45);
+      border-radius: 3px;
+      background: linear-gradient(180deg, rgba(84,50,26,0.55), rgba(43,22,11,0.7));
+      text-decoration: none !important;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.9rem;
+      transition: background .18s ease, color .18s ease, transform .18s ease;
+    }
+    .guide-nav a:hover { color: #fff2cf !important; background: rgba(197,155,67,0.24); transform: translateY(-1px); }
+
+    /* ---------- 教程目录卡片 ---------- */
+    .guide-intro {
+      padding: 16px 18px;
+      border: 1px solid rgba(197,155,67,0.28);
+      border-radius: 4px;
+      background: linear-gradient(180deg, rgba(45,25,14,0.6), rgba(20,11,6,0.7));
+      margin-bottom: 22px;
+    }
+    .guide-intro p { margin: 0 0 8px; line-height: 1.9; }
+    .guide-intro p:last-child { margin-bottom: 0; }
+    .chapter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .chapter-card {
+      border: 1px solid rgba(197,155,67,0.34);
+      border-radius: 5px;
+      background: linear-gradient(180deg, rgba(45,25,14,0.62), rgba(18,10,5,0.8));
+      box-shadow: inset 0 1px 0 rgba(255,224,150,0.1);
+      overflow: hidden;
+    }
+    .chapter-card-head {
+      display: flex; align-items: center; gap: 12px;
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(197,155,67,0.28);
+      background: linear-gradient(90deg, rgba(197,155,67,0.16), transparent);
+    }
+    .chapter-card-num {
+      flex: 0 0 auto;
+      width: 34px; height: 34px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(197,155,67,0.55);
+      border-radius: 4px;
+      color: #f4d68c;
+      font: 700 0.9rem 'Cinzel', 'Noto Serif SC', serif;
+    }
+    .chapter-card-title { font: 700 1.02rem 'Noto Serif SC', serif; color: #f4d68c; }
+    .chapter-card-body { padding: 8px 16px 14px; }
+    .chapter-card-body a {
+      display: inline-block;
+      margin: 4px 12px 4px 0;
+      color: #e4d4b3;
+      text-decoration: none !important;
+      font-size: 0.92rem;
+      border-bottom: 1px dotted rgba(197,155,67,0.3);
+      padding: 2px 0;
+      transition: color .18s ease;
+    }
+    .chapter-card-body a:hover { color: #fff2cf; border-bottom-color: #f4d68c; }
+    .chapter-card-body .sub-links { color: var(--parchment-muted); font-size: 0.81rem; margin: -2px 0 8px; }
+    .chapter-card-body .sub-links a { font-size: 0.81rem; color: var(--parchment-muted); margin-right: 9px; border: none; }
+    .chapter-card-body .sub-links a:hover { color: #f4d68c; }
+    .cover-gallery { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(197,155,67,0.25); }
+    .cover-gallery figure { margin: 0; text-align: center; }
+    .cover-gallery img { width: 118px; height: auto; border: 1px solid rgba(197,155,67,0.4); border-radius: 3px; box-shadow: 0 6px 14px rgba(0,0,0,0.7); }
+    .cover-gallery figcaption { margin-top: 6px; color: var(--parchment-muted); font-size: 0.76rem; }
+
+    @media (max-width: 1080px) {
+      .textured-frame .frame-inner-body { flex-direction: column; gap: 16px; }
+      .guide-toc-sidebar {
+        flex: none; width: 100%; max-height: none; position: sticky; top: 44px; padding: 8px 12px;
+      }
+      .guide-toc-toggle { display: inline-flex; }
+      .guide-toc-groups { display: none; max-height: 260px; margin-top: 8px; }
+      .guide-toc-sidebar.is-expanded .guide-toc-groups { display: block; }
+      .guide-body h3.guide-anchor-title, .guide-body h3.guide-section-title { scroll-margin-top: 96px; }
+      .chapter-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="bg-slideshow" id="bgSlideshow" aria-hidden="true">
+    <div class="bg-slide active" style="background-image: url('guide/ac.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('guide/acfb.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('guide/acdn.jpg');"></div>
+  </div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <div class="portal-wrapper">
+    <header class="top-brand-header" id="topBrandHeader">
+      <a href="../../index.html" class="logo-link" title="返回主界面">
+        <img class="top-logo-img" alt=" 征服美洲 " src="guide/ac_logo.png" />
+      </a>
+    </header>
+    <div class="action-bar-spacer" id="actionBarSpacer"></div>
+
+    <nav class="action-bar-container" id="actionBarContainer" aria-label="主站导航">
+      <div class="action-bar">
+        <ul class="nav-list" id="actionNavList">
+          <li class="nav-item"><a href="../main.html" data-dossier="overview" class="nav-trigger"><span>主页</span></a></li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>征服美洲 系列</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="../11_acr.html"><span>征服美洲 重制版</span></a></li>
+              <li><a class="dropdown-link" href="../12_gold.html"><span>征服美洲：黄金版</span></a></li>
+              <li><a class="dropdown-link" href="../13_acold.html"><span>原版 征服美洲 系列</span></a></li>
+              <li><a class="dropdown-link" href="index.html"><span>游戏教程</span><span class="tag">&#10004;</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>欧洲战争 系列</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="../21_ew1.html"><span>欧洲战争： 拿破仑</span></a></li>
+              <li><a class="dropdown-link" href="../22_ew2.html"><span>欧洲战争 2： 理性时代</span></a></li>
+              <li><a class="dropdown-link" href="../23_ew3.html"><span>欧洲战争 3： 血与铁</span></a></li>
+              <li><a class="dropdown-link" href="../24_ewguide.html"><span>战术与策略指南</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button class="nav-trigger" type="button"><span>关于</span><span class="caret">&#9662;</span></button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-link" href="../31_gsc.html"><span>游戏开发历史</span></a></li>
+              <li><a class="dropdown-link" href="../32_web.html"><span>关于本站</span></a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="content-stage">
+      <div class="textured-frame">
+        <div class="frame-edges" aria-hidden="true">
+          <span class="edge-top"></span><span class="edge-bottom"></span>
+          <span class="edge-left"></span><span class="edge-right"></span>
+          <span class="corner-tl"></span><span class="corner-tr"></span>
+          <span class="corner-bl"></span><span class="corner-br"></span>
+        </div>
+
+        <div class="frame-inner-body">
+<aside class="guide-toc-sidebar" id="guideTocSidebar" aria-label="教程目录">
+  <div class="guide-toc-header">
+    <a class="guide-toc-brand" href="index.html">游戏教程详解</a>
+    <button class="guide-toc-toggle" id="guideTocToggle" type="button" aria-expanded="false" aria-controls="guideTocGroups">目录 <span id="guideTocCaret">▼</span></button>
+  </div>
+  <div class="guide-toc-groups" id="guideTocGroups">
+    <details class="guide-toc-chapter">
+      <summary><span class="toc-chapter-index">1</span><span class="toc-chapter-label">第一章 了解游戏模式</span><span class="toc-chapter-caret">▼</span></summary>
+      <ul class="guide-toc-list">
+        <li><a class="guide-toc-link" href="guide1-1.html">1.1 游戏主菜单</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-2.html">1.2 单人游戏</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-3.html">1.3 多人游戏</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-4.html">1.4 加载游戏</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-5.html">1.5 选项</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide1-6.html">1.6 编辑器</a>
+        </li>
+      </ul>
+    </details>
+    <details class="guide-toc-chapter">
+      <summary><span class="toc-chapter-index">2</span><span class="toc-chapter-label">第二章 游戏界面介绍</span><span class="toc-chapter-caret">▼</span></summary>
+      <ul class="guide-toc-list">
+        <li><a class="guide-toc-link" href="guide2-1.html">2.1 游戏界面一览</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide2-2.html">2.2 单位与建筑介绍</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide2-3.html">2.3 单位与建筑操作界面</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide2-4.html">2.4 信息界面</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide2-5.html">2.5 得分统计表</a>
+        </li>
+      </ul>
+    </details>
+    <details class="guide-toc-chapter" open>
+      <summary><span class="toc-chapter-index">3</span><span class="toc-chapter-label">第三章 游戏操作方法</span><span class="toc-chapter-caret">▼</span></summary>
+      <ul class="guide-toc-list">
+        <li><a class="guide-toc-link" href="guide3-1.html">3.1 行动指示</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-2.html">3.2 建造建筑</a>
+        </li>
+        <li><a class="guide-toc-link current" href="guide3-3.html">3.3 创建农民并获取资源</a>
+          <ul class="guide-toc-sublist">
+            <li><a class="guide-toc-sublink" href="guide3-3.html#1">3.3.1 创建农民</a></li>
+            <li><a class="guide-toc-sublink" href="guide3-3.html#2">3.3.2 获取资源</a></li>
+          </ul>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-4.html">3.4 训练军事单位及操作</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-5.html">3.5 强化与升级</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-6.html">3.6 贸易体系</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide3-7.html">3.7 游戏快捷键</a>
+        </li>
+      </ul>
+    </details>
+    <details class="guide-toc-chapter">
+      <summary><span class="toc-chapter-index">4</span><span class="toc-chapter-label">第四章 高级战术指导</span><span class="toc-chapter-caret">▼</span></summary>
+      <ul class="guide-toc-list">
+        <li><a class="guide-toc-link" href="guide4-1.html">4.1 士气系统</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-2.html">4.2 编队与阵型</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-3.html">4.3 欧洲国家战术</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-4.html">4.4 美洲原住民战术</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-5.html">4.5 海军战术</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-6.html">4.6 建筑的攻击和防御</a>
+        </li>
+        <li><a class="guide-toc-link" href="guide4-7.html">4.7 与中立部落结盟</a>
+        </li>
+      </ul>
+    </details>
+  </div>
+</aside>
+          <div class="guide-main-content" id="guideMainContent">
+            <header class="guide-page-head">
+              <span class="guide-eyebrow">GAME GUIDE / 游戏教程详解</span>
+              <h2 class="guide-title">3.3 创建农民并获取资源</h2>
+              <p class="guide-chapter">第三章　游戏教程</p>
+            </header>
+            <div class="guide-body">
+<p align="center"><font size="4"  color="#301a06">第三章　游戏操作方法</font></p>
+
+	  <br>
+	        <p align="center"></p><br><br><div><h3 id="1" class="guide-anchor-title">3.3.1 创建农民</h3>	</div><p>
+	<div><img loading="lazy" src="guide/3_3_1.jpg" width="41" /></div>
+</p><p>
+<div>　　当拥有住所后，就可以开始创建农民。选中住宿，在游戏界面左下方会出现住所的操作栏。一般来说，住所都只有一级操作菜单，一级操作菜单第一个图标往往就是创建农民的图标（如图）。</p><p>	　　将鼠标移到农民的图标上，会显示农民的价格。左键点击图标，即可创建一个农民。按住键盘上的 Shift 键，再点击农民图标，可以一次创建5个农民，按住键盘上的 Ctrl 键，再点击农民图标，可以无限制不停的创建农民，当资源不足时，无限创建会停止，需要重新点击再次开始。创建开始后，图标下面的白色横条代表生成的进度。</div></p><p>
+
+<div><img class="guide-figure" loading="lazy" src="guide/3_3_15.jpg" /></div>
+
+
+
+		 <br>
+<br>   </p><p align="center"></p>		 <br>
+
+	<div ><h3 id="2" class="guide-anchor-title">3.3.2 获取资源</h3>	</div> <br>
+
+
+<div style="border-top-style:double;border-color:#482a0e;padding-top:6px;">
+ <b>获取食物 </b></div><p>
+
+	<div  style="float:left;width:42px;border-color:#7c6151;border-style:solid;border-width:1px; "><img loading="lazy" src="guide/3_1_3.png" width="40" /></div>
+	<div style="float:left;padding-left:5px;"> 收割粮食</div>
+	<div style="clear:both;"></div>
+
+<div style="float:left;width:394px;">
+　　大多数国家的食物来源是收割农田中长出的庄稼（苏族除外）。要种植庄稼，必须先建造一个农场，围绕着农场的土地会自动播种长出农作物。欧洲国家的农场会种植小麦，美洲原住民国家会种植玉米。<div></div>　　当粮食生长成熟后，就可以收割了，选中农民后，将鼠标移到成熟的农作物上，鼠标会变成镰刀图案，右键单击即可指派农民去收割。农民收割后会将食物送到农场中储存。</div>
+<div style="float:left;width:300px;padding-left:6px;"><img class="guide-figure" loading="lazy" src="guide/3_3_2.jpg"/></div>
+<div style="clear:both;"></div>
+
+
+
+
+
+
+
+	 <br>
+	 <div  style="float:left;width:42px;border-color:#7c6151;border-style:solid;border-width:1px; "><img loading="lazy" src="guide/3_3_3.jpg" width="40" /></div>
+	<div style="float:left;padding-left:5px;"> 捕鱼</div>
+	<div style="clear:both;"></div>
+
+	 <div style="float:left;width:394px;">
+　　美洲原住民国家可以通过捕鱼来获取食物，需要先建一个造船厂，然后在造船厂内创建捕鱼小舟。捕鱼小舟会随机游走自动捕鱼，直到存储满后，会回到造船厂周边将食物卸载。升级捕鱼小舟的容量可以增加捕鱼效率。</div>
+<div style="float:left;width:300px;padding-left:6px;"><img class="guide-figure" loading="lazy" src="guide/3_3_4.jpg"/></div>
+<div style="clear:both;"></div>
+
+
+	 	 <br>
+	 <div  style="float:left;width:42px;border-color:#7c6151;border-style:solid;border-width:1px; "><img loading="lazy" src="guide/3_1_6.png" width="40" /></div>
+	<div style="float:left;padding-left:5px;"> 打猎</div>
+	<div style="clear:both;"></div>
+
+	 <div style="float:left;width:434px;">
+　　美国、英国、法国、荷兰和苏族可以通过猎人（或海盗）来打猎获取食物。如果想打猎，需先建造猎人小屋或猎人帐篷（法国住宿I里可以直接创建海盗，荷兰需要在住宿I升级猎人小屋后即可创建猎人）。通过猎人攻击野生动物，或采集野生动物的尸体，即可获得食物。猎人采集到食物后，会将食物保存到猎人小屋或仓库中。<div></div>　　要注意，一些大型野生动物攻击能力较强，杀死他们可能要同时出动多个猎人。</div>
+<div style="float:left;width:260px;padding-left:6px;"><img class="guide-figure" loading="lazy" src="guide/3_3_5.jpg"/></div>
+<div style="clear:both;"></div>
+
+
+	<br><br>
+
+<div style="border-top-style:double;border-color:#482a0e;padding-top:6px;">
+ <b>获取木材 </b></div></p><p>
+
+	<div  style="float:left;width:42px;border-color:#7c6151;border-style:solid;border-width:1px; "><img loading="lazy" src="guide/3_1_4.png" width="40" /></div>
+	<div style="float:left;padding-left:5px;"> 砍伐树木</div>
+	<div style="clear:both;"></div>
+
+	 <div style="float:left;width:394px;">
+　　木材是建造建筑和一些军事单位必不可少的资源。可以指派农民从树林中伐木来获取木材。要收集木材，需要建造一个仓库。<div></div>　　选中农民后，将鼠标移到树木上，鼠标会变成斧头锯子图案，右键单击即可指派农民去砍伐。</div>
+<div style="float:left;width:300px;padding-left:6px;"><img class="guide-figure" loading="lazy" src="guide/3_3_6.jpg"/></div>
+<div style="clear:both;"></div>
+
+
+
+		<br><br>
+
+<div style="border-top-style:double;border-color:#482a0e;padding-top:6px;">
+ <b>获取矿物 </b></div></p><p>
+
+		 <div >
+　　欧洲国家和玛雅、印加、阿兹特克、普韦布洛都可以建造矿井来获取石头、黄金、铁和煤这四种资源。在一般的游戏地图中，这四种矿会分布在初始位置的周边。通过农民在矿上建造矿井，然后将农民指派到矿井内工作，即可提取这些矿井资源。其他不能建造矿井的美洲原住民国家，可以通过贸易来获取资源，详见 <a href="guide3-2.html"><font color="#683d15">3.6 贸易体系</font></a> 章节。</div></p><p>
+
+
+
+
+
+	<table width="700" border="1" style="border:1px #a36c1f solid;" >
+  <tr height="30">
+    <td align="center" width="175">金矿</td>
+    <td align="center" width="175">石矿</td>
+    <td align="center" width="175">铁矿</td>
+    <td align="center" width="175">煤矿</td>
+  </tr>
+  <tr height="40">
+    <td align="center" width="175"></td>
+    <td align="center" width="175"></td>
+    <td align="center" width="175"></td>
+    <td align="center" width="175"></td>
+  </tr>
+  <tr height="110">
+    <td align="center" width="175"><img loading="lazy" src="guide/3_3_10.jpg" width="175"/></td>
+    <td align="center" width="175"><img loading="lazy" src="guide/3_3_11.jpg" width="175"/></td>
+    <td align="center" width="175"><img loading="lazy" src="guide/3_3_12.jpg" width="175"/></td>
+    <td align="center" width="175"><img loading="lazy" src="guide/3_3_13.jpg" width="175"/></td>
+  </tr>
+    <tr height="110">
+    <td align="center" width="175"></td>
+    <td align="center" width="175"></td>
+    <td align="center" width="175"></td>
+    <td align="center" width="175"></td>
+  </tr>
+
+</table>
+
+<br>
+
+
+  <div class="kuangguide">
+	  <div><strong>建造矿井</strong></div></p><p>
+	  <div style="float:left;"><img class="guide-figure" loading="lazy" src="guide/3_3_7.jpg" /></div>
+	  <div style="float:left;padding-left:8px;"><img class="guide-figure" loading="lazy" src="guide/3_3_8.jpg" /></div>
+	  <div style="float:left;padding-left:8px;"><img class="guide-figure" loading="lazy" src="guide/3_3_9.jpg" /></div>
+	  <div style="clear:both;"></div>
+      </p><p>
+
+	  <div><font color="#ba000f" size="4">①</font> 这是一个黄金矿；</div>
+	  <div><font color="#ba000f" size="4">②</font> 在农民操作栏中选择矿井，游戏会自动提示矿井可以建造的位置，将虚拟的矿井移到金矿上，左键单击即可开始建造；</div>
+	  <div><font color="#ba000f" size="4">③</font> 建造矿井；</div>
+      <div><font color="#ba000f" size="4">④</font> 金矿建好后，会有5个农民自动进入矿井中工作。</div>
+	 </div>
+
+	  </p><p>
+
+	<div >
+　　 矿井中的资源数量是无限的。矿井中的农民数量越多，获取资源的速度就越快。用过扩大矿山升级来增加矿井中可工作的矿工的数量，升级后，需要将农民送入矿山内。注意：普韦布洛只有石矿可以升级，其他矿井中最多只能容纳5人。</div></p><p>
+
+	 <div class="kuangguide">
+	<div style="float:left;width:290px"><img class="guide-figure" loading="lazy" src="guide/3_3_14.png" /></div>
+
+	<div style="float:left;padding-left:10px;width:380px">
+	<div><strong>矿井操作栏</strong></div></p><p>
+	<div><font color="#ba000f" size="4">①</font> 显示矿井内人口数和可进入的最大人口数量；</div>
+	<div><font color="#ba000f" size="4">②</font> 显示矿井的种类；</div>
+	<div><font color="#ba000f" size="4">③</font> 矿井内的单位种类及数量，点击可以将农民撤出；</div>
+	<div><font color="#ba000f" size="4">④</font> 扩大矿井升级，升级后可以增加更多矿井内工作的农民。</div>
+	</div>
+	<div style="clear:both;"></div>
+	</div>
+
+	 <br>
+
+
+
+
+
+	<div style="border-top-style:double;border-color:#482a0e;padding-top:6px;">
+ <b>保持经济发展 </b></div></p><p>
+
+	<div >
+　　 一旦资源达到可以维持一支军队的时候，即可探索与征服周边。但是不要忘记继续发展经济。人口增长，需要更多的食物，维持人口，也需要消耗食物。食物不足时候，自己的士兵会饿死。可以通过相关升级和指派更多的农民去收割来增加食物产量。</div>
+
+<div >　　木材和石头主要用于建造建筑。有更多的建筑，才能有更多的人口上限。同一种建筑的建造成本是不断增加的。所以，永远不要停止砍伐木材和获取石头。</div>
+
+<div >　　铁和煤是火枪火炮开枪消耗的主要资源，原住民的弓箭手射箭时也要消耗石头和木材。维持士兵也需要黄金，想要支持一个数量巨大的军队，就需要大量的物资。虽然地图上的矿井资源是永远不会枯竭的，但是军队规模会受到矿井产能的限制，请记得升级自己的矿井。要对抗战斗减员，最好永远不停的创建农民，并直接将住所的集结点设定到堡垒或兵营中。</div>
+<div >　　如果你操作的是易落魁、苏族、休伦这些北美部落民族，则无法修建矿井，只能从贸易站中换取黄金、石头、铁和煤。</div>
+
+
+	<div >
+　　 欧洲国家和玛雅、印加、阿兹特克这些国家的农民和矿井，是会被敌人俘虏的。若农民、矿井的周边没有己方的军事单位，则敌军军事单位靠近时，就会“俘虏”他们，直接将农民或矿井的颜色变为敌军的，并且开始受敌军控制，为其所用。请务必记得在工作的农民和矿井附近驻守一些士兵。</div>
+
+
+
+	  <br>
+	 	<div style="border-top-style:double;border-color:#482a0e;padding-top:6px;">
+ <b>在战斗中的农民 </b></div></p><p>
+
+	<div >
+　　 在危急时刻，农民也是可以派上战场战斗的。无论是保护自己的建筑或杀敌。虽然农民的攻击力不高，但在人多的情况下，也能起到一些作用。因为农民可以被俘虏，注意让自己的军队保护农民。当建筑物中没有己方人员时，也可以紧急将农民派驻。在战斗中，农民也可以用于修理建筑。</div><br><br><div  style="padding-left:8px;width:700px;">
+
+<div  style="text-align:left;width:110px;  float:left;">
+<a href="guide3-2.html" style="font-size:16px;color:#f9f0e8;text-align:left;">
+</a>
+ </div>
+<div  style="text-align:left;width:467px;  float:left;"> 　
+</div>
+<div  style="text-align:right;width:111px;float:left;">
+<a href="guide3-4.html" style="font-size:16px;color:#f9f0e8;">
+<div onmouseover="this.style.backgroundColor='rgba(96, 67, 28,0.3)';this.style.color='#4f2806'" onmouseout="this.style.backgroundColor='rgba(96, 67, 28,0.7)';this.style.color='#f9f0e8'" style="padding:4px 12px 4px 6px; border-color:#855c34; border-style:solid;border-width:1px; background:rgba(96, 67, 28,0.7); width:110px; ">
+下一节 >>>
+</div></a>
+ </div>
+ <div style="clear:both;"></div>
+
+</div>
+
+
+
+
+
+
+
+
+    <br>
+            </div>
+<div class="guide-nav"> <a href="guide3-2.html">&#9664; 上一节</a> <a href="index.html">返回目录</a> <a href="guide3-4.html">下一节 &#9654;</a> </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="site-footer"></div><script src="../footer.js"></script>
+  <script>
+    (function () {
+      const bgSlides = Array.from(document.querySelectorAll('#bgSlideshow .bg-slide'));
+      let currentBg = 0;
+      if (bgSlides.length > 1) {
+        setInterval(() => {
+          bgSlides[currentBg].classList.remove('active');
+          currentBg = (currentBg + 1) % bgSlides.length;
+          void bgSlides[currentBg].offsetWidth;
+          bgSlides[currentBg].classList.add('active');
+        }, 7000);
+      }
+
+      const topHeader = document.getElementById('topBrandHeader');
+      const actionBar = document.getElementById('actionBarContainer');
+      const spacer = document.getElementById('actionBarSpacer');
+      function updateStickyHeader() {
+        const triggerOffset = topHeader ? topHeader.offsetHeight : 100;
+        if (window.scrollY >= triggerOffset) {
+          if (!document.body.classList.contains('is-scrolled')) {
+            if (spacer && actionBar) spacer.style.height = actionBar.offsetHeight + 'px';
+            document.body.classList.add('is-scrolled');
+          }
+        } else if (document.body.classList.contains('is-scrolled')) {
+          document.body.classList.remove('is-scrolled');
+          if (spacer) spacer.style.height = '0px';
+        }
+      }
+      window.addEventListener('scroll', updateStickyHeader, { passive: true });
+      window.addEventListener('resize', () => {
+        if (document.body.classList.contains('is-scrolled') && spacer && actionBar) {
+          spacer.style.height = actionBar.offsetHeight + 'px';
+        }
+      });
+      updateStickyHeader();
+
+      const navItems = Array.from(document.querySelectorAll('#actionNavList .nav-item'));
+      navItems.forEach((item) => {
+        const trigger = item.querySelector('.nav-trigger');
+        if (!trigger) return;
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = item.classList.contains('open');
+          navItems.forEach((n) => n.classList.remove('open'));
+          if (!isOpen) item.classList.add('open');
+        });
+      });
+      document.addEventListener('click', () => navItems.forEach((n) => n.classList.remove('open')));
+
+      const tocSidebar = document.getElementById('guideTocSidebar');
+      const tocToggle = document.getElementById('guideTocToggle');
+      const tocCaret = document.getElementById('guideTocCaret');
+      if (tocToggle && tocSidebar) {
+        tocToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const expanded = tocSidebar.classList.toggle('is-expanded');
+          tocToggle.setAttribute('aria-expanded', String(expanded));
+          if (tocCaret) tocCaret.textContent = expanded ? '\u25B2' : '\u25BC';
+        });
+      }
+
+      const subLinks = Array.from(document.querySelectorAll('.guide-toc-sublink[href*="#"]'));
+      const targets = subLinks.map((a) => {
+        const id = a.getAttribute('href').split('#')[1];
+        return { link: a, el: document.getElementById(id) || document.querySelector('a[name="' + id + '"]') };
+      }).filter((x) => x.el);
+
+      function highlightAnchor() {
+        const offset = window.innerWidth <= 1080 ? 120 : 100;
+        let active = null;
+        targets.forEach((item) => {
+          if (item.el.getBoundingClientRect().top <= offset) active = item.link;
+        });
+        subLinks.forEach((a) => a.classList.toggle('active', a === active));
+      }
+      if (targets.length) {
+        window.addEventListener('scroll', highlightAnchor, { passive: true });
+        highlightAnchor();
+      }
+    })();
+  </script></body>
+</html>
